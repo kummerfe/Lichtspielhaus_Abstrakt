@@ -1,0 +1,1985 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Hilfe>
+  <Eintrag Id="Tab0">
+    <Titel>Darstellung</Titel>
+    <Kurz>Lege die Bildfolge und den Ausschnitt fest.</Kurz>
+    <Erklärung>Wähle zuerst die Bildfolge. Für Collagen kannst du die Anzahl und den Abstand der Fotos festlegen. Die beiden Pro-Modi bieten eigene Zeitfenster unter „Ablauf“.</Erklärung>
+    <Suchbegriffe>appearance display layout picture slideshow mode Bildanpassung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab1">
+    <Titel>Bewegung</Titel>
+    <Kurz>Stimme Zoom, Schwenk und Bildrate ab.</Kurz>
+    <Erklärung>Für eine ruhige Präsentation wähle „Dezent“ und senke die Zoom- und Schwenkgeschwindigkeit. Die Trennlinien einer Living Collage lassen sich unabhängig davon bewegen.</Erklärung>
+    <Suchbegriffe>motion movement zoom pan speed Geschwindigkeit animation Bildrate</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab2">
+    <Titel>Profile</Titel>
+    <Kurz>Vergleiche Vorlagen und verwalte eigene Stile.</Kurz>
+    <Erklärung>„Speichern“ schlägt nach einer Änderung einen freien Namen vor. Eigene Profile kannst du aktualisieren, kopieren, umbenennen oder löschen. Über „Alle als ZIP“ sicherst du alle persönlichen Profile zusammen.</Erklärung>
+    <Suchbegriffe>profiles presets templates styles Vorlagen Profilgalerie</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab3">
+    <Titel>Layouts</Titel>
+    <Kurz>Bestimme die Aufteilung deiner Collagen.</Kurz>
+    <Erklärung>Markiere eine oder mehrere Karten. „Intelligent“ berücksichtigt das Bildformat, „Fest“ verwendet stets die gewählte Aufteilung. Die Fotoanzahl stellst du unter „Darstellung“ ein.</Erklärung>
+    <Suchbegriffe>layout grid Raster Anordnung Collagenaufteilung Kacheln</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab4">
+    <Titel>Ablauf</Titel>
+    <Kurz>Plane die Wechsel von Fotos, Layouts und Vollbildern.</Kurz>
+    <Erklärung>Wähle je Ereignis eine Unter- und Obergrenze in Sekunden. Gleiche Werte ergeben einen festen Takt. Für die Fotowand gelten eigene Zeiten unter „Regie“ oder „Fotowand“.</Erklärung>
+    <Suchbegriffe>schedule timing intervals duration time Zeitfenster Geschwindigkeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab5">
+    <Titel>Kamera</Titel>
+    <Kurz>Wähle Kamerafahrten und schütze Motive beim Schwenken.</Kurz>
+    <Erklärung>Markiere die gewünschten Fahrten. Über das Dreieck kannst du jede einzeln testen. Für erkennbare Bewegungen müssen Zoom oder Schwenk unter „Bewegung“ aktiv sein.</Erklärung>
+    <Suchbegriffe>camera zoom pan motion Gesichtserkennung Motivschutz</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab6">
+    <Titel>Übergänge</Titel>
+    <Kurz>Gestalte den Weg von der Kachel zum Vollbild.</Kurz>
+    <Erklärung>Wähle mindestens einen Effekt für Cinematic Pro. Für jeden lässt sich die Dauer getrennt einstellen. Mit dem Dreieck prüfst du den Hin- und Rückweg.</Erklärung>
+    <Suchbegriffe>transition effects dissolve fade Vollbildeffekte</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab7">
+    <Titel>Sammlung</Titel>
+    <Kurz>Gewichte Fotoordner und steuere die Auswahl aus Serien.</Kurz>
+    <Erklärung>Passe die Anteile deiner Quellen an, schließe Unterordner aus oder lass Lichtspielhaus neue Fotos suchen. Prüfe bei einem Wechsel der Bildfolge, welche Auswahlregeln dort gelten.</Erklärung>
+    <Suchbegriffe>collection library folders sources Archiv Serienbilder Fotoordner</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab8">
+    <Titel>Uhr &amp; Text</Titel>
+    <Kurz>Platziere Uhrzeit, Datum und drei Textfelder.</Kurz>
+    <Erklärung>Wähle Digital, Élégance, Minimal oder Station. Ziehe die Uhr in der Fotovorschau an ihren Platz. Bei einer Analoguhr folgt das Datum der Uhr. Für das Datum und die drei Textebenen kannst du eigene Schriften wählen.</Erklärung>
+    <Suchbegriffe>clock date time text move font Schrift Uhr verschieben Position</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab9">
+    <Titel>Fotowand</Titel>
+    <Kurz>Wähle die Route und die räumliche Tiefe.</Kurz>
+    <Erklärung>Mit „Infinity Photo Wall“ führt eine Fahrt zur nächsten Gruppe. „Cinematic Gallery“ kombiniert die Wand mit weiteren Abschnitten. Eine animierte Routenkarte aktiviert die Fotowand direkt.</Erklärung>
+    <Suchbegriffe>photo wall gallery 3D depth parallax Parallaxe Kameraroute Geschwindigkeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab10">
+    <Titel>Rahmen &amp; Licht</Titel>
+    <Kurz>Gestalte Rahmen, Schatten und Hintergrund.</Kurz>
+    <Erklärung>Wähle einen Rahmen und einen passenden Hintergrund. Vergrößere unter „Darstellung“ den Bildabstand, wenn der Hintergrund zwischen den Fotos kaum zu sehen ist.</Erklärung>
+    <Suchbegriffe>frame light background border blur unscharf Beleuchtung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab11">
+    <Titel>Fotoauswahl</Titel>
+    <Kurz>Steuere Bildqualität, Farben und Wiederholungen.</Kurz>
+    <Erklärung>Lege fest, wann ein Foto erneut erscheinen darf. Die Duplikaterkennung stellt ähnliche Bilder zurück. Bei kleinen Sammlungen kann Lichtspielhaus die Regeln lockern.</Erklärung>
+    <Suchbegriffe>photo selection pictures repeat Wiederholung doppelte Bilder duplicates Duplikate</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab12">
+    <Titel>Speicher &amp; NAS</Titel>
+    <Kurz>Verwalte lokale Daten für große Sammlungen und Netzwerkordner.</Kurz>
+    <Erklärung>Ein Index kann den Start beschleunigen. Kleine JPEG-Kopien entlasten die Vorschau. Die Originale müssen für die Wiedergabe weiterhin erreichbar sein.</Erklärung>
+    <Suchbegriffe>storage NAS network Netzwerk cache disk Zwischenspeicher ruckeln</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab13">
+    <Titel>Einstellungen</Titel>
+    <Kurz>Sichere die vollständige Konfiguration oder lade sie aus einer Datei.</Kurz>
+    <Erklärung>Eine Sicherung enthält auch Ordnerpfade, eigene Texte, Profile und Monitorzuordnungen. Für die Weitergabe eines einzelnen Stils nutze den Export unter „Profile“.</Erklärung>
+    <Suchbegriffe>settings preferences configuration backup restore import export Optionen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab14">
+    <Titel>Monitore</Titel>
+    <Kurz>Ordne Fotos und Texte mehreren Bildschirmen zu.</Kurz>
+    <Erklärung>Ermittle die Bildschirmnummern. „Individuell“ erlaubt je Monitor ein eigenes Profil und eine Quelle. Prüfe eine gemeinsame Bildfläche mit „Vollbild testen“.</Erklärung>
+    <Suchbegriffe>monitors displays screens dual multi monitor Bildschirme Panorama</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab15">
+    <Titel>Regie</Titel>
+    <Kurz>Lege Reihenfolge und Dauer der Szenen fest.</Kurz>
+    <Erklärung>In Cinematic Gallery ordnest du Abschnitte mit den Pfeilen und wählst ihre Dauer. Bei aktiven Cinematic Memories steuerst du hier die Anteile von sechs Szenenarten.</Erklärung>
+    <Suchbegriffe>director timeline sequence order speed duration Zeitplan Geschwindigkeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab16">
+    <Titel>Kamera &amp; Raum</Titel>
+    <Kurz>Kombiniere Kameraeffekte und räumliche Fahrten.</Kurz>
+    <Erklärung>Stelle zunächst nur einen Effekt höher ein. Mit „Fotowand testen“ prüfst du die perspektivische Fahrt. Unter „Regie“ startet „Neu starten“ wieder das gesamte Programm.</Erklärung>
+    <Suchbegriffe>camera space 3D perspective zoom orbit tunnel Bewegung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab17">
+    <Titel>Motiv &amp; Leistung</Titel>
+    <Kurz>Begrenze den Beschnitt und prüfe die flüssige Wiedergabe.</Kurz>
+    <Erklärung>Für empfindliche Bildränder aktiviere die Beschnittgrenze. Bei stockender Wiedergabe teste die Bildrate und passe das Vorladen an den verfügbaren Arbeitsspeicher an.</Erklärung>
+    <Suchbegriffe>subject performance benchmark FPS RAM ruckeln zuschneiden Motivschutz</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab18">
+    <Titel>Typografie</Titel>
+    <Kurz>Verfeinere Schrift, Farbe und Animation je Textebene.</Kurz>
+    <Erklärung>Wähle oben eine Ebene aus. Gib ihr eine Kontur oder aktiviere die automatische Kontrastwahl. Unter „Uhr &amp; Text“ findest du die grundlegenden Schriften und Positionen.</Erklärung>
+    <Suchbegriffe>typography fonts type text Schrift Schriftarten Textgestaltung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab19">
+    <Titel>Cinematic Memories</Titel>
+    <Kurz>Kombiniere Mosaik, bewegte Layouts, Tiefe und Fotogeschichten.</Kurz>
+    <Erklärung>Aktiviere das Filmprogramm und stelle unter „Regie“ die gewünschten Szenenanteile ein. Hier bestimmst du die Gestaltung, die Fotoauswahl und den Leistungsbedarf.</Erklärung>
+    <Suchbegriffe>cinema movie film slideshow mosaic depth stories smart transitions ambient cinema</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tab20">
+    <Titel>Favoriten</Titel>
+    <Kurz>Öffne häufig verwendete Einstellungen.</Kurz>
+    <Erklärung>Markiere eine Einstellung mit dem Stern, um sie hier wiederzufinden. Ein weiterer Klick auf den Stern entfernt die Markierung. Der Wert der Einstellung bleibt erhalten.</Erklärung>
+    <Suchbegriffe>favorites favourites bookmarks starred Schnellzugriff Lesezeichen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="ZurueckSchritt">
+    <Titel>Änderung rückgängig machen</Titel>
+    <Kurz>Gehe einen Bearbeitungsschritt zurück.</Kurz>
+    <Erklärung>Lichtspielhaus fasst aufeinanderfolgende Anpassungen zusammen und behält bis zu 50 Schritte. Über „Vor“ kannst du den zuletzt zurückgenommenen Schritt wiederherstellen.</Erklärung>
+    <Suchbegriffe>undo back zurück Verlauf</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Wieder">
+    <Titel>Änderung wiederholen</Titel>
+    <Kurz>Stelle eine zurückgenommene Änderung wieder her.</Kurz>
+    <Erklärung>Mit „Vor“ gehst du im Bearbeitungsverlauf vorwärts. Änderst du nach „Zurück“ eine Einstellung, beginnt an dieser Stelle eine neue Folge.</Erklärung>
+    <Suchbegriffe>redo forward vor wiederherstellen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Vergleich">
+    <Titel>Vorher und Jetzt</Titel>
+    <Kurz>Vergleiche die Vorschau mit dem Stand beim Öffnen.</Kurz>
+    <Erklärung>„Vorher“ lädt den ursprünglichen Stand in die Vorschau. „Jetzt“ zeigt deine Bearbeitung wieder an. Bei zufälliger Bildfolge können die gezeigten Fotos voneinander abweichen.</Erklärung>
+    <Suchbegriffe>compare before after comparison Vorschau Vergleich</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dunkel">
+    <Titel>Dunkles Design</Titel>
+    <Kurz>Wechsle zwischen der dunkelblauen und der hellen Oberfläche.</Kurz>
+    <Erklärung>Lichtspielhaus startet immer dunkelblau. Zum hellen Design wechselst du für die laufende Sitzung. „Speichern“ und ein Profilwechsel lassen die aktuelle Oberfläche unverändert. Die Farbe hinter deinen Fotos wählst du unter „Rahmen &amp; Licht“.</Erklärung>
+    <Suchbegriffe>dark mode theme night Dunkelmodus Nachtmodus hell helles Design dunkelblau Oberflächenfarbe Farbwahl Farben Oberfläche</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Messung">
+    <Titel>FPS &amp; RAM</Titel>
+    <Kurz>Blende Leistungswerte unter der Vorschau ein.</Kurz>
+    <Erklärung>Du siehst die Bildrate der kleinen Vorschau, den Arbeitsspeicher des Prozesses und die Zeit für den zuletzt vorbereiteten Schritt. Für einen längeren Test öffne „Motiv &amp; Leistung“.</Erklärung>
+    <Suchbegriffe>performance statistics memory frame rate latency ruckeln Speicher Ladezeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Gross">
+    <Titel>Vorschau vergrößern</Titel>
+    <Kurz>Öffne die laufende Vorschau in einem größeren Fenster.</Kurz>
+    <Erklärung>Passe die Fenstergröße an, um Details und Texte zu prüfen. Esc schließt die vergrößerte Ansicht. Für die echte Monitoranordnung verwende „Vollbild testen“.</Erklärung>
+    <Suchbegriffe>preview enlarge resize large window Live-Vorschau</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Testen">
+    <Titel>Vollbild testen</Titel>
+    <Kurz>Starte die aktuelle Auswahl auf deinen Monitoren.</Kurz>
+    <Erklärung>Die Diashow läuft mit den eingestellten Zeiten. Eine Taste, ein Klick oder eine deutliche Mausbewegung bringt dich zurück. Der Test lässt den PC entsperrt.</Erklärung>
+    <Suchbegriffe>full screen fullscreen preview screensaver test Bildschirmschoner</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Suche">
+    <Titel>Globale Suche</Titel>
+    <Kurz>Finde Einstellungen, Profile und Hilfetexte mit Strg + F.</Kurz>
+    <Erklärung>Gib einen oder mehrere Begriffe ein, etwa „Uhr verschieben“ oder „Dolly Zoom“. Die Suche berücksichtigt auch englische Begriffe und ausgeblendete Bereiche. Wähle einen Treffer, um zum Ziel zu springen.</Erklärung>
+    <Suchbegriffe>search find settings help suchen Suchverlauf Tastenkürzel</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Einfach">
+    <Titel>Menü kürzen</Titel>
+    <Kurz>Blende selten benötigte Bereiche aus.</Kurz>
+    <Erklärung>Der einfache Modus verkürzt die Navigation und lässt deine Einstellungen bestehen. Über die Suche erreichst du weiterhin die erweiterten Funktionen.</Erklärung>
+    <Suchbegriffe>simple easy basic advanced expert Expertenmodus Expertenfunktionen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Durchsuchen">
+    <Titel>Fotoordner suchen</Titel>
+    <Kurz>Wähle einen Ordner im Windows-Dialog.</Kurz>
+    <Erklärung>Wähle einen lokalen Ordner oder ein erreichbares Netzlaufwerk. Einen bekannten NAS-Pfad kannst du auch direkt ins Pfadfeld einfügen.</Erklärung>
+    <Suchbegriffe>browse folder pictures network NAS Netzwerk Ordnerauswahl</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Pfad">
+    <Titel>Pfad zum Fotoordner</Titel>
+    <Kurz>Füge einen lokalen Pfad oder eine Netzwerkfreigabe ein.</Kurz>
+    <Erklärung>Gib pro Eintrag einen Pfad wie D:\Fotos oder \\NAS\Bilder an und bestätige mit Enter. Der Zugriff auf eine Freigabe erfolgt mit deinem Windows-Konto.</Erklärung>
+    <Suchbegriffe>path directory folder UNC network share NAS Netzwerk Netzlaufwerk</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Hinzufuegen">
+    <Titel>Fotoordner hinzufügen</Titel>
+    <Kurz>Prüfe den eingegebenen Ordner und übernimm ihn in die Liste.</Kurz>
+    <Erklärung>Warte die Pfadprüfung ab. Wenn eine Netzwerkquelle nicht erreichbar ist, prüfe die Freigabe im Explorer und versuche es erneut.</Erklärung>
+    <Suchbegriffe>add photo folder source network Netzwerk NAS hinzufügen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ordner">
+    <Titel>Fotoordner</Titel>
+    <Kurz>Verwalte die Quellen der Diashow.</Kurz>
+    <Erklärung>Ziehe jeweils einen Ordner in die Liste. Ein Doppelklick oder F2 öffnet einen Eintrag zur Bearbeitung. Ohne eigene Quellen nutzt die Vorschau Windows-Beispielbilder.</Erklärung>
+    <Suchbegriffe>photo folders sources directory path network share NAS Netzwerk Bilderordner</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Unterordner">
+    <Titel>Unterordner einbeziehen</Titel>
+    <Kurz>Suche Fotos auch in tiefer liegenden Ordnern.</Kurz>
+    <Erklärung>Aktiviere die Option für nach Jahren oder Ereignissen sortierte Sammlungen. Versteckte Unterordner, Systemordner und Verzeichnisverknüpfungen überspringt Lichtspielhaus.</Erklärung>
+    <Suchbegriffe>subfolders recursive directories Unterverzeichnisse rekursiv</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Aendern">
+    <Titel>Fotoordner bearbeiten</Titel>
+    <Kurz>Ändere den markierten Ordnerpfad.</Kurz>
+    <Erklärung>Markiere eine Quelle und öffne sie mit „Bearbeiten“ oder F2. Passe den Pfad an und bestätige ihn mit Enter. Der Ordner selbst bleibt an seinem Ort.</Erklärung>
+    <Suchbegriffe>edit change folder path Quelle ändern</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Entfernen">
+    <Titel>Fotoordner entfernen</Titel>
+    <Kurz>Nimm die markierte Quelle aus der Liste.</Kurz>
+    <Erklärung>Nach dem Entfernen verwendet die Diashow diesen Listeneintrag nicht mehr. Die Fotos und Ordner auf dem Laufwerk bleiben erhalten.</Erklärung>
+    <Suchbegriffe>remove folder source löschen abwählen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Profil">
+    <Titel>Profil auswählen</Titel>
+    <Kurz>Übernimm eine Vorlage oder einen eigenen Stil.</Kurz>
+    <Erklärung>Die Auswahl lädt die Einstellungen des Profils. Sichere eigene Anpassungen bei Bedarf vorher als neues Profil. Für einen Vergleich ohne Umstellung öffne die Profilgalerie.</Erklärung>
+    <Suchbegriffe>select profile preset style Vorlage Profilwahl</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Weiter">
+    <Titel>Nächste Szene</Titel>
+    <Kurz>Springe in der Vorschau zum nächsten Wechsel.</Kurz>
+    <Erklärung>So prüfst du den nächsten Schritt ohne die ganze Wartezeit. Bei großen Dateien oder Netzwerkquellen kann das Vorbereiten der Bilder etwas dauern.</Erklärung>
+    <Suchbegriffe>next scene skip preview überspringen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Standard">
+    <Titel>Bereich zurücksetzen</Titel>
+    <Kurz>Stelle die Vorgaben des geöffneten Bereichs wieder her.</Kurz>
+    <Erklärung>Prüfe die Änderungen in der Vorschau. Über „Zurück“ kannst du einen erfassten Schritt wiederherstellen. „Speichern“ übernimmt den neuen Stand.</Erklärung>
+    <Suchbegriffe>reset defaults factory restore Standardwerte</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Abbruch">
+    <Titel>Abbrechen</Titel>
+    <Kurz>Schließe das Fenster und verwerfe ungespeicherte Einstellungen.</Kurz>
+    <Erklärung>Der zuletzt gespeicherte Stand bleibt erhalten. Bereits exportierte Dateien oder Änderungen am lokalen Zwischenspeicher bleiben bestehen.</Erklärung>
+    <Suchbegriffe>cancel close discard exit verwerfen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Speichern">
+    <Titel>Speichern</Titel>
+    <Kurz>Übernimm die aktuellen Einstellungen für die nächste Wiedergabe.</Kurz>
+    <Erklärung>Nach einer Änderung schlägt Lichtspielhaus eine neue Variante vor. Eigene Profile kannst du auch direkt aktualisieren. Die vorige Version liegt im Profilordner unter „Sicherungen“. Die Vorlagen bleiben unverändert. Die Oberflächenfarbe gilt nur für die aktuelle Sitzung.</Erklärung>
+    <Suchbegriffe>save apply preferences bestätigen übernehmen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Modus">
+    <Titel>Bildfolge wählen</Titel>
+    <Kurz>Wechsle zwischen Einzelbildern, Collagen und den Pro-Modi.</Kurz>
+    <Erklärung>Für eine klassische Diashow wähle „Nur Einzelbilder“. Living Collage bewegt die Bildkanten. Die Pro-Modi ergänzen Layouts und Zeitfenster. Cinematic Pro bietet zusätzlich Kamera, Fotowand und Motivschutz.</Erklärung>
+    <Suchbegriffe>slideshow mode playback sequence picture order Wiedergabemodus Diashow</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Sekunden">
+    <Titel>Intervall</Titel>
+    <Kurz>Bestimme den Abstand zwischen zwei Bildwechseln.</Kurz>
+    <Erklärung>Wähle die gewünschte Zeit für die Bildfolge. Lange Übergänge können den Abstand vergrößern. Die kleine Vorschau verkürzt lange Intervalle, der Vollbildtest zeigt das gewählte Tempo.</Erklärung>
+    <Suchbegriffe>interval duration timer seconds delay speed Anzeigedauer Geschwindigkeit Standzeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="ZuZeiten">
+    <Titel>Zum Ablauf</Titel>
+    <Kurz>Öffne die Zeitfenster der Pro-Bildfolge.</Kurz>
+    <Erklärung>Unter „Ablauf“ kannst du die Zeiten für einzelne Fotos, Layouts und Vollbilder getrennt festlegen. Gleiche Von- und Bis-Werte ergeben ein festes Intervall.</Erklärung>
+    <Suchbegriffe>timing interval schedule Dauer Zeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Minimum">
+    <Titel>Fotos ab</Titel>
+    <Kurz>Lege die kleinste gewünschte Fotoanzahl je Collage fest.</Kurz>
+    <Erklärung>Wähle zwischen zwei und neun Fotos. Für eine feste Anzahl setze „Fotos bis“ auf denselben Wert. Die tatsächliche Anzahl hängt von den verfügbaren Bildern ab.</Erklärung>
+    <Suchbegriffe>minimum photos tiles count Bilderzahl Kachelanzahl Untergrenze</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Maximum">
+    <Titel>Fotos bis</Titel>
+    <Kurz>Begrenze die Anzahl der Fotos in einer Collage.</Kurz>
+    <Erklärung>Ein kleiner Wert lässt mehr Platz pro Motiv. Wenn du die Obergrenze unter „Fotos ab“ senkst, passt Lichtspielhaus die Untergrenze automatisch an.</Erklärung>
+    <Suchbegriffe>maximum photos tiles count Bilderzahl Kachelanzahl Obergrenze</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Wechsel">
+    <Titel>Übergang der Bildfolge</Titel>
+    <Kurz>Wähle, wie das nächste Bild erscheint.</Kurz>
+    <Erklärung>„Überblenden“ wechselt sanft zwischen Bildern. In einer Collage kannst du einzelne Kacheln austauschen oder ein Foto entfalten. Living Collage steuert den Wechsel selbst.</Erklärung>
+    <Suchbegriffe>transition fade dissolve blend tile effect Überblendung Kachelwechsel</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Effekt">
+    <Titel>Vollbildübergang</Titel>
+    <Kurz>Wähle den Entfaltungseffekt für Living Collage Pro.</Kurz>
+    <Erklärung>Bei „Soft Expand“ wächst das Foto über die Collage. Bei „Push &amp; Flow“ weichen die benachbarten Kacheln aus. Mit „Beide im Wechsel“ wechseln sich die Varianten ab.</Erklärung>
+    <Suchbegriffe>fullscreen transition expand effect Vollbilder Entfalten</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="ZuEffekten">
+    <Titel>Übergänge auswählen</Titel>
+    <Kurz>Öffne die Vollbildeffekte von Cinematic Pro.</Kurz>
+    <Erklärung>Markiere einen oder mehrere Effekte, passe die jeweilige Dauer an und probiere sie einzeln aus. Unter „Darstellung“ kannst du Vollbilder aktivieren.</Erklärung>
+    <Suchbegriffe>transitions effects fullscreen Auswahl</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Abstand">
+    <Titel>Bildabstand</Titel>
+    <Kurz>Verändere den Zwischenraum zwischen den Fotos.</Kurz>
+    <Erklärung>Mit „Ohne“ stoßen die Kacheln direkt aneinander. Größere Abstände machen den gewählten Hintergrund sichtbar. Für breitere Rahmen nutze „Rahmen &amp; Licht“.</Erklärung>
+    <Suchbegriffe>spacing gap padding margin Abstand Zwischenraum Raster</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Einpassen">
+    <Titel>Bildausschnitt</Titel>
+    <Kurz>Wähle zwischen Ausfüllen und vollständigem Einpassen.</Kurz>
+    <Erklärung>Beim Ausfüllen beschneidet Lichtspielhaus gegebenenfalls die Bildränder. Beim Einpassen bleibt das ganze Foto sichtbar, dafür können schwarze Ränder entstehen. Für eine feinere Grenze öffne „Motiv &amp; Leistung“.</Erklärung>
+    <Suchbegriffe>crop fit fill resize clipping Bildanpassung zuschneiden Beschnitt schwarze Balken Ränder</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Vollbilder">
+    <Titel>Fotos ins Vollbild holen</Titel>
+    <Kurz>Lass ein einzelnes Foto aus der Collage herauswachsen.</Kurz>
+    <Erklärung>Das Foto entfaltet sich und kehrt in die Collage zurück. Bei eigener Regie in Cinematic Gallery ist diese Auswahl mit dem Abschnitt „Entfalten“ verbunden.</Erklärung>
+    <Suchbegriffe>fullscreen unfold expand Einzelbild Entfalten</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Mischen">
+    <Titel>Fotos mischen</Titel>
+    <Kurz>Zeige die Fotos in zufälliger Reihenfolge.</Kurz>
+    <Erklärung>Aktiviere die Zufallsfolge für eine abwechslungsreiche Auswahl. In Cinematic Pro kann Lichtspielhaus dabei mehrere Kandidaten nach Farbe und Bildqualität vergleichen.</Erklärung>
+    <Suchbegriffe>shuffle random order Zufall Reihenfolge mischen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Uhr">
+    <Titel>Uhrzeit und Datum anzeigen</Titel>
+    <Kurz>Schalte Uhr und Datum gemeinsam ein oder aus.</Kurz>
+    <Erklärung>Für die Uhr allein wähle unter „Uhr &amp; Text“ die Ebene „Uhr“ und aktiviere „Einblenden“. Die beiden Kalenderanzeigen erscheinen auf dem Hauptbildschirm.</Erklärung>
+    <Suchbegriffe>clock time date overlay Uhr Datum anzeigen ausblenden</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TextAn">
+    <Titel>Uhr &amp; Text öffnen</Titel>
+    <Kurz>Wechsle zur Bearbeitung der Beschriftungen.</Kurz>
+    <Erklärung>Wähle dort die Uhr, das Datum oder ein Textfeld. Verändere Schrift, Position und Sichtbarkeit für jede Ebene einzeln.</Erklärung>
+    <Suchbegriffe>clock text date caption Schrift Beschriftung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tempo">
+    <Titel>Bewegungsstärke</Titel>
+    <Kurz>Regle die Bewegung innerhalb der Fotos.</Kurz>
+    <Erklärung>„Dezent“ lässt die Kamera ruhig fahren, „Lebhaft“ betont die Bewegung. „Aus“ schaltet den normalen Zoom und Schwenk ab. Bewegte Trennlinien und das Filmprogramm haben eigene Animationen.</Erklärung>
+    <Suchbegriffe>motion strength speed movement camera intensity Geschwindigkeit Kamerabewegung still</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Bildrate">
+    <Titel>Bildrate</Titel>
+    <Kurz>Begrenze die Zahl der dargestellten Bilder pro Sekunde.</Kurz>
+    <Erklärung>Starte mit „Automatisch“. Bei Ruckeln teste 30 oder 60 FPS und vergleiche die Vorschau. Die tatsächlich erreichbare Bildrate hängt unter anderem von Monitor, Auflösung und Grafikkarte ab.</Erklärung>
+    <Suchbegriffe>fps frame rate refresh stutter lag ruckeln flüssig Leistung Hertz Hz</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zoom">
+    <Titel>Zoomgeschwindigkeit</Titel>
+    <Kurz>Regle, wie schnell die Kamera näher kommt und wieder zurückfährt.</Kurz>
+    <Erklärung>0 % schaltet die normale Zoombewegung ab. 100 % entspricht dem Grundtempo, 200 % verdoppelt es. Probiere für eine ruhige Darstellung 50 bis 75 % und aktiviere die Bewegungsstärke.</Erklärung>
+    <Suchbegriffe>zoom speed strength zooming magnification Zoomstärke Vergrößerung Geschwindigkeit Annäherung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Schwenk">
+    <Titel>Schwenkgeschwindigkeit</Titel>
+    <Kurz>Regle das Tempo der Kamerabewegung über das Foto.</Kurz>
+    <Erklärung>0 % stoppt den normalen Schwenk, 100 % entspricht dem Grundtempo. Reduziere den Wert, wenn Motive zu schnell aus dem Ausschnitt wandern. Der Zoom bleibt getrennt regelbar.</Erklärung>
+    <Suchbegriffe>pan panning speed camera motion Geschwindigkeit Bewegung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dauer">
+    <Titel>Übergangsdauer</Titel>
+    <Kurz>Bestimme, wie lange ein einzelner Wechsel dauert.</Kurz>
+    <Erklärung>Wähle 0,5 bis 5 Sekunden. Längere Werte wirken sanfter. In Cinematic Pro gilt diese Zeit für einzelne Fotowechsel. Für Vollbildeffekte findest du eigene Regler unter „Übergänge“.</Erklärung>
+    <Suchbegriffe>transition speed duration fade Überblendzeit Geschwindigkeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Grenzen">
+    <Titel>Bewegung der Trennlinien</Titel>
+    <Kurz>Lass die Kanten der Collage mehr oder weniger wandern.</Kurz>
+    <Erklärung>0 % hält die Trennlinien ruhig. Höhere Werte verändern die Kachelgrößen stärker. So kannst du Bewegung in die Collage bringen, auch wenn Zoom und Schwenk ausgeschaltet sind.</Erklärung>
+    <Suchbegriffe>grid lines borders dividers motion animation Bildkanten bewegliche Kacheln</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="AlleLayouts">
+    <Titel>Alle Layouts auswählen</Titel>
+    <Kurz>Aktiviere alle sieben Anordnungen.</Kurz>
+    <Erklärung>Die Auswahlmethode entscheidet, welche der markierten Anordnungen als Nächstes erscheint. Für einen Durchlauf in Kartenreihenfolge wähle „Nacheinander“.</Erklärung>
+    <Suchbegriffe>select all layouts markieren</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Leeren">
+    <Titel>Layoutauswahl aufheben</Titel>
+    <Kurz>Entferne alle Layoutmarkierungen.</Kurz>
+    <Erklärung>Markiere anschließend mindestens eine Karte, damit die Pro-Collage wieder abspielen kann. Bei „Fest“ genügt ein Klick auf die gewünschte Karte.</Erklärung>
+    <Suchbegriffe>clear deselect layouts abwählen leeren</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Layout0">
+    <Titel>Classic</Titel>
+    <Kurz>Gruppiere die Fotos nach ihrer Anzahl.</Kurz>
+    <Erklärung>Die Anzahl der Fotos bestimmt die Aufteilung in zwei oder drei Gruppen. Geeignet für Sammlungen mit gemischten Bildformaten.</Erklärung>
+    <Suchbegriffe>layout collage classic grid klassisch</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Layout1">
+    <Titel>Hero</Titel>
+    <Kurz>Ein großes Foto und kleinere Motive daneben.</Kurz>
+    <Erklärung>Ein Foto erhält besonders viel Platz. Die kleineren Kacheln daneben zeigen ergänzende Motive.</Erklärung>
+    <Suchbegriffe>layout collage hero feature Leitbild</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Layout2">
+    <Titel>Panorama</Titel>
+    <Kurz>Breite, horizontale Bildflächen.</Kurz>
+    <Erklärung>Die breiten Flächen eignen sich für Landschaften. Aktiviere für die intelligente Auswahl zusätzlich die Panoramaoption unter „Motiv &amp; Leistung“.</Erklärung>
+    <Suchbegriffe>layout collage panoramic wide Querformat</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Layout3">
+    <Titel>Filmstreifen</Titel>
+    <Kurz>Schmale, vertikale Streifen über die ganze Höhe.</Kurz>
+    <Erklärung>Mehrere schmale Hochformate stehen nebeneinander. Senke die Fotoanzahl, wenn zu viel von den Seiten abgeschnitten wird.</Erklärung>
+    <Suchbegriffe>layout collage filmstrip vertical Hochformat</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Layout4">
+    <Titel>Mosaik</Titel>
+    <Kurz>Unterschiedlich große, versetzte Kacheln.</Kurz>
+    <Erklärung>Versetzte, unterschiedlich große Flächen bringen Abwechslung in eine Folge ähnlicher Motive. Der Bildabstand betont die Aufteilung.</Erklärung>
+    <Suchbegriffe>layout collage mosaic tiles Kacheln</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Layout5">
+    <Titel>Editorial</Titel>
+    <Kurz>Ein Titelmotiv zwischen zwei Bildspalten.</Kurz>
+    <Erklärung>Ein zentrales Foto steht zwischen kleineren Bildgruppen. Ab drei Fotos ist die Aufteilung besonders gut zu erkennen.</Erklärung>
+    <Suchbegriffe>layout collage editorial magazine Titelbild</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Layout6">
+    <Titel>Floating Grid</Titel>
+    <Kurz>Ein gleichmäßiges Raster mit wandernden Trennlinien.</Kurz>
+    <Erklärung>Ein gleichmäßiges Raster verändert seine Kachelgrößen. Bewege die Trennlinien unter „Bewegung“ stärker oder stelle sie mit 0 % ruhig.</Erklärung>
+    <Suchbegriffe>layout collage floating grid Raster Bewegung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Wahl">
+    <Titel>Layoutauswahl</Titel>
+    <Kurz>Wähle, wie Lichtspielhaus die markierten Layouts abruft.</Kurz>
+    <Erklärung>„Intelligent“ bevorzugt wenig Beschnitt. „Zufällig“ mischt die Auswahl. „Nacheinander“ folgt den Karten von links nach rechts. Bei „Fest“ bleibt nur die angeklickte Karte aktiv.</Erklärung>
+    <Suchbegriffe>layout selection random order fixed smart Auswahlverfahren Reihenfolge</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Sperre">
+    <Titel>Layoutwiederholung verhindern</Titel>
+    <Kurz>Vermeide dasselbe Layout zweimal hintereinander.</Kurz>
+    <Erklärung>Markiere mindestens zwei Karten und wähle „Zufällig“ oder „Intelligent“. Bei einem festen Layout oder einer festen Reihenfolge ist diese Sperre überflüssig.</Erklärung>
+    <Suchbegriffe>prevent repeat layout repetition Wiederholung Sperre</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fliessend">
+    <Titel>Fließende Layoutübergänge</Titel>
+    <Kurz>Lass die Kacheln sanft in die neue Aufteilung gleiten.</Kurz>
+    <Erklärung>Aktiviere die Option für weiche Layoutwechsel. Unter „Ablauf“ stellst du die Dauer ein. Ohne diese Option wechselt die Anordnung direkt.</Erklärung>
+    <Suchbegriffe>smooth transition animate layout change fließend weich</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="AktivierePro">
+    <Titel>Living Collage Pro aktivieren</Titel>
+    <Kurz>Wechsle zur Bildfolge mit Layoutwahl und Zeitfenstern.</Kurz>
+    <Erklärung>Die Auswahl schaltet die Bereiche „Layouts“ und „Ablauf“ frei. Für zusätzliche Kamera- und Fotowandfunktionen kannst du unter „Darstellung“ auch Cinematic Pro wählen.</Erklärung>
+    <Suchbegriffe>enable pro mode Bildfolge aktivieren</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="FotoVon">
+    <Titel>Fotowechsel · von</Titel>
+    <Kurz>Setze die untere Zeitgrenze für „Fotowechsel“.</Kurz>
+    <Erklärung>Dieses Intervall steuert den Austausch einzelner Fotos innerhalb der Collage. Gleiche Werte bei „Von“ und „Bis“ ergeben eine feste Zeit in Sekunden.</Erklärung>
+    <Suchbegriffe>minimum duration seconds photo swap Zeitfenster Dauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="FotoBis">
+    <Titel>Fotowechsel · bis</Titel>
+    <Kurz>Setze die obere Zeitgrenze für „Fotowechsel“.</Kurz>
+    <Erklärung>Dieses Intervall steuert den Austausch einzelner Fotos innerhalb der Collage. Ein höherer Bis-Wert lässt die Zeit innerhalb der beiden Grenzen variieren.</Erklärung>
+    <Suchbegriffe>maximum duration seconds photo swap Zeitfenster Dauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="FormVon">
+    <Titel>Layoutwechsel · von</Titel>
+    <Kurz>Setze die untere Zeitgrenze für „Layoutwechsel“.</Kurz>
+    <Erklärung>Dieses Intervall bestimmt, wann die nächste Aufteilung erscheint. Für einzelne Zeitfenster wähle unter „Fotowand“ die „Klassische Collage“. Gleiche Werte bei „Von“ und „Bis“ ergeben eine feste Zeit in Sekunden.</Erklärung>
+    <Suchbegriffe>minimum duration seconds layout change Zeitfenster Dauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="FormBis">
+    <Titel>Layoutwechsel · bis</Titel>
+    <Kurz>Setze die obere Zeitgrenze für „Layoutwechsel“.</Kurz>
+    <Erklärung>Dieses Intervall bestimmt, wann die nächste Aufteilung erscheint. Für einzelne Zeitfenster wähle unter „Fotowand“ die „Klassische Collage“. Ein höherer Bis-Wert lässt die Zeit innerhalb der beiden Grenzen variieren.</Erklärung>
+    <Suchbegriffe>maximum duration seconds layout change Zeitfenster Dauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="VollVon">
+    <Titel>Vollbildwechsel · von</Titel>
+    <Kurz>Setze die untere Zeitgrenze für „Vollbildwechsel“.</Kurz>
+    <Erklärung>Dieses Intervall steuert den Aufruf eines Vollbilds aus der klassischen Collage. Aktiviere dazu unter „Darstellung“ die Vollbilder. Gleiche Werte bei „Von“ und „Bis“ ergeben eine feste Zeit in Sekunden.</Erklärung>
+    <Suchbegriffe>minimum duration seconds fullscreen interval Zeitfenster Dauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="VollBis">
+    <Titel>Vollbildwechsel · bis</Titel>
+    <Kurz>Setze die obere Zeitgrenze für „Vollbildwechsel“.</Kurz>
+    <Erklärung>Dieses Intervall steuert den Aufruf eines Vollbilds aus der klassischen Collage. Aktiviere dazu unter „Darstellung“ die Vollbilder. Ein höherer Bis-Wert lässt die Zeit innerhalb der beiden Grenzen variieren.</Erklärung>
+    <Suchbegriffe>maximum duration seconds fullscreen interval Zeitfenster Dauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="HaltVon">
+    <Titel>Vollbildanzeige · von</Titel>
+    <Kurz>Setze die untere Zeitgrenze für „Vollbildanzeige“.</Kurz>
+    <Erklärung>Die Haltezeit beginnt nach dem Entfalten und endet vor der Rückfahrt. Die Dauer der Übergänge kommt hinzu. Gleiche Werte bei „Von“ und „Bis“ ergeben eine feste Zeit in Sekunden.</Erklärung>
+    <Suchbegriffe>minimum duration seconds fullscreen hold Standzeit Zeitfenster Dauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="HaltBis">
+    <Titel>Vollbildanzeige · bis</Titel>
+    <Kurz>Setze die obere Zeitgrenze für „Vollbildanzeige“.</Kurz>
+    <Erklärung>Die Haltezeit beginnt nach dem Entfalten und endet vor der Rückfahrt. Die Dauer der Übergänge kommt hinzu. Ein höherer Bis-Wert lässt die Zeit innerhalb der beiden Grenzen variieren.</Erklärung>
+    <Suchbegriffe>maximum duration seconds fullscreen hold Standzeit Zeitfenster Dauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Formzeit">
+    <Titel>Dauer des Layoutübergangs</Titel>
+    <Kurz>Bestimme die Dauer der Umordnung.</Kurz>
+    <Erklärung>Für fließende Wechsel stehen 0,5 bis 8 Sekunden zur Wahl. Aktiviere unter „Layouts“ die fließenden Übergänge und verlängere die Dauer für eine langsamere Bewegung.</Erklärung>
+    <Suchbegriffe>layout transition duration speed Geschwindigkeit Wechselzeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Uebernahme">
+    <Titel>Fotos beim Layoutwechsel</Titel>
+    <Kurz>Bestimme, welche Fotos in der neuen Collage bleiben.</Kurz>
+    <Erklärung>Tausche möglichst alle Bilder aus oder behalte ein möglichst neues Foto. „Wie in Version 1.5“ übernimmt so viele wie möglich. Bei wenigen verfügbaren Fotos kann sich die Auswahl überschneiden.</Erklärung>
+    <Suchbegriffe>carry over replace photos repeat reuse Wiederholung übernehmen behalten</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="KinoAn">
+    <Titel>Cinematic Pro aktivieren</Titel>
+    <Kurz>Wechsle zur Bildfolge mit erweiterten Kamera- und Galerieoptionen.</Kurz>
+    <Erklärung>Die Bildfolge „Cinematic Pro“ öffnet die erweiterten Bereiche. Deine Fotoordner und Layouts bleiben erhalten. Prüfe die Änderung in der Vorschau, bevor du sie speicherst.</Erklärung>
+    <Suchbegriffe>enable cinematic pro mode Bildfolge aktivieren</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Automatik">
+    <Titel>Kamerafahrt intelligent wählen</Titel>
+    <Kurz>Passe die Fahrt an das Bildformat und erkannte Motive an.</Kurz>
+    <Erklärung>Bei sehr breiten Fotos bevorzugt Lichtspielhaus „Panoramic“, bei erkannten Gesichtern „Smart Focus“. Die Automatik verwendet ausschließlich markierte Fahrten.</Erklärung>
+    <Suchbegriffe>smart camera auto select automatic Kamerawahl Motiv</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Gesichter">
+    <Titel>Gesichter im Bild halten</Titel>
+    <Kurz>Schütze erkannte Gesichter beim Zuschneiden und Zoomen.</Kurz>
+    <Erklärung>Die lokale Windows-Gesichtserkennung hilft, den Ausschnitt auf Personen auszurichten. Sie bestimmt keine Identität und kann Gesichter übersehen. Prüfe wichtige Gruppenfotos in der Vorschau.</Erklärung>
+    <Suchbegriffe>face detection people protect faces Gesicht Gesichtserkennung Motivschutz Personen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Motive">
+    <Titel>Ausschnitt am Motiv ausrichten</Titel>
+    <Kurz>Bevorzuge markante Bildbereiche beim Schwenken.</Kurz>
+    <Erklärung>Kontraste und Farbunterschiede helfen, den Bildschwerpunkt zu schätzen. „Smart Focus“ richtet die Kamera besonders deutlich darauf aus. Probiere bei Gruppenbildern auch den Gesichtsschutz.</Erklärung>
+    <Suchbegriffe>subject focus protection crop Gesicht Motivschutz Motiv erkennen zuschneiden</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fahrt0">
+    <Titel>Slow Zoom</Titel>
+    <Kurz>Fahre ruhig an das Motiv heran.</Kurz>
+    <Erklärung>Die Kamera beginnt mit einem größeren Ausschnitt und nähert sich langsam. Unter „Bewegung“ regelt die Zoomgeschwindigkeit das Tempo.</Erklärung>
+    <Suchbegriffe>camera motion zoom in slow Annäherung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Slow Zoom testen">
+    <Titel>Slow Zoom testen</Titel>
+    <Kurz>Spiele die Kamerafahrt einzeln ab.</Kurz>
+    <Erklärung>Die Kamera beginnt mit einem größeren Ausschnitt und nähert sich langsam. Unter „Bewegung“ regelt die Zoomgeschwindigkeit das Tempo. Sobald die Vorschau Fotos zeigt, kannst du die Fahrt mit dem Dreieck testen.</Erklärung>
+    <Suchbegriffe>camera preview demo Kamerafahrt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fahrt1">
+    <Titel>Reveal</Titel>
+    <Kurz>Öffne den Blick vom Detail zur Übersicht.</Kurz>
+    <Erklärung>Die Fahrt beginnt näher am Motiv und zeigt allmählich mehr vom Bild. Bei Hochformaten kann die intelligente Kamerawahl diese Fahrt bevorzugen.</Erklärung>
+    <Suchbegriffe>camera motion zoom out reveal herauszoomen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Reveal testen">
+    <Titel>Reveal testen</Titel>
+    <Kurz>Spiele die Kamerafahrt einzeln ab.</Kurz>
+    <Erklärung>Die Fahrt beginnt näher am Motiv und zeigt allmählich mehr vom Bild. Bei Hochformaten kann die intelligente Kamerawahl diese Fahrt bevorzugen. Sobald die Vorschau Fotos zeigt, kannst du die Fahrt mit dem Dreieck testen.</Erklärung>
+    <Suchbegriffe>camera preview demo Kamerafahrt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fahrt2">
+    <Titel>Panoramic</Titel>
+    <Kurz>Schwenke überwiegend waagrecht durch das Bild.</Kurz>
+    <Erklärung>Die Kamera folgt der Breite des Bildes. Die Fahrt eignet sich für Landschaften und weite Gruppenaufnahmen. Passe die Schwenkgeschwindigkeit unter „Bewegung“ an.</Erklärung>
+    <Suchbegriffe>camera motion horizontal pan panorama</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Panoramic testen">
+    <Titel>Panoramic testen</Titel>
+    <Kurz>Spiele die Kamerafahrt einzeln ab.</Kurz>
+    <Erklärung>Die Kamera folgt der Breite des Bildes. Die Fahrt eignet sich für Landschaften und weite Gruppenaufnahmen. Passe die Schwenkgeschwindigkeit unter „Bewegung“ an. Sobald die Vorschau Fotos zeigt, kannst du die Fahrt mit dem Dreieck testen.</Erklärung>
+    <Suchbegriffe>camera preview demo Kamerafahrt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fahrt3">
+    <Titel>Diagonal</Titel>
+    <Kurz>Bewege den Ausschnitt schräg durch das Foto.</Kurz>
+    <Erklärung>Horizontale und vertikale Bewegung laufen leicht versetzt. Bei knappen Bildrändern hilft eine niedrigere Bewegungsstärke.</Erklärung>
+    <Suchbegriffe>camera motion diagonal pan Schwenk</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Diagonal testen">
+    <Titel>Diagonal testen</Titel>
+    <Kurz>Spiele die Kamerafahrt einzeln ab.</Kurz>
+    <Erklärung>Horizontale und vertikale Bewegung laufen leicht versetzt. Bei knappen Bildrändern hilft eine niedrigere Bewegungsstärke. Sobald die Vorschau Fotos zeigt, kannst du die Fahrt mit dem Dreieck testen.</Erklärung>
+    <Suchbegriffe>camera preview demo Kamerafahrt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fahrt4">
+    <Titel>Orbital</Titel>
+    <Kurz>Führe die Kamera auf einer elliptischen Bahn.</Kurz>
+    <Erklärung>Die Kamera wechselt entlang einer Ellipse zwischen horizontaler und vertikaler Bewegung. Eine niedrige Schwenkgeschwindigkeit macht die Bahn ruhiger.</Erklärung>
+    <Suchbegriffe>camera motion orbit ellipse Kreis</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Orbital testen">
+    <Titel>Orbital testen</Titel>
+    <Kurz>Spiele die Kamerafahrt einzeln ab.</Kurz>
+    <Erklärung>Die Kamera wechselt entlang einer Ellipse zwischen horizontaler und vertikaler Bewegung. Eine niedrige Schwenkgeschwindigkeit macht die Bahn ruhiger. Sobald die Vorschau Fotos zeigt, kannst du die Fahrt mit dem Dreieck testen.</Erklärung>
+    <Suchbegriffe>camera preview demo Kamerafahrt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fahrt5">
+    <Titel>Drift</Titel>
+    <Kurz>Lass die Kamera weich die Richtung wechseln.</Kurz>
+    <Erklärung>Mehrere sanfte Kurven verändern die Richtung während der Fahrt. Für weniger Bewegung senke den Schwenk unter „Bewegung“.</Erklärung>
+    <Suchbegriffe>camera motion drift floating Richtung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Drift testen">
+    <Titel>Drift testen</Titel>
+    <Kurz>Spiele die Kamerafahrt einzeln ab.</Kurz>
+    <Erklärung>Mehrere sanfte Kurven verändern die Richtung während der Fahrt. Für weniger Bewegung senke den Schwenk unter „Bewegung“. Sobald die Vorschau Fotos zeigt, kannst du die Fahrt mit dem Dreieck testen.</Erklärung>
+    <Suchbegriffe>camera preview demo Kamerafahrt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fahrt6">
+    <Titel>Smart Focus</Titel>
+    <Kurz>Fahre gezielt auf ein Motiv oder eine Gruppe zu.</Kurz>
+    <Erklärung>Aktiviere die Motivausrichtung oder die Gesichtserkennung, damit die Kamera erkannte Schwerpunkte berücksichtigen kann.</Erklärung>
+    <Suchbegriffe>camera motion subject focus Gesicht Motivschutz</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Smart Focus testen">
+    <Titel>Smart Focus testen</Titel>
+    <Kurz>Spiele die Kamerafahrt einzeln ab.</Kurz>
+    <Erklärung>Aktiviere die Motivausrichtung oder die Gesichtserkennung, damit die Kamera erkannte Schwerpunkte berücksichtigen kann. Sobald die Vorschau Fotos zeigt, kannst du die Fahrt mit dem Dreieck testen.</Erklärung>
+    <Suchbegriffe>camera preview demo Kamerafahrt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zufall">
+    <Titel>Übergänge mischen</Titel>
+    <Kurz>Spiele die markierten Vollbildeffekte in zufälliger Folge.</Kurz>
+    <Erklärung>Mit mehreren aktiven Effekten vermeidet die Zufallsauswahl die direkte Wiederholung. Deaktiviere die Option für die Reihenfolge von oben nach unten.</Erklärung>
+    <Suchbegriffe>random shuffle transitions order Reihenfolge Zufall</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Effekt0">
+    <Titel>Soft Expand</Titel>
+    <Kurz>Eine Kachel wächst weich über die Collage.</Kurz>
+    <Erklärung>Das gewählte Motiv vergrößert sich, während die übrigen Bilder an ihrer Position bleiben. Das eignet sich für einen ruhigen Übergang.</Erklärung>
+    <Suchbegriffe>fullscreen transition expand overlay vergrößern</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dauer Soft Expand">
+    <Titel>Dauer · Soft Expand</Titel>
+    <Kurz>Stelle die Übergangszeit für „Soft Expand“ ein.</Kurz>
+    <Erklärung>Wähle 0,5 bis 8 Sekunden für den Effekt. Das gewählte Motiv vergrößert sich, während die übrigen Bilder an ihrer Position bleiben. Das eignet sich für einen ruhigen Übergang. Mit dem Dreieck kannst du beide Richtungen prüfen.</Erklärung>
+    <Suchbegriffe>effect duration seconds speed Übergangsdauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Soft Expand testen">
+    <Titel>Soft Expand testen</Titel>
+    <Kurz>Prüfe den Hin- und Rückweg in der Vorschau.</Kurz>
+    <Erklärung>Das gewählte Motiv vergrößert sich, während die übrigen Bilder an ihrer Position bleiben. Das eignet sich für einen ruhigen Übergang. Das Dreieck demonstriert den Effekt mit der eingestellten Dauer.</Erklärung>
+    <Suchbegriffe>transition preview demo Effekt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Effekt1">
+    <Titel>Push &amp; Flow</Titel>
+    <Kurz>Das Hauptfoto schiebt die Nachbarn zur Seite.</Kurz>
+    <Erklärung>Die umgebenden Bilder geben beim Entfalten Platz frei. Bei der Rückfahrt schließt sich die Collage wieder.</Erklärung>
+    <Suchbegriffe>fullscreen transition push shift verdrängen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dauer Push &amp; Flow">
+    <Titel>Dauer · Push &amp; Flow</Titel>
+    <Kurz>Stelle die Übergangszeit für „Push &amp; Flow“ ein.</Kurz>
+    <Erklärung>Wähle 0,5 bis 8 Sekunden für den Effekt. Die umgebenden Bilder geben beim Entfalten Platz frei. Bei der Rückfahrt schließt sich die Collage wieder. Mit dem Dreieck kannst du beide Richtungen prüfen.</Erklärung>
+    <Suchbegriffe>effect duration seconds speed Übergangsdauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Push &amp; Flow testen">
+    <Titel>Push &amp; Flow testen</Titel>
+    <Kurz>Prüfe den Hin- und Rückweg in der Vorschau.</Kurz>
+    <Erklärung>Die umgebenden Bilder geben beim Entfalten Platz frei. Bei der Rückfahrt schließt sich die Collage wieder. Das Dreieck demonstriert den Effekt mit der eingestellten Dauer.</Erklärung>
+    <Suchbegriffe>transition preview demo Effekt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Effekt2">
+    <Titel>Ripple Flow</Titel>
+    <Kurz>Eine Welle läuft durch die Nachbarkacheln.</Kurz>
+    <Erklärung>Weiter entfernte Kacheln reagieren etwas später. Ein längerer Übergang macht die Staffelung leichter erkennbar.</Erklärung>
+    <Suchbegriffe>fullscreen transition ripple wave Welle</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dauer Ripple Flow">
+    <Titel>Dauer · Ripple Flow</Titel>
+    <Kurz>Stelle die Übergangszeit für „Ripple Flow“ ein.</Kurz>
+    <Erklärung>Wähle 0,5 bis 8 Sekunden für den Effekt. Weiter entfernte Kacheln reagieren etwas später. Ein längerer Übergang macht die Staffelung leichter erkennbar. Mit dem Dreieck kannst du beide Richtungen prüfen.</Erklärung>
+    <Suchbegriffe>effect duration seconds speed Übergangsdauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ripple Flow testen">
+    <Titel>Ripple Flow testen</Titel>
+    <Kurz>Prüfe den Hin- und Rückweg in der Vorschau.</Kurz>
+    <Erklärung>Weiter entfernte Kacheln reagieren etwas später. Ein längerer Übergang macht die Staffelung leichter erkennbar. Das Dreieck demonstriert den Effekt mit der eingestellten Dauer.</Erklärung>
+    <Suchbegriffe>transition preview demo Effekt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Effekt3">
+    <Titel>Focus Shift</Titel>
+    <Kurz>Die Umgebung wird weichgezeichnet.</Kurz>
+    <Erklärung>Das Hauptmotiv bleibt scharf, während die Nachbarfotos in den Hintergrund treten. Besonders gut sichtbar ist der Effekt bei detailreichen Motiven.</Erklärung>
+    <Suchbegriffe>fullscreen transition focus blur unscharf Weichzeichnung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dauer Focus Shift">
+    <Titel>Dauer · Focus Shift</Titel>
+    <Kurz>Stelle die Übergangszeit für „Focus Shift“ ein.</Kurz>
+    <Erklärung>Wähle 0,5 bis 8 Sekunden für den Effekt. Das Hauptmotiv bleibt scharf, während die Nachbarfotos in den Hintergrund treten. Besonders gut sichtbar ist der Effekt bei detailreichen Motiven. Mit dem Dreieck kannst du beide Richtungen prüfen.</Erklärung>
+    <Suchbegriffe>effect duration seconds speed Übergangsdauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Focus Shift testen">
+    <Titel>Focus Shift testen</Titel>
+    <Kurz>Prüfe den Hin- und Rückweg in der Vorschau.</Kurz>
+    <Erklärung>Das Hauptmotiv bleibt scharf, während die Nachbarfotos in den Hintergrund treten. Besonders gut sichtbar ist der Effekt bei detailreichen Motiven. Das Dreieck demonstriert den Effekt mit der eingestellten Dauer.</Erklärung>
+    <Suchbegriffe>transition preview demo Effekt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Effekt4">
+    <Titel>Continuous Zoom</Titel>
+    <Kurz>Ein durchgehender Zoom verbindet Collage und Vollbild.</Kurz>
+    <Erklärung>Auch die umliegenden Fotos zoomen mit. Eine längere Dauer macht die Annäherung ruhiger. Motivschutz und Beschnittgrenzen können den zusätzlichen Zoom begrenzen.</Erklärung>
+    <Suchbegriffe>fullscreen transition continuous zoom durchgehend</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dauer Continuous Zoom">
+    <Titel>Dauer · Continuous Zoom</Titel>
+    <Kurz>Stelle die Übergangszeit für „Continuous Zoom“ ein.</Kurz>
+    <Erklärung>Wähle 0,5 bis 8 Sekunden für den Effekt. Auch die umliegenden Fotos zoomen mit. Eine längere Dauer macht die Annäherung ruhiger. Motivschutz und Beschnittgrenzen können den zusätzlichen Zoom begrenzen. Mit dem Dreieck kannst du beide Richtungen prüfen.</Erklärung>
+    <Suchbegriffe>effect duration seconds speed Übergangsdauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Continuous Zoom testen">
+    <Titel>Continuous Zoom testen</Titel>
+    <Kurz>Prüfe den Hin- und Rückweg in der Vorschau.</Kurz>
+    <Erklärung>Auch die umliegenden Fotos zoomen mit. Eine längere Dauer macht die Annäherung ruhiger. Motivschutz und Beschnittgrenzen können den zusätzlichen Zoom begrenzen. Das Dreieck demonstriert den Effekt mit der eingestellten Dauer.</Erklärung>
+    <Suchbegriffe>transition preview demo Effekt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Effekt5">
+    <Titel>Sliding Mosaic</Titel>
+    <Kurz>Die Nachbarfotos gleiten versetzt aus dem Bild.</Kurz>
+    <Erklärung>Die Nachbarkacheln weichen zeitversetzt zu den Bildrändern aus. Bei mehreren Kacheln ist die Bewegung besonders gut zu sehen.</Erklärung>
+    <Suchbegriffe>fullscreen transition slide mosaic verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dauer Sliding Mosaic">
+    <Titel>Dauer · Sliding Mosaic</Titel>
+    <Kurz>Stelle die Übergangszeit für „Sliding Mosaic“ ein.</Kurz>
+    <Erklärung>Wähle 0,5 bis 8 Sekunden für den Effekt. Die Nachbarkacheln weichen zeitversetzt zu den Bildrändern aus. Bei mehreren Kacheln ist die Bewegung besonders gut zu sehen. Mit dem Dreieck kannst du beide Richtungen prüfen.</Erklärung>
+    <Suchbegriffe>effect duration seconds speed Übergangsdauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Sliding Mosaic testen">
+    <Titel>Sliding Mosaic testen</Titel>
+    <Kurz>Prüfe den Hin- und Rückweg in der Vorschau.</Kurz>
+    <Erklärung>Die Nachbarkacheln weichen zeitversetzt zu den Bildrändern aus. Bei mehreren Kacheln ist die Bewegung besonders gut zu sehen. Das Dreieck demonstriert den Effekt mit der eingestellten Dauer.</Erklärung>
+    <Suchbegriffe>transition preview demo Effekt abspielen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Historie">
+    <Titel>Wiedergabeverlauf speichern</Titel>
+    <Kurz>Berücksichtige gezeigte Fotos über mehrere Starts hinweg.</Kurz>
+    <Erklärung>Bei der regulären Wiedergabe speichert Lichtspielhaus lokal Dateikennungen und Angaben zur Anzeige. So kann die Diashow beim nächsten Start an die bisherige Auswahl anknüpfen. Die Vorschau verändert den gespeicherten Verlauf nicht.</Erklärung>
+    <Suchbegriffe>history remember played photos rotation repeat Wiederholung Verlauf Chronik</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Trennen">
+    <Titel>Serienbilder trennen</Titel>
+    <Kurz>Zeige ähnliche Aufnahmen möglichst in zeitlichem Abstand.</Kurz>
+    <Erklärung>Lichtspielhaus vergleicht Bildmerkmale und stellt ähnliche Kandidaten zurück. Das hilft bei Serienaufnahmen im Zufallsmodus. Die Erkennung ist eine Annäherung, alle Dateien bleiben erhalten.</Erklärung>
+    <Suchbegriffe>burst duplicates repeat similar photos Serienbilder Wiederholung doppelte Bilder</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Farbe">
+    <Titel>Farbauswahl aktivieren</Titel>
+    <Kurz>Berücksichtige Farben bei der zufälligen Fotoauswahl.</Kurz>
+    <Erklärung>Unter „Fotoauswahl“ kannst du die Farbstimmung genauer bestimmen. Aktivieren wählt bei natürlicher Auswahl zunächst „Harmonisch“, Ausschalten setzt sie auf „Natürlich“.</Erklärung>
+    <Suchbegriffe>color colour harmony palette Farbharmonie Farbwahl</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Nachladen">
+    <Titel>Neue Fotos suchen</Titel>
+    <Kurz>Prüfe die Quellen regelmäßig im Hintergrund.</Kurz>
+    <Erklärung>Lichtspielhaus sucht etwa jede Minute nach neuen Fotos und erneut erreichbaren Ordnern. Das ist bei einer wachsenden Sammlung oder einem zeitweise getrennten NAS hilfreich.</Erklärung>
+    <Suchbegriffe>rescan refresh reload background auto update Netzwerk NAS nachladen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Cache">
+    <Titel>Vorschaubilder lokal speichern</Titel>
+    <Kurz>Lege kleine JPEG-Kopien für Vorschauen auf diesem PC ab.</Kurz>
+    <Erklärung>Das spart beim erneuten Laden unter Umständen Netzwerkzugriffe. Unter „Speicher &amp; NAS“ findest du das Speicherziel und kannst die Kopien wieder löschen. Für die Vollbildwiedergabe bleiben die Originale nötig.</Erklärung>
+    <Suchbegriffe>cache thumbnail preview local disk network NAS Netzwerk Miniaturen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="GewichtOrdner">
+    <Titel>Fotoordner für die Gewichtung</Titel>
+    <Kurz>Wähle die Quelle, deren Anteil du ändern möchtest.</Kurz>
+    <Erklärung>Füge die gewünschten Quellen zuerst unter der Vorschau hinzu. Wähle anschließend pro Quelle ein Gewicht und aktiviere unter „Darstellung“ die zufällige Reihenfolge.</Erklärung>
+    <Suchbegriffe>source folder weighting ratio Ordneranteile</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Gewicht">
+    <Titel>Ordnergewicht</Titel>
+    <Kurz>Bestimme, wie häufig Fotos aus diesem Ordner erscheinen sollen.</Kurz>
+    <Erklärung>Ein Gewicht von 2 gibt einer Quelle etwa doppelt so viel Gewicht wie 1. Die Prozentanzeige bezieht sich auf die eingestellten Gewichte. Ordnergrößenausgleich und verfügbare Bilder können die tatsächliche Auswahl verändern.</Erklärung>
+    <Suchbegriffe>weight percentage frequency probability Anteil Gewichtung Häufigkeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ausnehmen">
+    <Titel>Ordner ausschließen</Titel>
+    <Kurz>Überspringe den gewählten Ordner samt Unterordnern.</Kurz>
+    <Erklärung>Wähle den auszuschließenden Ordner im Dialog. Diese Auswahlregel gilt für Cinematic Pro. Verwende bei einem Wechsel der Bildfolge nur Quellen, deren Inhalt gezeigt werden darf.</Erklärung>
+    <Suchbegriffe>exclude folder directory ignore hidden Ausnahme sperren</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zulassen">
+    <Titel>Ausschluss entfernen</Titel>
+    <Kurz>Lass den markierten Ordner wieder zu.</Kurz>
+    <Erklärung>Markiere einen Eintrag in der Ausschlussliste. Nach dem Entfernen sind die Fotos wieder wählbar, sofern der Ordner zu einer aktiven Quelle gehört.</Erklärung>
+    <Suchbegriffe>allow restore include folder freigeben Ausnahme entfernen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ausnahmen">
+    <Titel>Ausgeschlossene Ordner</Titel>
+    <Kurz>Prüfe, welche Ordner die Fotoauswahl überspringt.</Kurz>
+    <Erklärung>Ein Ausschluss umfasst auch alle tiefer liegenden Ordner. Wähle einen Eintrag und klicke auf „Entfernen“, um ihn wieder zuzulassen.</Erklärung>
+    <Suchbegriffe>excluded folders exceptions blacklist Ausnahmen ignorieren</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Palette">
+    <Titel>Color Harmony</Titel>
+    <Kurz>Wähle die gewünschte Farbstimmung der Fotos.</Kurz>
+    <Erklärung>„Harmonisch“ sucht ähnliche Farben, „Kontrastreich“ betont Unterschiede. Auch bei „Monochrom“ behalten die Originale ihre Farben. Die Auswahl wirkt bei zufälliger Bildfolge.</Erklärung>
+    <Suchbegriffe>colour color harmony palette warm cool monochrome Farbharmonie Farbwahl</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Verlauf">
+    <Titel>Wiederholungssperre</Titel>
+    <Kurz>Bestimme, wann ein Foto erneut erscheinen darf.</Kurz>
+    <Erklärung>Lass erst die gesamte Sammlung durchlaufen oder wähle einen Abstand von 25 bis 500 Fotos. Bei kleinen Sammlungen kann Lichtspielhaus die Sperre lockern. Für mehrere Starts aktiviere den Verlauf unter „Sammlung“.</Erklärung>
+    <Suchbegriffe>repeat repetition interval avoid duplicates history Wiederholung Abstand Bildfolge</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dubletten">
+    <Titel>Duplikaterkennung</Titel>
+    <Kurz>Stelle visuell ähnliche Kopien bei der Auswahl zurück.</Kurz>
+    <Erklärung>Lichtspielhaus vergleicht Bildmerkmale. So können auch ähnlich aussehende Varianten seltener aufeinanderfolgen. Die Erkennung kann irren. Alle Originaldateien bleiben erhalten.</Erklärung>
+    <Suchbegriffe>duplicate photos duplicates double pictures doppelte Bilder Duplikate Dubletten Wiederholung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Gut">
+    <Titel>Schärfe und Belichtung</Titel>
+    <Kurz>Bevorzuge scharfe, ausgewogen belichtete Fotos.</Kurz>
+    <Erklärung>Die zufällige Auswahl berücksichtigt geschätzte Bildqualität. Schalte diese Vorliebe aus, wenn bewusst unscharfe oder sehr dunkle Aufnahmen häufiger vorkommen sollen.</Erklärung>
+    <Suchbegriffe>quality sharpness exposure focus blur unscharf Bildqualität Helligkeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Pixel">
+    <Titel>Kleine Bilder in kleineren Kacheln</Titel>
+    <Kurz>Bevorzuge passende Flächen für gering aufgelöste Fotos.</Kurz>
+    <Erklärung>Kleine Dateien mit wenigen Bildpunkten wirken auf großen Flächen häufig unscharf. Diese Option berücksichtigt die Auflösung bei der Bildauswahl und Zuordnung.</Erklärung>
+    <Suchbegriffe>resolution pixels small pictures low quality pixelig Auflösung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Beste">
+    <Titel>Geeignete Vollbilder bevorzugen</Titel>
+    <Kurz>Berücksichtige die Bildqualität beim Entfalten.</Kurz>
+    <Erklärung>Hoch aufgelöste, gut bewertete Aufnahmen mit erkannten Motiven erhalten bei der Wahl des Hauptfotos einen Vorteil. Das hilft bei Sammlungen mit sehr unterschiedlichen Bildgrößen.</Erklärung>
+    <Suchbegriffe>best photos full screen hero quality Vollbildwahl Leitbild</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Balance">
+    <Titel>Ordnergrößen ausgleichen</Titel>
+    <Kurz>Berücksichtige die Größe der einzelnen Fotoordner.</Kurz>
+    <Erklärung>Bei zufälliger Bildfolge kombiniert Lichtspielhaus das Ordnergewicht mit der Quadratwurzel der Bildanzahl. Ein viermal so großer Ordner erhält bei gleichem Gewicht etwa den doppelten Anteil.</Erklärung>
+    <Suchbegriffe>balance folder sizes weights distribution Ausgleich Gewichtung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Index">
+    <Titel>Dateiliste speichern</Titel>
+    <Kurz>Nutze eine lokale Dateiliste für einen schnelleren Start.</Kurz>
+    <Erklärung>Der Index hält bekannte Dateipfade fest. Das kann bei vielen Bildern auf einem Netzlaufwerk helfen. Aktiviere die Hintergrundsuche, damit Änderungen an der Sammlung berücksichtigt werden.</Erklärung>
+    <Suchbegriffe>index file list startup scan cache network Netzwerk NAS Startzeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Daten">
+    <Titel>Bildmerkmale speichern</Titel>
+    <Kurz>Speichere Ergebnisse der Bildanalyse lokal.</Kurz>
+    <Erklärung>Lichtspielhaus kann Farb- und Kontrastmerkmale wiederverwenden. Gesichtsdaten bleiben im Arbeitsspeicher. Über „Cache leeren“ entfernst du die gespeicherten Merkmale.</Erklärung>
+    <Suchbegriffe>features analysis metadata cache Bildanalyse Merkmale</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kopien">
+    <Titel>JPEG-Vorschauen speichern</Titel>
+    <Kurz>Speichere Miniaturen im lokalen Cache.</Kurz>
+    <Erklärung>Kleine Vorschaukopien können wiederholte Zugriffe auf eine Netzwerkquelle verringern. Die Einstellung ist mit „Sammlung“ verbunden. Zum Abspielen der Originale muss die Quelle erreichbar bleiben.</Erklärung>
+    <Suchbegriffe>cache JPEG thumbnail preview copies Netzwerk NAS Bilder Zwischenspeicher</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="SucheNeu">
+    <Titel>Ordner erneut prüfen</Titel>
+    <Kurz>Suche im Hintergrund nach Änderungen und wieder erreichbaren Quellen.</Kurz>
+    <Erklärung>Aktiviere die Suche, wenn während der Wiedergabe Fotos hinzukommen oder das NAS zeitweise offline ist. Der Schalter entspricht der Suche nach neuen Fotos unter „Sammlung“.</Erklärung>
+    <Suchbegriffe>rescan folder refresh network retry NAS Netzwerk Nachladen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Grenze">
+    <Titel>Speicherziel auf dem Datenträger</Titel>
+    <Kurz>Wähle die gewünschte Größe des lokalen Caches.</Kurz>
+    <Erklärung>Das Ziel gilt für Index, Merkmale und Miniaturen. Lichtspielhaus prüft die Belegung regelmäßig beim Schreiben und kann ältere Cachedateien entfernen. Den Bildspeicher im RAM stellst du unter „Motiv &amp; Leistung“ ein.</Erklärung>
+    <Suchbegriffe>disk storage limit space cache size Festplatte Zwischenspeicher Speicherplatz</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Messen">
+    <Titel>Cachegröße prüfen</Titel>
+    <Kurz>Ermittle die Belegung des lokalen Zwischenspeichers.</Kurz>
+    <Erklärung>Die Prüfung zählt die Dateien in den Cacheordnern und zeigt die Größe in MB an. Bei vielen Miniaturen kann die Berechnung etwas dauern.</Erklärung>
+    <Suchbegriffe>measure cache size disk space Belegung prüfen Speicherplatz</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="LeerenCache">
+    <Titel>Cache leeren</Titel>
+    <Kurz>Entferne lokale Dateilisten, Bildmerkmale und Vorschaubilder.</Kurz>
+    <Erklärung>Lichtspielhaus fragt vor dem Löschen nach. Originalfotos, Profile, Konfiguration und Wiedergabeverlauf bleiben erhalten. Bei aktivierten Speicheroptionen entstehen später wieder Cachedateien.</Erklärung>
+    <Suchbegriffe>delete clear reset cache storage Zwischenspeicher löschen freigeben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Teil0">
+    <Titel>Uhr</Titel>
+    <Kurz>Bearbeite die aktuelle Uhrzeit.</Kurz>
+    <Erklärung>Wähle unter „Uhrdesign“ eine digitale oder analoge Anzeige. Ziehe die Uhr in der Fotovorschau an ihren Platz. Uhrzeit und Datum erscheinen auf dem Hauptbildschirm.</Erklärung>
+    <Suchbegriffe>clock time layer hours seconds Uhrzeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Teil1">
+    <Titel>Datum</Titel>
+    <Kurz>Bearbeite das aktuelle Kalenderdatum.</Kurz>
+    <Erklärung>Wähle eine der fünf Datumsdarstellungen und aktiviere „Einblenden“. Unter einer Analoguhr folgt das Datum der Uhr. Für das Aufnahmedatum eines Fotos gibt es eine eigene Option unter „Typografie“.</Erklärung>
+    <Suchbegriffe>date calendar today layer Kalender Wochentag</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Teil2">
+    <Titel>Text 1</Titel>
+    <Kurz>Bearbeite das Textfeld „Text 1“.</Kurz>
+    <Erklärung>Gib bis zu 1.000 Zeichen ein. Dieses Feld hat eine eigene Schrift und Position. Unter „Typografie“ kannst du Platzhalter wie {Fotodatum} oder {Kamera} anhängen.</Erklärung>
+    <Suchbegriffe>text caption custom layer title Beschriftung Textebene</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Teil3">
+    <Titel>Text 2</Titel>
+    <Kurz>Bearbeite das Textfeld „Text 2“.</Kurz>
+    <Erklärung>Gib bis zu 1.000 Zeichen ein. Dieses Feld hat eine eigene Schrift und Position. Unter „Typografie“ kannst du Platzhalter wie {Fotodatum} oder {Kamera} anhängen.</Erklärung>
+    <Suchbegriffe>text caption custom layer title Beschriftung Textebene</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Teil4">
+    <Titel>Text 3</Titel>
+    <Kurz>Bearbeite das Textfeld „Text 3“.</Kurz>
+    <Erklärung>Gib bis zu 1.000 Zeichen ein. Dieses Feld hat eine eigene Schrift und Position. Unter „Typografie“ kannst du Platzhalter wie {Fotodatum} oder {Kamera} anhängen.</Erklärung>
+    <Suchbegriffe>text caption custom layer title Beschriftung Textebene</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Anzeigen">
+    <Titel>Ebene einblenden</Titel>
+    <Kurz>Schalte die ausgewählte Beschriftung ein oder aus.</Kurz>
+    <Erklärung>So kannst du etwa nur die Uhr anzeigen und das Datum verbergen. Ausgeblendete Texte bleiben gespeichert. Leere Textfelder erscheinen erst nach einer Eingabe.</Erklärung>
+    <Suchbegriffe>show hide visible overlay clock date label Sichtbarkeit anzeigen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Format">
+    <Titel>Uhrzeit- oder Datumsformat</Titel>
+    <Kurz>Wähle ein Format anhand der aktuellen Beispiele.</Kurz>
+    <Erklärung>Wähle oben „Uhr“ für Stunden, Minuten und optionale Sekunden oder „Datum“ für die Kalenderdarstellung. Jede Ebene behält ihr eigenes Format.</Erklärung>
+    <Suchbegriffe>time date format 12h 24h AM PM seconds Uhr Sekunden Datum</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="EigenerText">
+    <Titel>Eigener Text</Titel>
+    <Kurz>Schreibe einen Titel oder mehrere Zeilen.</Kurz>
+    <Erklärung>Mit Enter beginnst du eine neue Zeile. Die erste Eingabe aktiviert diese Ebene automatisch. Unter „Typografie“ kannst du Platzhalter für Fotodaten einfügen. Pro Feld sind 1.000 Zeichen möglich.</Erklärung>
+    <Suchbegriffe>caption title custom message text headline Beschriftung Nachricht Textfeld</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Familie">
+    <Titel>Schriftfamilie</Titel>
+    <Kurz>Wähle eine auf diesem PC verfügbare Schriftart.</Kurz>
+    <Erklärung>Oben stehen bevorzugte Schriften, danach die weiteren installierten Familien. Fehlt auf einem anderen PC die gewählte Schrift, verwendet Lichtspielhaus eine Ersatzschrift.</Erklärung>
+    <Suchbegriffe>font typeface family fonts Schrift Schriftart Schriftarten Typografie</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Schnitt">
+    <Titel>Schriftschnitt</Titel>
+    <Kurz>Ändere das Gewicht oder die Neigung der Schrift.</Kurz>
+    <Erklärung>Wähle Normal, Fein, Halbfett, Fett oder Kursiv. Je nach Schriftfamilie fällt der Unterschied verschieden stark aus. Prüfe dünne Schriften auch auf hellen Fotos.</Erklärung>
+    <Suchbegriffe>font weight style bold italic light Schriftstärke Schriftstil</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Grad">
+    <Titel>Schriftgröße</Titel>
+    <Kurz>Passe die Größe der ausgewählten Ebene an.</Kurz>
+    <Erklärung>Die Angabe bezieht sich auf ein Bild mit 1080 Pixeln Höhe. Lange Texte können umbrechen oder kleiner erscheinen, damit sie auf die verfügbare Fläche passen.</Erklärung>
+    <Suchbegriffe>font size text scale Schrift größer kleiner</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Alpha">
+    <Titel>Textdeckkraft</Titel>
+    <Kurz>Mache die Beschriftung durchscheinend oder deckend.</Kurz>
+    <Erklärung>Bei 100 % bleibt die Schrift vollständig deckend. Verringere den Wert für eine zurückhaltende Anzeige. Prüfe die Lesbarkeit vor hellen und dunklen Motiven.</Erklärung>
+    <Suchbegriffe>opacity transparency alpha text Transparenz Deckkraft</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tinte">
+    <Titel>Schriftfarbe</Titel>
+    <Kurz>Gib die Textfarbe als sechsstelligen Hexadezimalwert ein.</Kurz>
+    <Erklärung>Für ein warmes Weiß kannst du #FFF1D6 verwenden. Die Farbfläche öffnet den Farbwähler. Der automatische Kontrast unter „Typografie“ kann die sichtbare Farbe je nach Motiv anpassen.</Erklärung>
+    <Suchbegriffe>font colour color RGB hex Schrift Textfarbe Farbcode</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TinteWahl">
+    <Titel>Schriftfarbe wählen</Titel>
+    <Kurz>Öffne die Farbpalette für diese Ebene.</Kurz>
+    <Erklärung>Wähle eine Farbe für die ausgewählte Beschriftung. Der zugehörige Farbcode erscheint im Textfeld. Bei einem Farbverlauf dient er als Ausgangsfarbe.</Erklärung>
+    <Suchbegriffe>font color colour picker palette Schrift Farbwähler</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Textschatten">
+    <Titel>Textschatten</Titel>
+    <Kurz>Hebe die Buchstaben mit einem versetzten Schatten ab.</Kurz>
+    <Erklärung>Ein kleiner Schatten verbessert die Lesbarkeit bei detailreichen Motiven. Für eine stärkere Trennung aktiviere „Hinterlegen“ oder eine Kontur unter „Typografie“.</Erklärung>
+    <Suchbegriffe>text shadow readability Schrift Schatten Kontrast</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Schild">
+    <Titel>Text hinterlegen</Titel>
+    <Kurz>Zeige eine halbtransparente Fläche hinter der Schrift.</Kurz>
+    <Erklärung>Für wechselnde Helligkeiten hilft der dunkle Hintergrund. Ist unter „Typografie“ Glas eingeschaltet, übernimmt der Glashintergrund die Gestaltung der Fläche.</Erklärung>
+    <Suchbegriffe>text background contrast plate Schrift Hintergrund Lesbarkeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Position">
+    <Titel>Position der Beschriftung</Titel>
+    <Kurz>Verschiebe die Uhr oder den Text an einen von neun Punkten.</Kurz>
+    <Erklärung>Wähle zuerst die Ebene. Nutze anschließend die Auswahl, die beiden Positionsregler oder ziehe den Text in der kleinen Vorschau. Die automatische Position unter „Typografie“ darf den Ort an das Motiv anpassen.</Erklärung>
+    <Suchbegriffe>move clock text position align anchor Uhr verschieben Anker Ausrichtung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Mitte">
+    <Titel>Text zentrieren</Titel>
+    <Kurz>Setze die gewählte Ebene in die Bildmitte.</Kurz>
+    <Erklärung>Beide Positionswerte springen auf 50 %. Prüfe bei mehreren Ebenen, ob sie sich überdecken. Für eine feste Mitte schalte die automatische Position unter „Typografie“ aus.</Erklärung>
+    <Suchbegriffe>center centre align text clock mittig zentrieren</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Waagrecht">
+    <Titel>Horizontale Position</Titel>
+    <Kurz>Verschiebe die Uhr oder den Text nach links oder rechts.</Kurz>
+    <Erklärung>Wähle die Ebene „Uhr“, „Datum“ oder ein Textfeld. 0 % entspricht links, 50 % der Mitte und 100 % rechts. Für eine feste Position schalte die Automatik unter „Typografie“ aus.</Erklärung>
+    <Suchbegriffe>Uhr verschieben horizontal links rechts position move clock text left right X</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Senkrecht">
+    <Titel>Vertikale Position</Titel>
+    <Kurz>Verschiebe die Uhr oder den Text nach oben oder unten.</Kurz>
+    <Erklärung>Wähle die Ebene „Uhr“, „Datum“ oder ein Textfeld. 0 % entspricht oben, 50 % der Mitte und 100 % unten. Ein kleiner Sicherheitsrand bleibt frei.</Erklärung>
+    <Suchbegriffe>Uhr verschieben vertikal oben unten position move clock text vertical top bottom Y</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Schrift0">
+    <Titel>Schriftset Modern</Titel>
+    <Kurz>Kombiniere klare Schriften für Uhr, Datum und Text 1.</Kurz>
+    <Erklärung>Das Set bevorzugt Century Gothic und Gill Sans MT. Die Uhr erhält einen feinen Schnitt. Texte, Positionen, Größen und Sichtbarkeit bleiben erhalten.</Erklärung>
+    <Suchbegriffe>modern font set typography Schriften Vorlage</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Schrift1">
+    <Titel>Schriftset Klassisch</Titel>
+    <Kurz>Wähle Serifenschriften für Uhr, Datum und Text 1.</Kurz>
+    <Erklärung>Das Set bevorzugt Bodoni MT, Garamond und Baskerville Old Face. Fehlt eine Familie, dient Georgia als Ersatz. Text 2 und 3 behalten ihre Schriften.</Erklärung>
+    <Suchbegriffe>classic font set serif typography Schriften Vorlage</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Schrift2">
+    <Titel>Schriftset Signatur</Titel>
+    <Kurz>Gib Text 1 den Charakter einer Handschrift.</Kurz>
+    <Erklärung>Das Set bevorzugt Bahnschrift für die Uhr, Constantia für das Datum und Lucida Calligraphy für Text 1. Kurze Titel eignen sich besonders gut.</Erklärung>
+    <Suchbegriffe>signature script font set handwriting Handschrift Schriften Vorlage</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Wand">
+    <Titel>Präsentation der Fotowand</Titel>
+    <Kurz>Wähle klassische Collage, Fotowand oder Cinematic Gallery.</Kurz>
+    <Erklärung>Die klassische Collage nutzt Zeitfenster unter „Ablauf“. „Infinity Photo Wall“ führt zur nächsten Bildgruppe. „Cinematic Gallery“ mischt die Wand mit weiteren Abschnitten aus der Regie.</Erklärung>
+    <Suchbegriffe>photo wall presentation mode infinity gallery 3D Galerie</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Route">
+    <Titel>Kameraroute</Titel>
+    <Kurz>Bestimme die Richtung der Fahrt über die Fotowand.</Kurz>
+    <Erklärung>„Intelligent“ wechselt die Routen. „Deep Zoom“ öffnet den Blick besonders weit, „Free Flight“ folgt einer geschwungenen Bahn. Die animierten Karten darunter aktivieren direkt die jeweilige Route mit der Fotowand.</Erklärung>
+    <Suchbegriffe>camera path route deep zoom free flight pan Fotowand Kamerafahrt Richtung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zyklus">
+    <Titel>Dauer des Galeriezyklus</Titel>
+    <Kurz>Lege das Tempo der automatischen Galerie fest.</Kurz>
+    <Erklärung>Ein längerer Zyklus von bis zu 150 Sekunden lässt mehr Zeit für die einzelnen Abschnitte. Bei eigener Regie in Cinematic Gallery gelten die Zeiten unter „Regie“. Die Vorschau ist beschleunigt.</Erklärung>
+    <Suchbegriffe>cycle duration speed interval rhythm Geschwindigkeit Zeit Fotowand</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Tiefe">
+    <Titel>Räumliche Tiefe</Titel>
+    <Kurz>Erzeuge mit Parallaxe einen räumlichen Eindruck.</Kurz>
+    <Erklärung>Fotos auf verschiedenen virtuellen Ebenen bewegen sich unterschiedlich stark. Wähle dafür unter „Bewegung“ eine Stärke wie „Dezent“.
+
+  0 %    Keine Parallaxe
+ 25 %    Dezente Tiefenwirkung
+ 50 %    Deutlicher 3D-Effekt
+100 %    Besonders starke Bewegung
+
+Für eine ruhige Präsentation empfehlen sich 35–50 %.
+Der Leistungsbedarf ist mittel.</Erklärung>
+    <Suchbegriffe>parallax 3D depth perspective spatial Parallaxe Tiefenwirkung räumlich unscharf</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Unscharf">
+    <Titel>Entfernte Fotos weichzeichnen</Titel>
+    <Kurz>Lass weiter hinten liegende Fotos weicher erscheinen.</Kurz>
+    <Erklärung>Erhöhe zuerst die räumliche Tiefe. Die hinteren Ebenen erscheinen dann etwas unschärfer und dunkler. Schalte die Option aus, wenn alle Kacheln möglichst klar bleiben sollen.</Erklärung>
+    <Suchbegriffe>blur blurry soft focus background depth unscharf Unschärfe Weichzeichnung Tiefenwirkung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Rahmen">
+    <Titel>Rahmenart</Titel>
+    <Kurz>Wähle die Umrandung der Fotokacheln.</Kurz>
+    <Erklärung>„Galerie weiß“ und „Galerie schwarz“ geben den Fotos einen klaren Rand. „Passepartout“ ist breiter, „Polaroid“ betont die Unterkante. Für runde Ecken wähle „Abgerundet“.</Erklärung>
+    <Suchbegriffe>border frame style matte rounded edge Rahmen Passepartout</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Grund">
+    <Titel>Hintergrund</Titel>
+    <Kurz>Bestimme die Fläche hinter und zwischen den Fotos.</Kurz>
+    <Erklärung>Wähle „Weiches Foto“ für ein unscharfes Motiv oder „Durchschnittsfarbe“ für einen Farbton aus der Szene. Mehr Bildabstand macht den Hintergrund deutlicher sichtbar.</Erklärung>
+    <Suchbegriffe>background blur soft photo gradient unscharf Weichzeichnung Hintergrundfarbe</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Dicke">
+    <Titel>Rahmenbreite</Titel>
+    <Kurz>Stelle die Breite sichtbarer Rahmen ein.</Kurz>
+    <Erklärung>Vergrößere den Wert für einen breiten Rand bei Galerie, Passepartout oder Polaroid. Auf kleinen Kacheln begrenzt Lichtspielhaus die Breite, damit das Foto sichtbar bleibt.</Erklärung>
+    <Suchbegriffe>frame border width thickness Stärke Dicke</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Rund">
+    <Titel>Eckradius</Titel>
+    <Kurz>Runde die Ecken deiner Fotos ab.</Kurz>
+    <Erklärung>Wähle als Rahmen „Abgerundet“. Bei 0 bleiben die Ecken eckig, höhere Werte machen sie runder. Der maximale sichtbare Radius richtet sich nach der Kachelgröße.</Erklärung>
+    <Suchbegriffe>radius rounded corners frame Rundung Ecken</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Schatten">
+    <Titel>Schattenstärke</Titel>
+    <Kurz>Regle, wie deutlich sich Fotos vom Hintergrund abheben.</Kurz>
+    <Erklärung>Probiere den Rahmen „Schlagschatten“ auf einem hellen Hintergrund. Bei 0 % verschwindet der Schatten. Auch räumlich gestaffelte Kacheln können Schatten tragen.</Erklärung>
+    <Suchbegriffe>shadow drop shadow intensity Tiefe Schlagschatten</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kraft">
+    <Titel>Deckkraft des Rahmens</Titel>
+    <Kurz>Lass den Hintergrund durch die Rahmenfläche scheinen.</Kurz>
+    <Erklärung>100 % ergibt einen deckenden Rahmen. Bei geringeren Werten wird der Hintergrund sichtbar. Probiere den Unterschied mit „Galerie weiß“ oder „Passepartout“.</Erklärung>
+    <Suchbegriffe>border frame opacity transparency Transparenz</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Grundton">
+    <Titel>Grundfarbe</Titel>
+    <Kurz>Gib die Farbe für den Hintergrund als Hexadezimalwert ein.</Kurz>
+    <Erklärung>Verwende einen Wert wie #19232D. „Eigene Farbe“, „Animierter Farbverlauf“ und „Lichtschein“ nutzen diesen Farbton. Die beiden Effekte kombinieren ihn mit den Fotofarben.</Erklärung>
+    <Suchbegriffe>background color colour hex RGB Hintergrundfarbe Farbcode</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="GrundWahl">
+    <Titel>Grundfarbe wählen</Titel>
+    <Kurz>Öffne die Farbpalette für den Hintergrund.</Kurz>
+    <Erklärung>Wähle zunächst „Eigene Farbe“, „Animierter Farbverlauf“ oder „Lichtschein“. Die ausgewählte Farbe erscheint als Code neben der Schaltfläche.</Erklärung>
+    <Suchbegriffe>background color colour picker palette Farbwähler</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Monitorart">
+    <Titel>Wiedergabe auf mehreren Monitoren</Titel>
+    <Kurz>Wähle getrennte, synchrone oder gemeinsame Ansichten.</Kurz>
+    <Erklärung>„Unabhängig“ startet eigene Folgen. „Synchron“ spiegelt die Bilder. „Panorama“ spannt eine Fläche über die Monitore. „Individuell“ erlaubt je Bildschirm ein eigenes Profil und einen eigenen Ordner. Prüfe die Anordnung mit dem Vollbildtest.</Erklärung>
+    <Suchbegriffe>multi monitor display mode dual screen span mirror sync windows Bildschirm</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Getrennt">
+    <Titel>Gleiche Bilder auf Monitoren vermeiden</Titel>
+    <Kurz>Bevorzuge unterschiedliche Motive auf getrennten Anzeigen.</Kurz>
+    <Erklärung>Unabhängige Ansichten in Cinematic Pro vergleichen die zuletzt gewählten Fotos. Bei kleinen Sammlungen können trotzdem gleiche Bilder erscheinen. Synchron und Panorama teilen den Bildinhalt.</Erklärung>
+    <Suchbegriffe>avoid duplicates same pictures monitor repeat doppelte Bilder Mehrfachanzeige</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="MonitoreIdentifizieren">
+    <Titel>Bildschirme identifizieren</Titel>
+    <Kurz>Zeige drei Sekunden lang die Monitornummern an.</Kurz>
+    <Erklärung>Bildschirm 1 ist der Windows-Hauptbildschirm. Wähle die angezeigte Lichtspielhaus-Nummer, um die passende Beschriftung zu bearbeiten. Dabei wird die Liste verbundener Bildschirme aktualisiert.</Erklärung>
+    <Suchbegriffe>identify monitors displays number Bildschirmnummer erkennen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Bildschirm">
+    <Titel>Bildschirm auswählen</Titel>
+    <Kurz>Bestimme, welchen Monitor du bearbeitest.</Kurz>
+    <Erklärung>Die Vorschau übernimmt das Seitenverhältnis des gewählten Bildschirms, sofern er angeschlossen ist. Auch gespeicherte Zuordnungen für derzeit getrennte Bildschirme kannst du bearbeiten.</Erklärung>
+    <Suchbegriffe>select monitor display screen Hauptbildschirm offline</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Eigenstil">
+    <Titel>Profil des Bildschirms</Titel>
+    <Kurz>Gib diesem Monitor ein eigenes Profil.</Kurz>
+    <Erklärung>Wähle als Wiedergabe „Individuell“. Mit „Wie im Hauptfenster“ folgt der Bildschirm wieder den gemeinsamen Einstellungen. Ein eigenes Profil kannst du unter „Profile“ anlegen.</Erklärung>
+    <Suchbegriffe>individual display profile preset Monitor Stil</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="QuelleMonitor">
+    <Titel>Fotoordner des Bildschirms</Titel>
+    <Kurz>Nutze eine eigene Quelle für diesen Monitor.</Kurz>
+    <Erklärung>Trage bei „Individuell“ einen vollständigen lokalen Pfad oder eine erreichbare Netzwerkfreigabe ein. Ein leeres Feld verwendet die gemeinsamen Fotoordner.</Erklärung>
+    <Suchbegriffe>monitor folder path source network NAS Netzwerk</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="SchirmText">
+    <Titel>Eigene Beschriftung</Titel>
+    <Kurz>Hinterlege bis zu zwei Textzeilen für diesen Monitor.</Kurz>
+    <Erklärung>Aktiviere die Option und gib die Zeilen unten ein. Ohne eigene Beschriftung gelten die Texte des Profils. Uhrzeit und aktuelles Datum erscheinen nur auf Bildschirm 1.</Erklärung>
+    <Suchbegriffe>custom display text caption label Monitor Beschriftung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="SchirmLeer">
+    <Titel>Beschriftung ausblenden</Titel>
+    <Kurz>Verberge alle Beschriftungen auf diesem Bildschirm.</Kurz>
+    <Erklärung>Der gewählte Monitor zeigt die Fotos ohne Textebenen. Die hinterlegten Zeilen bleiben erhalten. Deaktiviere diese Option, um sie wieder zu zeigen.</Erklärung>
+    <Suchbegriffe>hide all text no clock display Monitor Text ausblenden</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="SchirmZeile1">
+    <Titel>Erste Textzeile</Titel>
+    <Kurz>Gib den oberen Text für diesen Bildschirm ein.</Kurz>
+    <Erklärung>Die erste Zeile übernimmt die Gestaltung der Uhr und liegt über der zweiten Zeile. Kalenderplatzhalter erscheinen nur auf dem Hauptbildschirm.</Erklärung>
+    <Suchbegriffe>monitor display text first line Titel Beschriftung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="SchirmZeile2">
+    <Titel>Zweite Textzeile</Titel>
+    <Kurz>Gib den unteren Text für diesen Bildschirm ein.</Kurz>
+    <Erklärung>Die zweite Zeile übernimmt die Gestaltung des Datums. Die vertikale Position bezieht sich auf diese Zeile. Prüfe den Abstand zur ersten Zeile in der Vorschau.</Erklärung>
+    <Suchbegriffe>monitor display text second line Untertitel Beschriftung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="SchirmX">
+    <Titel>Monitorbeschriftung horizontal</Titel>
+    <Kurz>Verschiebe beide Textzeilen waagrecht.</Kurz>
+    <Erklärung>Bei 0 % stehen die Zeilen links, bei 50 % mittig und bei 100 % rechts. Diese Position gilt für die eigene Beschriftung des ausgewählten Bildschirms.</Erklärung>
+    <Suchbegriffe>horizontal display position move text left right Monitor links rechts</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="SchirmY">
+    <Titel>Monitorbeschriftung vertikal</Titel>
+    <Kurz>Verschiebe die beiden Zeilen nach oben oder unten.</Kurz>
+    <Erklärung>Die zweite Zeile bestimmt die Höhe, die erste erscheint darüber. Wähle bei zwei Zeilen ausreichend Abstand zum oberen Rand, damit sich die Texte nicht überdecken.</Erklärung>
+    <Suchbegriffe>vertical display position move text top bottom Monitor oben unten</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="RegieAktiv">
+    <Titel>Eigene Regie verwenden</Titel>
+    <Kurz>Plane die Abschnitte von Cinematic Gallery selbst.</Kurz>
+    <Erklärung>Beim Aktivieren wechselt Lichtspielhaus zu Cinematic Pro und Cinematic Gallery. Wähle die Abschnitte, ordne sie mit den Pfeilen und lege die Zeiten fest. Ohne eigene Regie gilt der Galeriezyklus.</Erklärung>
+    <Suchbegriffe>custom director schedule order speed timing Geschwindigkeit Zeitplan</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ein0">
+    <Titel>Abschnitt 1</Titel>
+    <Kurz>Nimm diesen Abschnitt in die Regie auf.</Kurz>
+    <Erklärung>Das Häkchen schaltet den Abschnitt für kommende Durchläufe ein oder aus. Mindestens ein Abschnitt bleibt aktiv. Änderungen hier aktivieren die eigene Regie für Cinematic Gallery.</Erklärung>
+    <Suchbegriffe>scene segment enable Regie Zeitleiste</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zeit0">
+    <Titel>Dauer des Abschnitts 1</Titel>
+    <Kurz>Plane 5 bis 300 Sekunden für diesen Abschnitt ein.</Kurz>
+    <Erklärung>Die Zeit gilt im Vollbild. Die kleine Vorschau spielt die Abschnitte schneller ab. Bei „Entfalten“ gehören Hin- und Rückfahrt zur Dauer. Die Zeitleiste zeigt den Anteil an der Runde.</Erklärung>
+    <Suchbegriffe>duration timing seconds speed Geschwindigkeit Regie Dauer Zeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Rauf0">
+    <Titel>Abschnitt 1 nach oben</Titel>
+    <Kurz>Spiele diesen Abschnitt früher in der Runde.</Kurz>
+    <Erklärung>Verschiebe die Zeile um einen Platz nach oben. Du kannst sie auch am Griff ziehen. Damit die feste Reihenfolge gilt, deaktiviere das Mischen der Runde.</Erklärung>
+    <Suchbegriffe>move up reorder sort Reihenfolge verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Runter0">
+    <Titel>Abschnitt 1 nach unten</Titel>
+    <Kurz>Spiele diesen Abschnitt später in der Runde.</Kurz>
+    <Erklärung>Verschiebe die Zeile um einen Platz nach unten. Die eingestellte Dauer bleibt beim Abschnitt. Mit aktiviertem Mischen kann die tatsächliche Abfolge abweichen.</Erklärung>
+    <Suchbegriffe>move down reorder sort Reihenfolge verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ein1">
+    <Titel>Abschnitt 2</Titel>
+    <Kurz>Nimm diesen Abschnitt in die Regie auf.</Kurz>
+    <Erklärung>Das Häkchen schaltet den Abschnitt für kommende Durchläufe ein oder aus. Mindestens ein Abschnitt bleibt aktiv. Änderungen hier aktivieren die eigene Regie für Cinematic Gallery.</Erklärung>
+    <Suchbegriffe>scene segment enable Regie Zeitleiste</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zeit1">
+    <Titel>Dauer des Abschnitts 2</Titel>
+    <Kurz>Plane 5 bis 300 Sekunden für diesen Abschnitt ein.</Kurz>
+    <Erklärung>Die Zeit gilt im Vollbild. Die kleine Vorschau spielt die Abschnitte schneller ab. Bei „Entfalten“ gehören Hin- und Rückfahrt zur Dauer. Die Zeitleiste zeigt den Anteil an der Runde.</Erklärung>
+    <Suchbegriffe>duration timing seconds speed Geschwindigkeit Regie Dauer Zeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Rauf1">
+    <Titel>Abschnitt 2 nach oben</Titel>
+    <Kurz>Spiele diesen Abschnitt früher in der Runde.</Kurz>
+    <Erklärung>Verschiebe die Zeile um einen Platz nach oben. Du kannst sie auch am Griff ziehen. Damit die feste Reihenfolge gilt, deaktiviere das Mischen der Runde.</Erklärung>
+    <Suchbegriffe>move up reorder sort Reihenfolge verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Runter1">
+    <Titel>Abschnitt 2 nach unten</Titel>
+    <Kurz>Spiele diesen Abschnitt später in der Runde.</Kurz>
+    <Erklärung>Verschiebe die Zeile um einen Platz nach unten. Die eingestellte Dauer bleibt beim Abschnitt. Mit aktiviertem Mischen kann die tatsächliche Abfolge abweichen.</Erklärung>
+    <Suchbegriffe>move down reorder sort Reihenfolge verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ein2">
+    <Titel>Abschnitt 3</Titel>
+    <Kurz>Nimm diesen Abschnitt in die Regie auf.</Kurz>
+    <Erklärung>Das Häkchen schaltet den Abschnitt für kommende Durchläufe ein oder aus. Mindestens ein Abschnitt bleibt aktiv. Änderungen hier aktivieren die eigene Regie für Cinematic Gallery.</Erklärung>
+    <Suchbegriffe>scene segment enable Regie Zeitleiste</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zeit2">
+    <Titel>Dauer des Abschnitts 3</Titel>
+    <Kurz>Plane 5 bis 300 Sekunden für diesen Abschnitt ein.</Kurz>
+    <Erklärung>Die Zeit gilt im Vollbild. Die kleine Vorschau spielt die Abschnitte schneller ab. Bei „Entfalten“ gehören Hin- und Rückfahrt zur Dauer. Die Zeitleiste zeigt den Anteil an der Runde.</Erklärung>
+    <Suchbegriffe>duration timing seconds speed Geschwindigkeit Regie Dauer Zeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Rauf2">
+    <Titel>Abschnitt 3 nach oben</Titel>
+    <Kurz>Spiele diesen Abschnitt früher in der Runde.</Kurz>
+    <Erklärung>Verschiebe die Zeile um einen Platz nach oben. Du kannst sie auch am Griff ziehen. Damit die feste Reihenfolge gilt, deaktiviere das Mischen der Runde.</Erklärung>
+    <Suchbegriffe>move up reorder sort Reihenfolge verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Runter2">
+    <Titel>Abschnitt 3 nach unten</Titel>
+    <Kurz>Spiele diesen Abschnitt später in der Runde.</Kurz>
+    <Erklärung>Verschiebe die Zeile um einen Platz nach unten. Die eingestellte Dauer bleibt beim Abschnitt. Mit aktiviertem Mischen kann die tatsächliche Abfolge abweichen.</Erklärung>
+    <Suchbegriffe>move down reorder sort Reihenfolge verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ein3">
+    <Titel>Abschnitt 4</Titel>
+    <Kurz>Nimm diesen Abschnitt in die Regie auf.</Kurz>
+    <Erklärung>Das Häkchen schaltet den Abschnitt für kommende Durchläufe ein oder aus. Mindestens ein Abschnitt bleibt aktiv. Änderungen hier aktivieren die eigene Regie für Cinematic Gallery.</Erklärung>
+    <Suchbegriffe>scene segment enable Regie Zeitleiste</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zeit3">
+    <Titel>Dauer des Abschnitts 4</Titel>
+    <Kurz>Plane 5 bis 300 Sekunden für diesen Abschnitt ein.</Kurz>
+    <Erklärung>Die Zeit gilt im Vollbild. Die kleine Vorschau spielt die Abschnitte schneller ab. Bei „Entfalten“ gehören Hin- und Rückfahrt zur Dauer. Die Zeitleiste zeigt den Anteil an der Runde.</Erklärung>
+    <Suchbegriffe>duration timing seconds speed Geschwindigkeit Regie Dauer Zeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Rauf3">
+    <Titel>Abschnitt 4 nach oben</Titel>
+    <Kurz>Spiele diesen Abschnitt früher in der Runde.</Kurz>
+    <Erklärung>Verschiebe die Zeile um einen Platz nach oben. Du kannst sie auch am Griff ziehen. Damit die feste Reihenfolge gilt, deaktiviere das Mischen der Runde.</Erklärung>
+    <Suchbegriffe>move up reorder sort Reihenfolge verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Runter3">
+    <Titel>Abschnitt 4 nach unten</Titel>
+    <Kurz>Spiele diesen Abschnitt später in der Runde.</Kurz>
+    <Erklärung>Verschiebe die Zeile um einen Platz nach unten. Die eingestellte Dauer bleibt beim Abschnitt. Mit aktiviertem Mischen kann die tatsächliche Abfolge abweichen.</Erklärung>
+    <Suchbegriffe>move down reorder sort Reihenfolge verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="RegieMix">
+    <Titel>Reihenfolge je Runde mischen</Titel>
+    <Kurz>Mische die gewählten Abschnitte vor jedem Durchlauf.</Kurz>
+    <Erklärung>Jeder aktive Abschnitt ist einmal pro Runde eingeplant. Ohne Häkchen folgen die Abschnitte der Reihenfolge von oben nach unten. Die einzelnen Zeiten bleiben gleich.</Erklärung>
+    <Suchbegriffe>shuffle random sequence order Regie mischen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="VonVorn">
+    <Titel>Regie neu starten</Titel>
+    <Kurz>Spiele wieder das komplette Regieprogramm ab.</Kurz>
+    <Erklärung>Die Schaltfläche aktiviert die eigene Regie von Cinematic Gallery. Nutze sie nach einem Einzeltest der Fotowand oder eines farbigen Abschnitts der Zeitleiste.</Erklärung>
+    <Suchbegriffe>restart replay preview Vorschau Neustart</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Halt07">
+    <Titel>Vorschau pausieren</Titel>
+    <Kurz>Halte die laufende Vorschau an oder setze sie fort.</Kurz>
+    <Erklärung>Nutze die Pause, um einen Ausschnitt oder einen Übergang genauer zu betrachten. Ein weiterer Klick setzt die Vorschau fort.</Erklärung>
+    <Suchbegriffe>pause resume play stop anhalten fortsetzen weiter</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="RegieSpeichern">
+    <Titel>Regie als Profil sichern</Titel>
+    <Kurz>Wechsle zur Profilverwaltung.</Kurz>
+    <Erklärung>Gib dem aktuellen Stil einen Namen und wähle „Profil anlegen“. Klicke anschließend auf „Speichern“, damit das neue Profil beim nächsten Start verfügbar ist.</Erklärung>
+    <Suchbegriffe>save as profile preset Regie sichern</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="ZuKino09">
+    <Titel>Filmische Einstellungen öffnen</Titel>
+    <Kurz>Öffne die Gestaltung von Cinematic Memories.</Kurz>
+    <Erklärung>Lege dort Mosaikform, Layoutbewegung, Tiefenwirkung, Fotogeschichten und Filmeffekte fest. Die Mischung der Szenen steuerst du hier in der Regie.</Erklärung>
+    <Suchbegriffe>film settings cinematic memories Programmeinstellungen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="VonKinoZuRegie">
+    <Titel>Anteile in der Regie einstellen</Titel>
+    <Kurz>Öffne die sechs Szenenanteile von Cinematic Memories.</Kurz>
+    <Erklärung>Aktiviere Cinematic Memories, um die sechs Regler zu sehen. Bei der gewichteten Wiedergabe zeigt die Regie die berechneten Anteile an der Spielzeit.</Erklärung>
+    <Suchbegriffe>weights ratio duration mix scenes Szenenmischung Filmregie</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fx0">
+    <Titel>Dolly Zoom</Titel>
+    <Kurz>Kombiniere Zoom im Foto und gegenläufige Kachelbewegung.</Kurz>
+    <Erklärung>In den Galerieansichten kann die Kachel kleiner werden, während die Kamera näher an das Motiv fährt. Aktiviere Bewegung und Zoom. 0 % schaltet den Zusatzeffekt aus.</Erklärung>
+    <Suchbegriffe>dolly zoom camera effect Vertigo Annäherung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fx1">
+    <Titel>Slow Reveal</Titel>
+    <Kurz>Beginne näher am Motiv und gib langsam mehr vom Foto frei.</Kurz>
+    <Erklärung>Der Regler bestimmt die zusätzliche Vergrößerung zu Beginn der Fahrt. Für einen sichtbaren Effekt nutze „Fläche ausfüllen“ und aktiviere die Zoombewegung. 0 % lässt den Zusatz weg.</Erklärung>
+    <Suchbegriffe>slow reveal zoom out detail Aufdecken</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fx2">
+    <Titel>Golden Ratio</Titel>
+    <Kurz>Verschiebe den Bildschwerpunkt aus der Mitte.</Kurz>
+    <Erklärung>Bei aktiver Schwenkbewegung rückt das Motiv näher an die Linien des goldenen Schnitts. Höhere Werte verstärken den Versatz. Prüfe bei Porträts auch die Gesichtserkennung.</Erklärung>
+    <Suchbegriffe>golden ratio composition focus Goldener Schnitt Bildaufbau</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fx3">
+    <Titel>Focus Journey</Titel>
+    <Kurz>Fahre zwischen mehreren erkannten Motiven hin und her.</Kurz>
+    <Erklärung>Aktiviere Motivausrichtung und Schwenk. Wenn mehrere Ziele erkannt werden, bewegt sich der Ausschnitt zwischen Gesichtern oder kontrastreichen Bereichen. Höhere Werte betonen den Wechsel.</Erklärung>
+    <Suchbegriffe>focus journey subjects face detection Gesicht Motivwechsel Gruppenfoto</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fx4">
+    <Titel>Seamless Dive</Titel>
+    <Kurz>Verbinde Collagen mit einem durchgängigen Zoom.</Kurz>
+    <Erklärung>Beim Layoutwechsel vergrößert sich die bisherige Collage, während die nächste sichtbar wird. Aktiviere Bewegung und fließende Layoutübergänge. Bei 0 % entfällt der zusätzliche Zoom.</Erklärung>
+    <Suchbegriffe>seamless dive zoom transition Layoutwechsel eintauchen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fx5">
+    <Titel>Floating Camera</Titel>
+    <Kurz>Gib Schwenks eine schwebende Bewegung.</Kurz>
+    <Erklärung>Zusätzliche Kurven variieren die Kamerabahn. Wähle einen niedrigen Wert für ruhige Motive und erhöhe ihn schrittweise. Bei 0 % bleibt die normale Kamerafahrt.</Erklärung>
+    <Suchbegriffe>floating camera motion pan drift Schweben Kameraschwenk</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fx6">
+    <Titel>Cinematic Orbit</Titel>
+    <Kurz>Drehe die Fotowand während der räumlichen Fahrt.</Kurz>
+    <Erklärung>Ein höherer Wert verstärkt die perspektivische Drehung. Wenn auch „Infinite Tunnel“ aktiv ist, wechseln sich beide Fahrten ab. „Fotowand testen“ zeigt die räumliche Wirkung.</Erklärung>
+    <Suchbegriffe>3D cinematic orbit rotation photo wall depth Raum Drehung Fotowand</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Fx7">
+    <Titel>Infinite Tunnel</Titel>
+    <Kurz>Fahre zwischen in der Tiefe gestaffelten Fotos hindurch.</Kurz>
+    <Erklärung>Bei hohen Werten ordnen sich die Bilder stärker zu einem Tunnel. Mit 0 % schaltest du ihn aus. Ist „Cinematic Orbit“ ebenfalls aktiv, wechseln sich die beiden Fahrten ab.</Erklärung>
+    <Suchbegriffe>3D infinite tunnel space depth Fotowand Raum Durchflug</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Viele">
+    <Titel>Bilder auf der Fotowand</Titel>
+    <Kurz>Wähle 5 bis 25 Bilder für die räumliche Wand.</Kurz>
+    <Erklärung>Wie viele Fotos gleichzeitig zu sehen sind, hängt von Bildformaten, Kameraposition und der verfügbaren Sammlung ab. Weniger Bilder machen einzelne Motive größer.</Erklärung>
+    <Suchbegriffe>photo wall count number pictures Anzahl Bilder Kacheln 3D</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="ReiseTempo">
+    <Titel>Tempo der Fotowand</Titel>
+    <Kurz>Ändere die Geschwindigkeit der räumlichen Kamerafahrt.</Kurz>
+    <Erklärung>Höhere Werte verstärken die Bewegung entlang der Route. Die Länge des Abschnitts steuerst du getrennt unter „Regie“ oder über den Galeriezyklus. Teste die Fahrt mit „Fotowand testen“.</Erklärung>
+    <Suchbegriffe>speed motion camera wall Geschwindigkeit Fotowand Tempo</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Wolbung">
+    <Titel>Krümmung der Fotowand</Titel>
+    <Kurz>Wölbe die Wand seitlich um den Blickpunkt.</Kurz>
+    <Erklärung>0 % lässt die Wand eben. Mit höheren Werten drehen sich die äußeren Kacheln deutlicher zum Betrachter. Vergleiche die Wirkung mit einer horizontalen Route.</Erklärung>
+    <Suchbegriffe>curvature curve bent wall 3D Wölbung Bogen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Anlauf">
+    <Titel>Beschleunigung der Fotowand</Titel>
+    <Kurz>Glätte den Beginn und das Ende der Fahrt.</Kurz>
+    <Erklärung>Bei 0 % schreitet die Fahrt gleichmäßig voran. Höhere Werte verlangsamen Anfang und Ende und beschleunigen den mittleren Abschnitt. Die Gesamtdauer bleibt gleich.</Erklärung>
+    <Suchbegriffe>acceleration easing speed Geschwindigkeit Anlauf Abbremsen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Winkel07">
+    <Titel>Blickwinkel der Fotowand</Titel>
+    <Kurz>Variiere den seitlichen Blick auf die Wand.</Kurz>
+    <Erklärung>Der Regler ergänzt die Fahrt um eine seitliche Drehung. Senke ihn bei stark verzerrten Randkacheln. „Cinematic Orbit“ kann zusätzlich Bewegung erzeugen.</Erklärung>
+    <Suchbegriffe>angle view perspective yaw 3D Blickrichtung Seitenwinkel</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Hoehe07">
+    <Titel>Höhenwechsel der Fotowand</Titel>
+    <Kurz>Lass den Blick während der Fahrt steigen und sinken.</Kurz>
+    <Erklärung>Höhere Werte verstärken die zusätzliche Auf- und Abbewegung. Bei 0 % bleibt die Höhenbewegung der gewählten Route erhalten.</Erklärung>
+    <Suchbegriffe>height vertical motion rise fall Höhenänderung vertikal</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="ReiseTest">
+    <Titel>Fotowand testen</Titel>
+    <Kurz>Spiele die Fotowand einzeln in der Vorschau ab.</Kurz>
+    <Erklärung>Prüfe Tempo, Krümmung und Blickwinkel ohne Wartezeit auf die nächste Wandfahrt. Unter „Regie“ kehrst du mit „Neu starten“ zu den gewählten Abschnitten zurück.</Erklärung>
+    <Suchbegriffe>test preview demo wall Kamerafahrt prüfen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="ZumPfad">
+    <Titel>Route auswählen</Titel>
+    <Kurz>Öffne die Kamerarouten der Fotowand.</Kurz>
+    <Erklärung>Wähle im Bereich „Fotowand“ eine Richtung oder eine freie Fahrt. Die animierten Karten dort aktivieren die Fotowand mit der jeweiligen Route.</Erklärung>
+    <Suchbegriffe>route path direction camera Flugbahn</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Horizont">
+    <Titel>Horizont erkennen</Titel>
+    <Kurz>Richte den Ausschnitt an einer geschätzten Horizontlinie aus.</Kurz>
+    <Erklärung>Lichtspielhaus wertet Bildkanten aus. Bei Landschaften kann die Schätzung die vertikale Ausrichtung verbessern. Bei störenden Verschiebungen kannst du die Erkennung abschalten.</Erklärung>
+    <Suchbegriffe>horizon detection align landscape Motivschutz Landschaft</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Hochkant">
+    <Titel>Hochformate einpassen</Titel>
+    <Kurz>Bevorzuge passende Bildflächen für hochkant aufgenommene Fotos.</Kurz>
+    <Erklärung>Lichtspielhaus berücksichtigt das Seitenverhältnis bei der Zuordnung zu den Kacheln. Für eine strengere Vorgabe aktiviere zusätzlich „Beschnitt begrenzen“.</Erklärung>
+    <Suchbegriffe>portrait orientation fit vertical crop Hochformat Bildanpassung zuschneiden</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Breitbild">
+    <Titel>Panoramen bevorzugen</Titel>
+    <Kurz>Gib breiten Motiven bei der Layoutwahl mehr Platz.</Kurz>
+    <Erklärung>Wähle unter „Layouts“ die intelligente Auswahl und erlaube ein breites Layout wie „Panorama“. So lassen sich weitläufige Motive mit weniger Beschnitt zeigen.</Erklärung>
+    <Suchbegriffe>panorama widescreen landscape wide format Querformat breite Kachel</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kappung">
+    <Titel>Beschnitt begrenzen</Titel>
+    <Kurz>Schütze die Bildränder vor zu starkem Zuschneiden.</Kurz>
+    <Erklärung>Lege anschließend fest, welcher Anteil je Bildachse entfallen darf. Bei 0 % bleibt das gesamte Foto sichtbar. In Cinematic Pro kann ein weicher Hintergrund freie Flächen füllen.</Erklärung>
+    <Suchbegriffe>crop limit clipping fit resize zuschneiden Bildanpassung Motivschutz</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zuschnitt">
+    <Titel>Maximaler Beschnitt je Achse</Titel>
+    <Kurz>Begrenze, wie viel von Breite und Höhe entfallen darf.</Kurz>
+    <Erklärung>Der Regler aktiviert die Beschnittgrenze. 10 % lässt je Achse mindestens 90 % des Fotos stehen. Höhere Werte erlauben mehr Spielraum für Zoom und Schwenk.</Erklärung>
+    <Suchbegriffe>crop maximum per axis fit resize zuschneiden Beschnitt Bildanpassung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kappe0">
+    <Titel>Beschnitt auf 0 % setzen</Titel>
+    <Kurz>Zeige das ganze Foto.</Kurz>
+    <Erklärung>Diese Vorgabe aktiviert die Beschnittgrenze und erhält mindestens 100 % jeder Bildachse. Bei abweichendem Format können freie Flächen entstehen.</Erklärung>
+    <Suchbegriffe>crop preset fit limit Zuschnitt Vorgabe</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kappe10">
+    <Titel>Beschnitt auf 10 % setzen</Titel>
+    <Kurz>Erlaube bis zu 10 % Beschnitt je Achse.</Kurz>
+    <Erklärung>Diese Vorgabe aktiviert die Beschnittgrenze und erhält mindestens 90 % jeder Bildachse. Bei abweichendem Format können freie Flächen entstehen.</Erklärung>
+    <Suchbegriffe>crop preset fit limit Zuschnitt Vorgabe</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kappe20">
+    <Titel>Beschnitt auf 20 % setzen</Titel>
+    <Kurz>Erlaube bis zu 20 % Beschnitt je Achse.</Kurz>
+    <Erklärung>Diese Vorgabe aktiviert die Beschnittgrenze und erhält mindestens 80 % jeder Bildachse. Bei abweichendem Format können freie Flächen entstehen.</Erklärung>
+    <Suchbegriffe>crop preset fit limit Zuschnitt Vorgabe</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kappe35">
+    <Titel>Beschnitt auf 35 % setzen</Titel>
+    <Kurz>Erlaube bis zu 35 % Beschnitt je Achse.</Kurz>
+    <Erklärung>Diese Vorgabe aktiviert die Beschnittgrenze und erhält mindestens 65 % jeder Bildachse. Bei abweichendem Format können freie Flächen entstehen.</Erklärung>
+    <Suchbegriffe>crop preset fit limit Zuschnitt Vorgabe</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ram07">
+    <Titel>Bildspeicher</Titel>
+    <Kurz>Wähle das RAM-Ziel für dekodierte Fotos.</Kurz>
+    <Erklärung>Dieser Wert gilt pro Wiedergabe. Die Anwendung, Bilddecoder und Grafiktreiber brauchen zusätzlichen Speicher. Bei mehreren unabhängigen Monitoren solltest du Reserven lassen.</Erklärung>
+    <Suchbegriffe>memory RAM budget limit stutter lag ruckeln Speicher Arbeitsspeicher</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Vor07">
+    <Titel>Szenen vorladen</Titel>
+    <Kurz>Bereite Bilder für weitere Szenen im Hintergrund vor.</Kurz>
+    <Erklärung>Mehr Vorlauf kann Wartezeiten bei großen Bildern oder Netzwerkquellen verkürzen, benötigt aber zusätzlichen Speicher. Beginne mit zwei Szenen und prüfe die Wiedergabe mit eigenen Fotos.</Erklärung>
+    <Suchbegriffe>preload prefetch buffering network cache lag stutter ruckeln Vorladen Netzwerk</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Icc07">
+    <Titel>ICC-Profile nutzen</Titel>
+    <Kurz>Beachte die eingebetteten Farbprofile der Bilder.</Kurz>
+    <Erklärung>Die Farbverwaltung hilft bei Fotos aus unterschiedlichen Quellen. Bei einem problematischen Profil versucht Lichtspielhaus, das Bild erneut ohne Profil zu laden.</Erklärung>
+    <Suchbegriffe>ICC color management colour profile Farben Farbtreue</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="AutoFps">
+    <Titel>Bildrate automatisch anpassen</Titel>
+    <Kurz>Senke die Bildrate bei hoher Last automatisch.</Kurz>
+    <Erklärung>Die adaptive Regelung kann die gewählte Obergrenze unterschreiten. Bei häufigem Ruckeln vergleiche zusätzlich feste Grenzen unter „Bewegung“ und nutze den Leistungstest.</Erklärung>
+    <Suchbegriffe>adaptive fps frame rate performance lag stutter ruckeln flüssig</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Messen07">
+    <Titel>Leistungstest</Titel>
+    <Kurz>Miss die Bildrate der kleinen Vorschau zehn Sekunden lang.</Kurz>
+    <Erklärung>Der Test schaltet auf automatische Bildrate. Lass die Vorschau mit Fotos laufen und ändere währenddessen keine Einstellungen. Anschließend erhältst du eine Empfehlung. Im Vollbild kann die Leistung abweichen.</Erklärung>
+    <Suchbegriffe>benchmark performance test fps stutter lag ruckeln Geschwindigkeit messen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Uebernehmen07">
+    <Titel>Empfohlene Bildrate nutzen</Titel>
+    <Kurz>Übernimm die Empfehlung des Leistungstests.</Kurz>
+    <Erklärung>Starte zuerst den zehnsekündigen Test. Anschließend kannst du die empfohlene Obergrenze für „Bewegung“ übernehmen. Kontrolliere das Ergebnis mit „Vollbild testen“.</Erklärung>
+    <Suchbegriffe>apply recommended fps limit benchmark Empfehlung Bildrate</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypTeil">
+    <Titel>Textebene auswählen</Titel>
+    <Kurz>Lege fest, welche Beschriftung du gestaltest.</Kurz>
+    <Erklärung>Uhr, Datum und drei Textfelder lassen sich getrennt gestalten. Die Auswahl wechselt auch die Ebene unter „Uhr &amp; Text“. Dort schaltest du sie ein und wählst die Schriftfamilie.</Erklärung>
+    <Suchbegriffe>select text layer clock font text Schrift Ebene</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypVerlauf">
+    <Titel>Farbverlauf der Schrift</Titel>
+    <Kurz>Lass die Schriftfarbe in eine zweite Farbe übergehen.</Kurz>
+    <Erklärung>Die Ausgangsfarbe stammt aus „Uhr &amp; Text“ oder aus der automatischen Kontrastwahl. Lege hier die Endfarbe fest. Für eine dezente Wirkung wähle zwei verwandte Töne.</Erklärung>
+    <Suchbegriffe>gradient color colour font Verlauf Schriftfarbe</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypAuto">
+    <Titel>Automatischer Textkontrast</Titel>
+    <Kurz>Passe die Schriftfarbe an die Helligkeit des Motivs an.</Kurz>
+    <Erklärung>Lichtspielhaus schätzt die Helligkeit im Textbereich und wählt eine helle oder dunkle Ausgangsfarbe. Für eine stets feste Farbe deaktiviere diese Option.</Erklärung>
+    <Suchbegriffe>automatic contrast legibility font text Lesbarkeit Helligkeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypFarbe">
+    <Titel>Endfarbe des Verlaufs</Titel>
+    <Kurz>Gib die zweite Farbe des Schriftverlaufs ein.</Kurz>
+    <Erklärung>Aktiviere „Farbverlauf“ und trage einen sechsstelligen Hexadezimalwert wie #E1B87D ein. Die erste Farbe stellst du unter „Uhr &amp; Text“ ein.</Erklärung>
+    <Suchbegriffe>end color colour gradient hex RGB Farbcode</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypWahl">
+    <Titel>Endfarbe wählen</Titel>
+    <Kurz>Öffne den Farbwähler für die zweite Schriftfarbe.</Kurz>
+    <Erklärung>Wähle die Farbe, in die der Schriftverlauf münden soll. Aktiviere „Farbverlauf“, um beide Farben in der Vorschau zu sehen.</Erklärung>
+    <Suchbegriffe>gradient color picker palette Farbe auswählen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypKontur">
+    <Titel>Schriftkontur</Titel>
+    <Kurz>Umrande die Buchstaben mit einer Kontrastfarbe.</Kurz>
+    <Erklärung>Eine dünne Kontur hält feine Schrift vor bewegten Hintergründen lesbar. Bei 0 entfällt die Umrandung. Zu breite Konturen können kleine Zwischenräume füllen.</Erklärung>
+    <Suchbegriffe>outline border stroke font Umriss Schrift Rand</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypLicht">
+    <Titel>Schriftleuchten</Titel>
+    <Kurz>Lege einen Lichtschein um die Buchstaben.</Kurz>
+    <Erklärung>Der Schein übernimmt den Farbton der Schrift. Erhöhe ihn behutsam bei hellen Titeln vor dunklem Hintergrund. Bei 0 verschwindet er.</Erklärung>
+    <Suchbegriffe>glow light halo font Leuchten Lichtschein</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypLauf">
+    <Titel>Zeichenabstand</Titel>
+    <Kurz>Vergrößere die Abstände zwischen Buchstaben.</Kurz>
+    <Erklärung>Die zusätzliche Laufweite richtet sich nach der Schriftgröße. Für lange Texte sind kleine Werte günstig. Bei weiten Abständen kannst du mit Enter gezielte Zeilenumbrüche setzen.</Erklärung>
+    <Suchbegriffe>tracking letter spacing kerning font Laufweite Buchstabenabstand</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypHoehe">
+    <Titel>Zeilenhöhe</Titel>
+    <Kurz>Regle den Abstand mehrerer Textzeilen.</Kurz>
+    <Erklärung>100 % entspricht der Schriftgröße. Erhöhe die Zeilenhöhe bei überlappenden Buchstaben. Der Unterschied wird in mehrzeiligen Textfeldern sichtbar.</Erklärung>
+    <Suchbegriffe>line height spacing leading Zeilenabstand</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypWinkel">
+    <Titel>Text drehen</Titel>
+    <Kurz>Drehe die Textebene um bis zu 180 Grad.</Kurz>
+    <Erklärung>Negative Werte neigen die Schrift nach links, positive nach rechts. 0° richtet sie waagrecht aus. Bei großen Winkeln kann Lichtspielhaus den Text verkleinern.</Erklärung>
+    <Suchbegriffe>rotate rotation angle tilt Winkel Neigung Drehung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypGlas">
+    <Titel>Glashintergrund</Titel>
+    <Kurz>Hinterlege den Text mit einer durchscheinenden Fläche.</Kurz>
+    <Erklärung>Wenn ein weiches Vorschaubild vorliegt, erscheint es durch die abgerundete Fläche. Glas hat Vorrang vor „Hinterlegen“ unter „Uhr &amp; Text“.</Erklärung>
+    <Suchbegriffe>glass frosted blur background unscharf Transparenz Milchglas</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypZurueck">
+    <Titel>Schrift und Position</Titel>
+    <Kurz>Wechsle zu „Uhr &amp; Text“ für die gewählte Ebene.</Kurz>
+    <Erklärung>Dort änderst du Inhalt, Größe, Schriftfamilie und Position. Die gewählte Ebene und ihre typografischen Einstellungen bleiben erhalten.</Erklärung>
+    <Suchbegriffe>font position text typeface Schriftart verschieben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypToken">
+    <Titel>Platzhalter einfügen</Titel>
+    <Kurz>Hänge wechselnde Bild- oder Kalenderdaten an einen Text an.</Kurz>
+    <Erklärung>Wähle ein Textfeld und füge etwa {Kamera}, {Fotodatum} oder {Aufnahmeort} an. Bei gewählter Uhr oder Datum wird Text 1 verwendet. Fehlende Angaben bleiben leer. Prüfe bei öffentlichen Anzeigen, welche Daten sichtbar sein sollen.</Erklärung>
+    <Suchbegriffe>placeholder token metadata variables EXIF Bildinformationen Fotodaten Variablen Kamera</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypDatum">
+    <Titel>Fotodatum im Vollbild</Titel>
+    <Kurz>Blende das Aufnahmedatum bei Vollbildern ein.</Kurz>
+    <Erklärung>Das Datum erscheint, sofern es in den Fotodaten verfügbar ist. Für eine eigene Gestaltung kannst du stattdessen den Platzhalter {Fotodatum} in einer Textebene verwenden.</Erklärung>
+    <Suchbegriffe>photo date taken capture fullscreen EXIF Aufnahmedatum</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypAnimation">
+    <Titel>Textanimation</Titel>
+    <Kurz>Wähle den Auftritt der Textebene beim Motivwechsel.</Kurz>
+    <Erklärung>„Gleiten“ bewegt die Zeile ins Bild, „Schreibmaschine“ baut sie Zeichen für Zeichen auf. Für eine gleichbleibende Uhranzeige wähle „Aus“.</Erklärung>
+    <Suchbegriffe>animation typography typewriter fade in Textbewegung Effekt</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="TypPosition">
+    <Titel>Text automatisch positionieren</Titel>
+    <Kurz>Suche einen Platz mit möglichst wenig Überdeckung.</Kurz>
+    <Erklärung>Lichtspielhaus berücksichtigt die gewünschte Position, andere Texte und erkannte Motive. Soll die Uhr immer an derselben Stelle bleiben, deaktiviere die Automatik und wähle die Position unter „Uhr &amp; Text“.</Erklärung>
+    <Suchbegriffe>auto position placement align avoid overlap faces Motivschutz Text platzieren</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Dynamische Collagen">
+    <Titel>Anteil · Dynamische Collagen</Titel>
+    <Kurz>Gewichte „Dynamische Collagen“ in der Filmregie.</Kurz>
+    <Erklärung>Bewegliche Kacheln wachsen aus wenigen Ausgangsbildern. Die Art der Bewegung wählst du bei „Layout-Animation“. 0 lässt die Szene aus. Bei gewichteter Folge zählt das Verhältnis zu den übrigen Anteilen. Bei fester Folge genügt ein Wert über 0.</Erklärung>
+    <Suchbegriffe>weight scene mix duration Spielzeit dynamic collages living layouts</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Infinity Photo Wall">
+    <Titel>Anteil · Infinity Photo Wall</Titel>
+    <Kurz>Gewichte „Infinity Photo Wall“ in der Filmregie.</Kurz>
+    <Erklärung>Die Kamera fährt über eine Wand vieler Fotos. Die verfügbare Bildanzahl begrenzt die Dichte der Wand. 0 lässt die Szene aus. Bei gewichteter Folge zählt das Verhältnis zu den übrigen Anteilen. Bei fester Folge genügt ein Wert über 0.</Erklärung>
+    <Suchbegriffe>weight scene mix duration Spielzeit infinity photo wall Fotowand</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Infinity Mosaic">
+    <Titel>Anteil · Infinity Mosaic</Titel>
+    <Kurz>Gewichte „Infinity Mosaic“ in der Filmregie.</Kurz>
+    <Erklärung>Die Kamera fährt aus einer Bildgruppe heraus, zeigt das Mosaik und nähert sich einem Leitbild. Die Szene dauert im Vollbild etwa 50 Sekunden. 0 lässt die Szene aus. Bei gewichteter Folge zählt das Verhältnis zu den übrigen Anteilen. Bei fester Folge genügt ein Wert über 0.</Erklärung>
+    <Suchbegriffe>weight scene mix duration Spielzeit infinity mosaic Mosaik</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Entfaltete Vollbilder">
+    <Titel>Anteil · Entfaltete Vollbilder</Titel>
+    <Kurz>Gewichte „Entfaltete Vollbilder“ in der Filmregie.</Kurz>
+    <Erklärung>Ein Leitmotiv füllt den Bildschirm. Bei passender Bildanpassung entfaltet es sich aus einer Collage. 0 lässt die Szene aus. Bei gewichteter Folge zählt das Verhältnis zu den übrigen Anteilen. Bei fester Folge genügt ein Wert über 0.</Erklärung>
+    <Suchbegriffe>weight scene mix duration Spielzeit fullscreen unfold Einzelbild</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Räumliche Kamerafahrten">
+    <Titel>Anteil · Räumliche Kamerafahrten</Titel>
+    <Kurz>Gewichte „Räumliche Kamerafahrten“ in der Filmregie.</Kurz>
+    <Erklärung>Die Kamera bewegt sich über ein einzelnes Foto. Für eine zusätzliche Tiefenwirkung aktiviere die lokale Tiefenschätzung und teste im Vollbild. 0 lässt die Szene aus. Bei gewichteter Folge zählt das Verhältnis zu den übrigen Anteilen. Bei fester Folge genügt ein Wert über 0.</Erklärung>
+    <Suchbegriffe>weight scene mix duration Spielzeit depth 3D camera Tiefenfahrt</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Fotogeschichten">
+    <Titel>Anteil · Fotogeschichten</Titel>
+    <Kurz>Gewichte „Fotogeschichten“ in der Filmregie.</Kurz>
+    <Erklärung>Mehrere passende Fotos erzählen eine Geschichte. Wähle Thema und Dauer im Bereich „Cinematic Memories“. 0 lässt die Szene aus. Bei gewichteter Folge zählt das Verhältnis zu den übrigen Anteilen. Bei fester Folge genügt ein Wert über 0.</Erklärung>
+    <Suchbegriffe>weight scene mix duration Spielzeit photo stories Geschichten</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Szenen in der angezeigten Reihenfolge spielen">
+    <Titel>Feste Szenenfolge</Titel>
+    <Kurz>Spiele die aktiven Szenen der Reihe nach.</Kurz>
+    <Erklärung>Jede Szene mit einem Wert über 0 kommt einmal pro Runde vor. Deaktiviere die feste Reihenfolge, wenn sich die Spielzeit nach den eingestellten Anteilen richten soll.</Erklärung>
+    <Suchbegriffe>fixed sequence order play in order Reihenfolge Regie</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Cinematic Memories aktivieren">
+    <Titel>Cinematic Memories aktivieren</Titel>
+    <Kurz>Starte das Filmprogramm mit sechs Szenenarten.</Kurz>
+    <Erklärung>Die Aktivierung wechselt zu Cinematic Pro. Unter „Regie“ erscheinen die sechs Szenenanteile. Schalte diese Option aus, um wieder die Regie von Cinematic Gallery zu bearbeiten.</Erklärung>
+    <Suchbegriffe>enable cinematic memories film movie program activate Filmprogramm</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Mosaikform">
+    <Titel>Mosaikform</Titel>
+    <Kurz>Bestimme die Anordnung der Miniaturen im Infinity Mosaic.</Kurz>
+    <Erklärung>Wähle Raster, Kreis, Spirale, Waben oder organische Flächen. „Automatischer Wechsel“ variiert die Form. Stelle sicher, dass „Infinity Mosaic“ in der Regie einen Anteil hat.</Erklärung>
+    <Suchbegriffe>mosaic shape pattern grid circle spiral honeycomb Anordnung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Miniaturen">
+    <Titel>Miniaturen im Mosaik</Titel>
+    <Kurz>Plane 50 bis 360 kleine Fotos für das Mosaik ein.</Kurz>
+    <Erklärung>Mehr Miniaturen ergeben feinere Flächen und erfordern mehr Ladeaufwand. Die verfügbare Sammlung und der Sparmodus können die Anzahl begrenzen. Bei langen Ladezeiten beginne mit weniger Bildern.</Erklärung>
+    <Suchbegriffe>mosaic thumbnail count tile pictures Anzahl Miniaturbilder</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Layout-Animation">
+    <Titel>Layout-Animation</Titel>
+    <Kurz>Wähle die Bewegung der dynamischen Collagen.</Kurz>
+    <Erklärung>„Breathing Gallery“ lässt Kacheln pulsieren, „Domino Flow“ baut sie nacheinander auf. „Automatischer Wechsel“ wählt je Szene eine Variante. Gib dynamischen Collagen in der Regie einen Anteil.</Erklärung>
+    <Suchbegriffe>living layouts animation dynamic collage Kachelbewegung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Geschwindigkeit">
+    <Titel>Geschwindigkeit des Layoutaufbaus</Titel>
+    <Kurz>Bestimme, wie schnell die Collage ihre neue Form erreicht.</Kurz>
+    <Erklärung>Niedrige Werte lassen den Kacheln mehr Zeit. Bei 0 % dauert der Aufbau etwa 7,5 Sekunden, bei 100 % etwa 2,7 Sekunden im Vollbild. Die Häufigkeit regelt die gesamte Szenendauer.</Erklärung>
+    <Suchbegriffe>living layouts speed motion pace Tempo Aufbau</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Intensität">
+    <Titel>Intensität der Layoutbewegung</Titel>
+    <Kurz>Verändere die Auslenkung bewegter Kacheln.</Kurz>
+    <Erklärung>Höhere Werte verstärken etwa das Pulsieren von „Breathing Gallery“ oder das Schweben von „Floating Islands“. Der anfängliche Aufbau der Collage bleibt auch bei 0 % sichtbar.</Erklärung>
+    <Suchbegriffe>living layouts intensity strength motion Stärke Bewegung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Häufigkeit">
+    <Titel>Häufigkeit der Layoutwechsel</Titel>
+    <Kurz>Bestimme die Dauer einer dynamischen Collage.</Kurz>
+    <Erklärung>Mit höheren Werten endet die Szene früher. Die Vollbilddauer reicht von etwa 31 Sekunden bei 0 % bis 15 Sekunden bei 100 %. Den Anteil an der Gesamtspielzeit wählst du in der Regie.</Erklärung>
+    <Suchbegriffe>living layouts frequency duration timing Wechselintervall Szenendauer</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Lokale Tiefenschätzung für räumliche Fahrten">
+    <Titel>Lokale Tiefenschätzung</Titel>
+    <Kurz>Berechne im Vollbild fünf Tiefenebenen aus einem Foto.</Kurz>
+    <Erklärung>Die experimentelle Funktion nutzt das optionale MiDaS-Modell auf diesem PC. Lege model-small.onnx zusammen mit der Lizenz neben Lichtspielhaus.scr und starte die Wiedergabe erneut. Wähle räumliche Fahrten in der Regie und eine Stärke über 0 %. Falls die Analyse scheitert, läuft die normale Kamerafahrt weiter.</Erklärung>
+    <Suchbegriffe>cinematic depth estimation MiDaS ONNX parallax 3D Tiefenkarte Parallaxe</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Tiefenwirkung">
+    <Titel>Stärke der Tiefenfahrt</Titel>
+    <Kurz>Regle die zusätzliche Bewegung innerhalb eines einzelnen Fotos.</Kurz>
+    <Erklärung>Aktiviere die lokale Tiefenschätzung und teste die räumliche Szene im Vollbild. 0 % schaltet die zusätzliche Tiefe ab. Beginne mit 25 bis 35 % und senke den Wert, wenn an Motivkanten störende Übergänge entstehen.</Erklärung>
+    <Suchbegriffe>cinematic depth parallax strength 3D Tiefe Parallaxe</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Tiefenfahrt">
+    <Titel>Richtung der Tiefenfahrt</Titel>
+    <Kurz>Wähle die Kamerabewegung entlang der Tiefenebenen.</Kurz>
+    <Erklärung>Horizontal und Vertikal verschieben Ebenen seitlich oder in der Höhe. Probiere auch „Annäherung“ und „Perspektive“. Für die Tiefenberechnung ist die Vollbildwiedergabe erforderlich.</Erklärung>
+    <Suchbegriffe>cinematic depth camera movement route 3D Richtung Perspektive</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Übergang">
+    <Titel>Filmübergang</Titel>
+    <Kurz>Wähle, wie zwei Filmszenen ineinander übergehen.</Kurz>
+    <Erklärung>„Automatisch“ kann den Bildinhalt berücksichtigen. Eine feste Auswahl wie „Luma Fade“ oder „Sanft überblenden“ hat Vorrang vor der inhaltsabhängigen Automatik.</Erklärung>
+    <Suchbegriffe>smart transitions fade cut scene change Filmwechsel Überblendung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Automatik anhand des Bildinhalts">
+    <Titel>Inhaltsabhängige Übergänge</Titel>
+    <Kurz>Lass Motiv und Helligkeit den Szenenwechsel mitbestimmen.</Kurz>
+    <Erklärung>Wähle als Übergang „Automatisch“. Ähnliche Motive begünstigen einen Match Cut, deutliche Helligkeitsunterschiede eine Luma-Blende. Ohne Bildmerkmale wechseln die Effekte der Reihe nach.</Erklärung>
+    <Suchbegriffe>smart transitions automatic content match Helligkeit Bildinhalt</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Wiederholung begrenzen">
+    <Titel>Zeitliche Wiederholungssperre</Titel>
+    <Kurz>Halte kürzlich gezeigte Fotos für eine Weile zurück.</Kurz>
+    <Erklärung>Wähle 30 Minuten oder 24 Stunden für Fotos oder sieben Tage für dasselbe Vollbild. Bei zu wenigen Alternativen kann die Sperre nachgeben. Unter „Sammlung“ kannst du den Verlauf über mehrere Starts speichern.</Erklärung>
+    <Suchbegriffe>repeat interval repetition prevent time duplicate Smart Photo Selection Wiederholung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Selten gezeigte Fotos bevorzugen">
+    <Titel>Seltene Fotos bevorzugen</Titel>
+    <Kurz>Gib bisher wenig sichtbaren Bildern Vorrang.</Kurz>
+    <Erklärung>Die Auswahl berücksichtigt unter anderem die bisherige Anzeigedauer und Bildfläche. Der gespeicherte Verlauf unter „Sammlung“ hilft, diese Bevorzugung über mehrere Starts fortzusetzen.</Erklärung>
+    <Suchbegriffe>rare photos frequency selection history Smart Photo Selection Wiederholung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Gleichmäßig aus Unterordnern wählen">
+    <Titel>Unterordner gleichmäßig berücksichtigen</Titel>
+    <Kurz>Mische Kandidaten aus verschiedenen Ordnern.</Kurz>
+    <Erklärung>Lichtspielhaus nimmt abwechselnd Bilder aus den verfügbaren Unterordnern. Aktiviere unter den Fotoordnern „Unterordner einbeziehen“, wenn du mehrere Ebenen einer Sammlung nutzen möchtest.</Erklärung>
+    <Suchbegriffe>balance subfolders evenly distribution Smart Photo Selection Verteilung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Frühere Collagenkombinationen möglichst meiden">
+    <Titel>Collagenkombinationen vermeiden</Titel>
+    <Kurz>Vermeide bereits gezeigte Bildgruppen.</Kurz>
+    <Erklärung>Erkennt Lichtspielhaus eine frühere Kombination, versucht es ein Foto durch ein anderes zu ersetzen. Das gelingt am besten mit einer größeren Auswahl.</Erklärung>
+    <Suchbegriffe>collage combinations avoid repeat same group Smart Photo Selection Wiederholung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Sammlungsrotation über Programmstarts fortsetzen">
+    <Titel>Sammlungsrotation</Titel>
+    <Kurz>Bevorzuge noch ausstehende Fotos der laufenden Runde.</Kurz>
+    <Erklärung>Aktiviere unter „Sammlung“ auch den gespeicherten Wiedergabeverlauf. So kann die reguläre Wiedergabe beim nächsten Start die bisherige Runde fortsetzen. Nach dem Durchlauf beginnt eine neue Runde.</Erklärung>
+    <Suchbegriffe>collection rotation continue history resume repeat Smart Photo Selection Neustart</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Thema">
+    <Titel>Thema der Fotogeschichte</Titel>
+    <Kurz>Lass passende Bilder zu einer Geschichte zusammenstellen.</Kurz>
+    <Erklärung>Reise- und Jahresthemen nutzen gespeicherte Fotodaten. Bei Natur und Stadt helfen auch Ordnernamen oder Bildmerkmale. Sind zu wenige passende Fotos verfügbar, erscheint eine Collage.</Erklärung>
+    <Suchbegriffe>photo stories topic theme story travel year memories Fotogeschichte</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Aufnahmeort für Reisegeschichten">
+    <Titel>Aufnahmeort der Reise</Titel>
+    <Kurz>Grenze Reisegeschichten auf einen Ortsnamen ein.</Kurz>
+    <Erklärung>Wähle „Reise und Aufnahmeort“ und gib etwa „Wien“ ein. Die Suche nutzt im Foto hinterlegte Ortsnamen. Lasse das Feld leer, um einen verfügbaren Ort auswählen zu lassen.</Erklärung>
+    <Suchbegriffe>photo stories location trip city place travel Reise Stadt</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Jahr für Jahresgeschichten">
+    <Titel>Jahr der Fotogeschichte</Titel>
+    <Kurz>Wähle ein Aufnahmejahr für das Thema „Ein Jahr“.</Kurz>
+    <Erklärung>Gib eine vierstellige Jahreszahl bis zum aktuellen Jahr ein. Nur Fotos mit bekanntem Aufnahmedatum lassen sich zuordnen. Ein leeres Feld erlaubt die automatische Jahreswahl.</Erklärung>
+    <Suchbegriffe>photo stories year date annual Jahreszahl Aufnahmedatum</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Dauer">
+    <Titel>Dauer der Fotogeschichte</Titel>
+    <Kurz>Plane eine bis zehn Minuten für eine Geschichte ein.</Kurz>
+    <Erklärung>Die Zeit verteilt sich auf die gewählten Bilder der Geschichte. Mit wenigen Bildern bleibt jedes Foto länger sichtbar. Die kleine Vorschau läuft beschleunigt.</Erklärung>
+    <Suchbegriffe>photo stories duration minutes length Zeit Spielzeit</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Titel mit Thema und Zeitraum einblenden">
+    <Titel>Titel der Fotogeschichte</Titel>
+    <Kurz>Zeige zu Beginn das Thema und den verfügbaren Zeitraum.</Kurz>
+    <Erklärung>Bei Reisegeschichten kann ein Ortsname erscheinen. Der Zeitraum stammt aus den Aufnahmedaten. Deaktiviere den Titel für eine reine Bildfolge.</Erklärung>
+    <Suchbegriffe>photo stories title caption date range Überschrift Zeitraum</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Film Grain">
+    <Titel>Film Grain</Titel>
+    <Kurz>Lege eine feine Filmkörnung über die Szene.</Kurz>
+    <Erklärung>Ein dezentes, wechselndes Punktmuster erinnert an Filmmaterial. „Analog Film“ bringt ebenfalls Körnung mit. Reduziere bei Bedarf einen der beiden Werte. Bei 0 % ist dieser Effekt aus.</Erklärung>
+    <Suchbegriffe>ambient cinema grain noise Körnung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Bloom">
+    <Titel>Bloom</Titel>
+    <Kurz>Gib der Szene einen weichen Lichtschein.</Kurz>
+    <Erklärung>Eine weichgezeichnete Kopie des Leitbilds hellt die Konturen sanft auf. Senke den Wert, wenn feine Details zu weich erscheinen. Bei 0 % ist dieser Effekt aus.</Erklärung>
+    <Suchbegriffe>ambient cinema bloom blur glow Weichzeichnung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Vignette">
+    <Titel>Vignette</Titel>
+    <Kurz>Dunkle die äußeren Bildbereiche ab.</Kurz>
+    <Erklärung>Eine Vignette lenkt den Blick zur Bildmitte. Prüfe bei großen Werten, ob Motive an den Rändern noch gut erkennbar sind. Bei 0 % ist dieser Effekt aus.</Erklärung>
+    <Suchbegriffe>ambient cinema vignette edges Randabdunklung</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Bokeh">
+    <Titel>Bokeh</Titel>
+    <Kurz>Lass weiche Lichtkreise über dem Bild schweben.</Kurz>
+    <Erklärung>Warme, unscharfe Lichtpunkte bewegen sich über die Szene. Niedrige Werte halten die Aufmerksamkeit auf dem Motiv. Bei 0 % ist dieser Effekt aus.</Erklärung>
+    <Suchbegriffe>ambient cinema bokeh lights Unschärfe</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Dust Particles">
+    <Titel>Dust Particles</Titel>
+    <Kurz>Zeige langsam wandernde Staubpunkte.</Kurz>
+    <Erklärung>Kleine helle Partikel wandern über die Szene. Auf dunklen Flächen sind sie besonders gut sichtbar. Bei 0 % ist dieser Effekt aus.</Erklärung>
+    <Suchbegriffe>ambient cinema dust particles Staub</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Lens Flare">
+    <Titel>Lens Flare</Titel>
+    <Kurz>Ergänze bewegte Lichtreflexe.</Kurz>
+    <Erklärung>Mehrere helle Reflexe wandern gemeinsam über das Bild. Senke den Wert bei Porträts, wenn die Reflexe Gesichter überdecken. Bei 0 % ist dieser Effekt aus.</Erklärung>
+    <Suchbegriffe>ambient cinema lens flare Reflexion</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Ambient Glow">
+    <Titel>Ambient Glow</Titel>
+    <Kurz>Übernimm den Farbton des Motivs als Lichtschein.</Kurz>
+    <Erklärung>Lichtspielhaus legt einen weichen Schein in den Farben des Leitbilds über die untere rechte Bildregion. Höhere Werte machen die Tönung deutlicher. Bei 0 % ist dieser Effekt aus.</Erklärung>
+    <Suchbegriffe>ambient cinema ambient glow Licht</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Cinemascope">
+    <Titel>Cinemascope</Titel>
+    <Kurz>Erzeuge einen Kinoeindruck mit schwarzen Balken.</Kurz>
+    <Erklärung>Die Balken oben und unten verändern ihre Höhe leicht. Prüfe, ob dadurch wichtige Details an den Bildrändern verdeckt werden. Bei 0 % ist dieser Effekt aus.</Erklärung>
+    <Suchbegriffe>ambient cinema cinemascope bars Balken Breitbild</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Analog Film">
+    <Titel>Analog Film</Titel>
+    <Kurz>Simuliere die Anmutung eines älteren Films.</Kurz>
+    <Erklärung>Eine leicht flackernde warme Tönung und Körnung erinnern an analogen Film. Für eine ruhigere Darstellung senke den Wert. Bei 0 % ist dieser Effekt aus.</Erklärung>
+    <Suchbegriffe>ambient cinema analog film retro Flackern</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Texturbudget für Cinematic Memories">
+    <Titel>Texturbudget</Titel>
+    <Kurz>Plane den Speicher für Bildflächen im Filmprogramm.</Kurz>
+    <Erklärung>Ein kleineres Budget kann die Auflösung vorbereiteter Bilder senken. Auch das RAM-Ziel unter „Motiv &amp; Leistung“ beeinflusst die Vorbereitung. Der Prozess benötigt zusätzlichen Speicher.</Erklärung>
+    <Suchbegriffe>texture budget memory limit RAM performance ruckeln Bildspeicher</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Energiesparmodus mit bis zu 30 FPS">
+    <Titel>Energiesparmodus</Titel>
+    <Kurz>Begrenze die Filmwiedergabe auf bis zu 30 FPS.</Kurz>
+    <Erklärung>Der Sparmodus reduziert zusätzlich die Texturauflösung und begrenzt bei großen Mosaiken die Zahl der Miniaturen. Vergleiche die Bildqualität und Leistung mit einem Vollbildtest.</Erklärung>
+    <Suchbegriffe>power saving battery energy performance FPS Eco Strom sparen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Vorschau-Benchmark">
+    <Titel>Vorschau-Benchmark</Titel>
+    <Kurz>Miss die Leistung der kleinen Vorschau für zwölf Sekunden.</Kurz>
+    <Erklärung>Lass die Vorschau Fotos zeigen. Nach der Messung siehst du die mittlere und niedrigste gemessene Bildrate, die RAM-Spitze und die Ladezeit. Für die tatsächliche Bildschirmauflösung nutze den Vollbild-Benchmark.</Erklärung>
+    <Suchbegriffe>preview benchmark performance test FPS RAM ruckeln Leistungstest</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Kino:Vollbild-Benchmark">
+    <Titel>Vollbild-Benchmark</Titel>
+    <Kurz>Miss die Leistung während einer Vollbildwiedergabe.</Kurz>
+    <Erklärung>Lass die Wiedergabe zwölf Sekunden ohne Eingabe laufen. Danach erscheinen Bildrate, RAM-Spitze und Ladezeit. Eingaben oder eine deutliche Mausbewegung können den Test vorzeitig beenden.</Erklärung>
+    <Suchbegriffe>fullscreen benchmark performance test FPS RAM ruckeln Leistungstest</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Profilkarte">
+    <Titel>Profilkarte</Titel>
+    <Kurz>Erkunde den aktuellen Stil mit einer eigenen Vorschau.</Kurz>
+    <Erklärung>Die Karte beschreibt die Mischung und ordnet Bewegung, Vielfalt und Leistungsbedarf ein. Spiele die Vorschau ab, ohne die aktuelle Auswahl zu wechseln.</Erklärung>
+    <Suchbegriffe>profile card information preview Profilbeschreibung Vorschau</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Profilgalerie">
+    <Titel>Profilgalerie</Titel>
+    <Kurz>Vergleiche zwei Profile nebeneinander.</Kurz>
+    <Erklärung>Wähle für jede Karte einen Stil und spiele die Vorschauen zum Vergleich ab. Deine aktuelle Auswahl im Hauptfenster bleibt beim Betrachten erhalten.</Erklärung>
+    <Suchbegriffe>profile gallery compare animated previews Vorlagen vergleichen Vorschau</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Profilbeschreibung">
+    <Titel>Profilbeschreibung</Titel>
+    <Kurz>Ergänze eine Beschreibung für dein neues Profil.</Kurz>
+    <Erklärung>Gib bis zu 500 Zeichen ein, etwa wofür du den Stil verwendest. Der Text erscheint auf der Profilkarte. Für bestehende eigene Profile öffne die jeweilige Karte.</Erklärung>
+    <Suchbegriffe>profile description custom notes Beschreibung Notiz</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="EigeneKarte">
+    <Titel>Eigene Profilkarte</Titel>
+    <Kurz>Öffne die Karte des markierten eigenen Profils.</Kurz>
+    <Erklärung>Hier kannst du das Profil ansehen und seine Beschreibung ändern. Übernimm den Text und klicke anschließend im Hauptfenster auf „Speichern“.</Erklärung>
+    <Suchbegriffe>custom profile card edit description Profilbeschreibung bearbeiten</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="NeuerName">
+    <Titel>Profilname</Titel>
+    <Kurz>Gib deinem aktuellen Stil einen eindeutigen Namen.</Kurz>
+    <Erklärung>Wähle einen noch freien Namen mit höchstens 40 Zeichen. Enter oder „Profil anlegen“ übernimmt den aktuellen Stil als neues Profil. Mit „Speichern“ behältst du es dauerhaft.</Erklärung>
+    <Suchbegriffe>profile name custom preset Stil benennen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Merken">
+    <Titel>Profil anlegen</Titel>
+    <Kurz>Halte den aktuellen Stil als eigenes Profil fest.</Kurz>
+    <Erklärung>Gib zuerst einen freien Namen und bei Bedarf eine Beschreibung ein. Klicke anschließend auf „Speichern“, um die Liste eigener Profile dauerhaft zu übernehmen.</Erklärung>
+    <Suchbegriffe>create add save custom profile preset Stil anlegen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Eigene">
+    <Titel>Eigene Profile</Titel>
+    <Kurz>Wähle ein selbst angelegtes oder importiertes Profil aus.</Kurz>
+    <Erklärung>Ein Klick markiert einen Eintrag. Mit „Laden“ wendest du ihn an. Über die Karte kannst du den Stil vorher ansehen oder seine Beschreibung ändern.</Erklärung>
+    <Suchbegriffe>custom profiles saved presets imported profiles eigene Stile</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Laden">
+    <Titel>Profil laden</Titel>
+    <Kurz>Wende den markierten Stil im Hauptfenster an.</Kurz>
+    <Erklärung>Sichere aktuelle Anpassungen zuvor als eigenes Profil, wenn du sie behalten möchtest. Mit „Speichern“ übernimmst du den geladenen Stil für die nächste Wiedergabe.</Erklärung>
+    <Suchbegriffe>load apply custom profile preset übernehmen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ersetzen">
+    <Titel>Profil aktualisieren</Titel>
+    <Kurz>Ersetze den markierten Stil durch die aktuellen Einstellungen.</Kurz>
+    <Erklärung>„Aktualisieren“ ersetzt das ausgewählte Profil durch die aktuelle Darstellung. Mit „Speichern“ übernimmst du die Änderung. Die Vorgängerversion findest du im Profilordner unter „Sicherungen“.</Erklärung>
+    <Suchbegriffe>update overwrite replace custom profile überschreiben</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Loeschen">
+    <Titel>Eigenes Profil löschen</Titel>
+    <Kurz>Entferne das markierte Profil aus der Liste.</Kurz>
+    <Erklärung>„Speichern“ entfernt den Eintrag aus deiner Liste und verschiebt die bisherige Datei nach „Sicherungen“. Bis dahin kannst du die Änderung mit „Zurück“ rückgängig machen. Deine Fotoordner bleiben erhalten.</Erklärung>
+    <Suchbegriffe>delete remove custom profile preset entfernen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Import">
+    <Titel>Profil importieren</Titel>
+    <Kurz>Lade ein XML-Profil oder eine ZIP-Sicherung.</Kurz>
+    <Erklärung>Ein XML-Profil erscheint sofort in der Vorschau. Ein ZIP-Archiv ergänzt deine Liste. Bei gleichen Namen erhält der Import eine freie Nummer. Klicke zum Behalten auf „Speichern“.</Erklärung>
+    <Suchbegriffe>import load restore preset XML ZIP Datei einlesen Sicherung wiederherstellen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Export">
+    <Titel>Aktuellen Stil exportieren</Titel>
+    <Kurz>Sichere den aktuellen Stil als XML ohne Fotoordner.</Kurz>
+    <Erklärung>Die Datei enthält auch eigene Texte. Prüfe diese vor einer Weitergabe. Für eine vollständige Sicherung mit Pfaden und Monitoren nutze „Einstellungen“.</Erklärung>
+    <Suchbegriffe>export save preset XML profile backup Profil sichern</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Sichern">
+    <Titel>Alles exportieren</Titel>
+    <Kurz>Sichere die vollständige Konfiguration als XML-Datei.</Kurz>
+    <Erklärung>Die Datei enthält unter anderem Ordnerpfade, Beschriftungen, Profile und Monitorzuordnungen. Die Fotos selbst bleiben an ihren Speicherorten. Bewahre die Sicherung entsprechend vertraulich auf.</Erklärung>
+    <Suchbegriffe>export all configuration settings XML backup Sicherung Konfiguration speichern</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Lesen">
+    <Titel>Konfiguration laden</Titel>
+    <Kurz>Öffne eine vollständige Sicherung der Einstellungen.</Kurz>
+    <Erklärung>Wähle eine vertrauenswürdige XML-Datei. Die Vorschau kann darin enthaltene Netzwerkpfade öffnen. Prüfe Ordner, Profile und Monitore vor dem dauerhaften Übernehmen mit „Speichern“.</Erklärung>
+    <Suchbegriffe>import restore load configuration backup XML Einstellungen wiederherstellen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Uhrdesign094">
+    <Titel>Uhrdesign</Titel>
+    <Kurz>Wähle die Digitaluhr oder eine der drei Analoguhren.</Kurz>
+    <Erklärung>Die Auswahl blendet die Uhr direkt ein. Prüfe das Design in der laufenden Vorschau. Die Uhr erscheint auf dem Hauptbildschirm und lässt sich mit der Maus verschieben.</Erklärung>
+    <Suchbegriffe>Analoguhr Analoguhren Digitaluhr designer uhr clock Élégance Minimal Station Bahnhofsuhr</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Uhrdatum094">
+    <Titel>Datum darunter</Titel>
+    <Kurz>Zeige das aktuelle Datum unter der Analoguhr.</Kurz>
+    <Erklärung>Das Datum folgt der Uhr, wenn du sie in der Vorschau verschiebst. Unter „Datum“ kannst du Schrift, Farbe und Datumsformat ändern.</Erklärung>
+    <Suchbegriffe>date Datum Uhr Kalender darunter</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Durchmesser094">
+    <Titel>Durchmesser der Analoguhr</Titel>
+    <Kurz>Bestimme die Uhrgröße in Prozent der Bildschirmhöhe.</Kurz>
+    <Erklärung>Wähle 5 bis 50 %. Bei 1080 Pixeln Höhe entsprechen 20 % einem Durchmesser von 216 Pixeln. Die kleine Uhr rechts zeigt das Design zum Vergleich immer in derselben Größe.</Erklärung>
+    <Suchbegriffe>Größe Höhe Uhrgröße clock size skalieren</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Sekundenzeiger094">
+    <Titel>Sekundenzeiger</Titel>
+    <Kurz>Blende den Sekundenzeiger ein oder aus.</Kurz>
+    <Erklärung>Ohne Sekundenzeiger bleiben Stunden- und Minutenzeiger sichtbar. Für die Digitaluhr findest du Formate mit Sekunden im Feld neben „Einblenden“.</Erklärung>
+    <Suchbegriffe>Sekunden second hand analog</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Gleiten094">
+    <Titel>Sekundenbewegung</Titel>
+    <Kurz>Lass den Sekundenzeiger gleiten oder ticken.</Kurz>
+    <Erklärung>„Gleitend“ führt den Zeiger mit der Bildwiedergabe weiter. „Tickend“ versetzt ihn einmal pro Sekunde. Die animierte Vorschau zeigt beide Varianten.</Erklärung>
+    <Suchbegriffe>gleitend tickend smooth sweep tick Sekundenzeiger</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Umbenennen094">
+    <Titel>Profil umbenennen</Titel>
+    <Kurz>Ändere den Namen des ausgewählten eigenen Profils.</Kurz>
+    <Erklärung>Monitorzuordnungen folgen der Änderung. Ist der Name belegt, kannst du den nächsten freien Vorschlag übernehmen. Mit „Speichern“ bestätigst du die Umbenennung.</Erklärung>
+    <Suchbegriffe>rename Name ändern Profilname</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Einzel094">
+    <Titel>Auswahl als XML exportieren</Titel>
+    <Kurz>Exportiere das markierte eigene Profil als XML-Datei.</Kurz>
+    <Erklärung>Der Export enthält das Profil aus der Liste einschließlich der Uhren und Texte. Die aktuell in der Vorschau angezeigten Einstellungen kannst du separat über „Aktuell als XML“ exportieren.</Erklärung>
+    <Suchbegriffe>export Auswahl einzelnes Profil sichern teilen</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Zip094">
+    <Titel>Alle Profile als ZIP sichern</Titel>
+    <Kurz>Sichere alle persönlichen Profile gemeinsam in einem Archiv.</Kurz>
+    <Erklärung>Übernimm aktuelle Änderungen zuerst mit „Speichern“. Die ZIP enthält pro eigenem Profil eine XML-Datei mit den Texten und Uhren. Fotos, Ordnerpfade und Vorgängerversionen bleiben auf dem Rechner. Nutze „Importieren“ zum Wiederherstellen.</Erklärung>
+    <Suchbegriffe>Backup alle exportieren sichern ZIP Sicherung Archiv Neuinstallation</Suchbegriffe>
+  </Eintrag>
+  <Eintrag Id="Ordner094">
+    <Titel>Profilordner öffnen</Titel>
+    <Kurz>Öffne deine persönlichen XML-Dateien im Explorer.</Kurz>
+    <Erklärung>Lichtspielhaus speichert sie in %LOCALAPPDATA%\Lichtspielhaus\Profile. Der Unterordner „Sicherungen“ enthält frühere Versionen. Lade eine solche XML-Datei über „Importieren“ als eigenes Profil. Änderungen im Explorer werden beim nächsten Start eingelesen.</Erklärung>
+    <Suchbegriffe>Explorer Verzeichnis Pfad XML Profilordner Backup Sicherungen</Suchbegriffe>
+  </Eintrag>
+</Hilfe>

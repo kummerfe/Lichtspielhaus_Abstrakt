@@ -1,0 +1,108 @@
+Lichtspielhaus abstrakt 0.1.2
+Testversion für Windows 11 · Deutsch · nicht digital signiert
+
+Zum Ausprobieren
+
+1. Entpacke die ZIP-Datei und öffne Lichtspielhaus-Abstrakt.exe. Das geht
+   ohne Installation. Die Windows-Auswahl bleibt dabei unverändert.
+2. Deine Galerie aus 0.1.1 wird automatisch geöffnet. Falls du neu beginnst,
+   ziehe Fotos oder Ordner ins Fenster und wähle „Weiter gestalten“.
+3. Unter „Profil“ findest du deine persönlichen Profile aus 0.9.4 und die
+   25 mitgelieferten Vorlagen. Wähle einen Eintrag und „Profil anwenden“.
+   Die Gestaltung gilt für die aktuelle Szene. Die Bildreihenfolge
+   „Zufällig“ gilt für das ganze Projekt. Strg+Z macht die Änderung rückgängig.
+4. Über „Aufteilung“ wählst du ein bis zehn Fotos. „Dynamische Collage“
+   variiert die Anzahl während der Wiedergabe. Die Vorschau zeigt beim
+   Einrichten zunächst die gewählte Höchstzahl, soweit genug Fotos vorliegen.
+5. Mit „Genau so!“ gibst du der Gestaltung einen Namen und speicherst sie
+   als Szene. Die gewählten Fotos und Ausschnitte bilden den Einstieg.
+   Danach zeigt der Bildschirmschoner weitere Fotos aus deiner Sammlung.
+6. Mit der Leertaste startest und pausierst du die Wiedergabe. Die
+   „Generalprobe“ zeigt sechs Ansichten in rund 20 Sekunden. F11 startet
+   das Vollbild, Esc führt zurück. Speichere deine Änderungen mit Strg+S.
+
+Direkt in der Vorschau
+
+  Foto anklicken         Ausschnitt, Zoom und Kamerafahrt für diesen Platz
+  Mausrad im Bild        An der Mausposition zoomen
+  Ziehen im Rahmen       Ausschnitt verschieben
+  Doppelklick im Bild    Ausschnitt zurücksetzen
+  Umschalt + Ziehen      Zwei Fotos tauschen
+  Uhr anklicken          Design, Größe und Datum ändern. Bei Analoguhren
+                         stehen Aus, Tickend und Gleitend zur Wahl.
+  Text anklicken         Text, Schrift, Farbe und Größe bearbeiten
+  Uhr oder Text ziehen   Position ändern
+  Rahmen anklicken       Rahmenbreite, Farbe und Abstand ändern
+  Muster anklicken       Nachklang gestalten
+
+Mit „Bewegung“ legst du Kamerafahrt, Tempo und Übergang für die Szene
+fest. Eine eigene Kamerafahrt für ein Foto hat Vorrang. „Wie Szene“ hebt
+diese Ausnahme auf. Die Bewegung siehst du beim Abspielen.
+
+Unter „Szenen“ stellst du Dauer und Übergang ein. Ziehe die Szenen im
+Streifen in die gewünschte Reihenfolge oder verwende „Früher“ und „Später“.
+Unter „Meine Fotos“ kannst du Ordner ergänzen, nach Dateinamen suchen
+(Strg+F) und Fotos per Rechtsklick ausblenden. Die Originale bleiben erhalten.
+Strg+M schaltet die große Vorschau ein und aus. Strg+Z und Strg+Y machen
+Projektänderungen rückgängig oder wiederholen sie.
+
+Nachklang Classic und Mosaic
+
+Classic gibt der Uhr eine eigene Fläche neben oder unter den Fotos.
+Bei Mosaic erhält sie eine eigene Kachel, zusätzlich zu den Fotos.
+Die Uhr lässt sich innerhalb ihrer Fläche verschieben. Klicke neben die
+Uhr oder erneut auf die ausgewählte Stimmung, um das Muster einzustellen.
+
+Wellen, Berglandschaften, Skylines, organische Formen, geometrische Formen
+und Sonnenbögen erhalten ihre Farben vom ersten Foto. „Neue Variante“
+erzeugt eine andere Zeichnung. „Nachklang lebt“ wechselt die Zeichnung
+nach dem gewählten Zeitintervall und blendet die Varianten ineinander über.
+Der automatische Vorschlag nutzt Farben, Bildschwerpunkte, Horizont und,
+falls verfügbar, Gesichter. Er kann Stadt und Wald nicht sicher unterscheiden.
+Die Analyse erfolgt lokal. Die Gesichtserkennung nutzt Windows und lässt
+sich unter „Erweitert“ ausschalten. Der Bildpuffer bleibt im Arbeitsspeicher.
+
+Profile und Sicherungen
+
+Unter „Profil“ kannst du die aktuelle Gestaltung ohne Fotos als eigenes
+Profil speichern. XML exportiert das ausgewählte Profil, ZIP die gesamte
+ausgewählte Liste. Beim Import erhalten gleichnamige Profile einen Zusatz.
+Persönliche Profile aus 0.9.4 werden nur gelesen. Komplexe Filmprogramme,
+mehrere Textzeilen und spezielle Galerieeffekte aus 0.9.4 erscheinen in
+vereinfachter Form. Studio bleibt in der bisherigen Version verfügbar.
+Die zusätzlichen Einstellungen von abstrakt stehen im eigenen XML-Abschnitt.
+Ältere Versionen können nur die ihnen bekannten Einstellungen verwenden.
+
+Das Projekt enthält lokale Bildpfade. Bewahre die Fotos separat auf.
+Abstrakt 0.1.1 und 0.1.2 nutzen dieselbe Projektdatei. Bewahre vor einem
+Rückwechsel auch eine aktuelle Kopie über „Erweitert“ auf.
+
+  %LOCALAPPDATA%\LichtspielhausAbstrakt\Projekt.xml
+  %LOCALAPPDATA%\LichtspielhausAbstrakt\Projekt.xml.bak
+  %LOCALAPPDATA%\LichtspielhausAbstrakt\Projekt.xml.0.1.1.bak
+  %LOCALAPPDATA%\LichtspielhausAbstrakt\Profile\
+  %LOCALAPPDATA%\LichtspielhausAbstrakt\Profilindex.xml
+
+Das erste Überschreiben des alten Projekts legt die Kopie .0.1.1.bak an.
+Sie bleibt bei weiteren Speicherungen erhalten. Die Datei .bak enthält
+jeweils die vorherige Fassung. Zum Wiederherstellen kopiere die gewünschte
+Sicherung unter einem neuen Namen mit der Endung .xml und öffne sie über
+„Erweitert“ und „Projekt öffnen“.
+
+Bildschirme und Einrichtung in Windows
+
+„Erweitert“ bietet drei Bildschirmmodi. „Synchron“ zeigt dieselben Fotos
+auf allen Monitoren. „Unabhängig“ wählt je Monitor eine eigene Bildfolge.
+„Panorama“ verwendet die gemeinsame rechteckige Fläche der Bildschirme.
+Bei unterschiedlich hohen oder versetzten Monitoren können dadurch Teile
+der Darstellung in den Lücken liegen. Die Bildschirmmodi gelten für F11
+und den Windows-Bildschirmschoner.
+
+Lichtspielhaus-Abstrakt-Setup.exe richtet die neue Version auf Wunsch
+für dein Benutzerkonto ein. Du kannst auch direkt in der Galerie unter
+„Erweitert“ auf „In Windows auswählen“ klicken. Erst nach deiner Bestätigung
+öffnet sich die Windows-Auswahl. Prüfe dort Wartezeit und Bildschirmschoner.
+
+  %LOCALAPPDATA%\Programs\LichtspielhausAbstrakt\Lichtspielhaus-Abstrakt.scr
+
+Für einige Bildformate ist ein passender Windows-Codec erforderlich.

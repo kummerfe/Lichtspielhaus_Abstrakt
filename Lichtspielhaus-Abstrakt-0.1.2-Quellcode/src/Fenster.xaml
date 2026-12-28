@@ -1,0 +1,511 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Lichtspielhaus 0.9.4 – A New Team" Width="1450" Height="894" MinWidth="750" MinHeight="540" WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
+ FontFamily="Segoe UI" FontSize="14" Background="{DynamicResource LSBase}" Foreground="{DynamicResource LSInk}" UseLayoutRounding="True">
+ <Window.Icon>
+  <DrawingImage><DrawingImage.Drawing><DrawingGroup>
+   <GeometryDrawing Brush="#006D64" Geometry="M 0,0 L 32,0 32,32 0,32 Z"/>
+   <GeometryDrawing Brush="White" Geometry="M 5,6 L 17,6 17,26 5,26 Z"/>
+   <GeometryDrawing Brush="#86E4D2" Geometry="M 19,6 L 27,6 27,14 19,14 Z"/>
+   <GeometryDrawing Brush="#FFD99D" Geometry="M 19,16 L 27,16 27,26 19,26 Z"/>
+  </DrawingGroup></DrawingImage.Drawing></DrawingImage>
+ </Window.Icon>
+ <Window.Resources><SolidColorBrush x:Key="LSInfo" Color="#EEF6F5"/><SolidColorBrush x:Key="LSInk" Color="#182937"/><SolidColorBrush x:Key="LSEdge" Color="#DFE6EA"/><SolidColorBrush x:Key="LSMuted" Color="#CFD9DE"/><SolidColorBrush x:Key="LSDetail" Color="#506574"/><SolidColorBrush x:Key="LSBase" Color="#F4F6F8"/><SolidColorBrush x:Key="LSRail" Color="#F0F4F6"/><SolidColorBrush x:Key="LSInk2" Color="#163646"/><SolidColorBrush x:Key="LSSurface" Color="White"/><SolidColorBrush x:Key="LSAccent" Color="#006D64"/><SolidColorBrush x:Key="LSDetail2" Color="#4C6372"/><SolidColorBrush x:Key="LSWell" Color="#F3F6F8"/><SolidColorBrush x:Key="LSNote" Color="#265657"/><SolidColorBrush x:Key="LSDetail3" Color="#536875"/><SolidColorBrush x:Key="LSDetail4" Color="#536C79"/>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="{DynamicResource LSSurface}"/><Setter Property="Foreground" Value="{DynamicResource LSInk2}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource LSMuted}"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="15,8"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="Button">
+     <Border Name="bg" Background="{TemplateBinding Background}" CornerRadius="6" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" RecognizesAccessKey="True"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Opacity" Value=".82"/><Setter TargetName="bg" Property="BorderBrush" Value="#008979"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Opacity" Value=".65"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bg" Property="Opacity" Value=".43"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="{DynamicResource LSWell}"/><Setter Property="Foreground" Value="{DynamicResource LSInk}"/><Setter Property="CaretBrush" Value="{DynamicResource LSInk}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource LSMuted}"/><Setter Property="Padding" Value="8,4"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="ComboBoxItem"><Setter Property="Foreground" Value="{DynamicResource LSInk}"/><Setter Property="Padding" Value="7,5"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+    <Border Name="B" Background="{DynamicResource LSSurface}" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource LSMuted}"/></Trigger>
+    <Trigger Property="IsSelected" Value="True"><Setter TargetName="B" Property="Background" Value="#006D64"/><Setter Property="Foreground" Value="White"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Foreground" Value="{DynamicResource LSInk}"/><Setter Property="Height" Value="34"/><Setter Property="MaxDropDownHeight" Value="340"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid>
+     <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border CornerRadius="5" Background="{DynamicResource LSWell}" BorderBrush="{DynamicResource LSMuted}" BorderThickness="1"><Path Data="M0,0 L4,4 L8,0" Stroke="{DynamicResource LSDetail}" StrokeThickness="1.4" Margin="0,0,12,0" VerticalAlignment="Center" HorizontalAlignment="Right"/></Border></ControlTemplate></ToggleButton.Template>
+     </ToggleButton>
+     <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="9,0,26,0" VerticalAlignment="Center" IsHitTestVisible="False" ClipToBounds="True"/>
+     <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Placement="Bottom" Focusable="False">
+      <Border MinWidth="178" Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="{DynamicResource LSSurface}" BorderThickness="1" BorderBrush="{DynamicResource LSMuted}">
+       <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+      </Border>
+     </Popup>
+    </Grid>
+    <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".46"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ListBox"><Setter Property="Foreground" Value="{DynamicResource LSInk}"/></Style><Style TargetType="CheckBox"><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="5,0"/><Setter Property="Foreground" Value="{DynamicResource LSInk}"/></Style>
+  <Style x:Key="mini" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource LSDetail2}"/><Setter Property="Margin" Value="0,10,0,4"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style x:Key="titel" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="18"/></Style>
+  <Style TargetType="Slider">
+   <Setter Property="Margin" Value="0,6,0,0"/><Setter Property="Height" Value="24"/><Setter Property="TickFrequency" Value="1"/><Setter Property="IsMoveToPointEnabled" Value="True"/><Setter Property="IsSnapToTickEnabled" Value="True"/>
+  </Style>
+  <Style x:Key="Wert" TargetType="TextBlock">
+   <Setter Property="HorizontalAlignment" Value="Right"/><Setter Property="Foreground" Value="{DynamicResource LSAccent}"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style x:Key="Reiter" TargetType="RadioButton"><Setter Property="Foreground" Value="{DynamicResource LSInk}"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="RadioButton">
+     <Border Name="Feld" Background="Transparent" CornerRadius="6" Margin="0,1">
+      <ContentPresenter VerticalAlignment="Center" Margin="9,0,0,0" HorizontalAlignment="Left"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Feld" Property="Background" Value="{DynamicResource LSMuted}"/></Trigger>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Feld" Property="Background" Value="#006D64"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform">
+ <Grid Name="Rahmen092" Width="1426" Height="844" Margin="0" Background="{DynamicResource LSBase}">
+  <Grid.RowDefinitions><RowDefinition Height="82"/><RowDefinition Height="690"/><RowDefinition Height="72"/></Grid.RowDefinitions>
+  <Grid Name="Kopf092" Margin="24,0">
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Border Width="42" Height="42" CornerRadius="10" Background="#006D64">
+     <Canvas Width="26" Height="24">
+      <Rectangle Width="14" Height="24" RadiusX="2" RadiusY="2" Fill="#FFFFFF"/>
+      <Rectangle Canvas.Left="16" Width="10" Height="10" RadiusX="2" RadiusY="2" Fill="#86E4D2"/>
+      <Rectangle Canvas.Left="16" Canvas.Top="12" Width="10" Height="12" RadiusX="2" RadiusY="2" Fill="#FFD99D"/>
+     </Canvas>
+    </Border>
+    <TextBlock Text="Lichtspielhaus" Margin="12,0,14,2" FontSize="27" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    <TextBlock Name="Edition094" Visibility="Collapsed" Text="0.9.4  ·  A New Team" FontSize="13" Foreground="{DynamicResource LSAccent}" VerticalAlignment="Center" Margin="2,6,0,0"/>
+    <Button Name="ZurStartseite" Content="‹   Übersicht" VerticalAlignment="Center" Margin="8,0,0,0" Padding="12,7" Foreground="{DynamicResource LSAccent}" Background="{DynamicResource LSInfo}" BorderBrush="{DynamicResource LSInfo}" ToolTip="Zurück zur kompakten Ansicht"/>
+   </StackPanel>
+   <StackPanel Name="Oben092" Visibility="Collapsed" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"><Grid Name="Suchplatz092" Width="274" VerticalAlignment="Center"/><Button Name="Erweitert092" Content="Erweitert   ›" Margin="14,0,0,0" ToolTip="Alle Einstellungen anzeigen"/></StackPanel>
+   <StackPanel Name="Werkzeuge092" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,171,0">
+    <Button Name="ZurueckSchritt" Content="↶  Zurück" Padding="10,7" FontSize="13" ToolTip="Änderung rückgängig machen"/>
+    <Button Name="Wieder" Content="↷  Vor" Padding="10,7" Margin="6,0,16,0" FontSize="13"/>
+    <Button Name="Vergleich" Content="Vorher" Padding="12,7" FontSize="13" Margin="0,0,17,0" ToolTip="Zwischen dem Stand beim Öffnen und der bearbeiteten Fassung umschalten"/>
+    <CheckBox Name="Dunkel" Content="Dunkel" ToolTip="Gilt für diese Sitzung. Lichtspielhaus startet immer dunkel." VerticalAlignment="Center" Margin="0,0,16,0"/>
+    <CheckBox Name="Messung" Content="FPS &amp; RAM" VerticalAlignment="Center" Margin="0,0,16,0"/>
+    <Button Name="Gross" Content="Vorschau vergrößern" FontSize="13" Padding="10,8"/>
+   </StackPanel>
+   <Button Name="Testen" HorizontalAlignment="Right" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE768;" Margin="0,3,8,0" FontSize="13"/><TextBlock Text="Vollbild testen"/></StackPanel></Button>
+  </Grid>
+  <Grid Name="Arbeitsplatz091" Grid.Row="1" Margin="24,0">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition Width="18"/><ColumnDefinition Width="608"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Name="Navigation092" Background="{DynamicResource LSSurface}" CornerRadius="11" BorderThickness="1" BorderBrush="{DynamicResource LSEdge}" Padding="10,13">
+    <DockPanel>
+     <StackPanel Name="Suche092" DockPanel.Dock="Top">
+      <TextBox Name="Suche" MaxLength="96" Height="34" AutomationProperties.Name="Einstellungen suchen" ToolTip="Nach Themen und Funktionen suchen"/>
+      <TextBlock Name="Suchhilfe" IsHitTestVisible="False" Text="Suchen …     Strg+F" FontSize="13" Margin="10,-34,0,0" Height="34" Padding="0,7" Foreground="{DynamicResource LSDetail}"/>
+     </StackPanel>
+     <CheckBox DockPanel.Dock="Bottom" Name="Einfach" Content="Menü kürzen" Margin="8,0,0,6" FontSize="13"/>
+     <StackPanel Margin="0,10,0,0" TextElement.FontSize="13.5">
+<RadioButton Name="Tab20" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Favoriten"><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE735;"/><TextBlock Text="Favoriten"/></StackPanel></RadioButton>
+<RadioButton Name="Tab0" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Darstellung" IsChecked="True"><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE8B9;"/><TextBlock Text="Darstellung"/></StackPanel></RadioButton>
+<RadioButton Name="Tab15" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Regie"><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE8B2;"/><TextBlock Text="Regie"/></StackPanel></RadioButton>
+<RadioButton Name="Tab8" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Uhr &amp; Text" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE8D2;"/><TextBlock Text="Uhr &amp; Text"/></StackPanel></RadioButton>
+<RadioButton Name="Tab18" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Typografie"><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE8D3;"/><TextBlock Text="Typografie"/></StackPanel></RadioButton>
+<RadioButton Name="Tab19" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Cinematic Memories"><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE786;"/><TextBlock Text="Cinematic Memories"/></StackPanel></RadioButton>
+<RadioButton Name="Tab9" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Fotowand" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xECA5;"/><TextBlock Text="Fotowand"/></StackPanel></RadioButton>
+<RadioButton Name="Tab10" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Rahmen &amp; Licht" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE790;"/><TextBlock Text="Rahmen &amp; Licht"/></StackPanel></RadioButton>
+<RadioButton Name="Tab3" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Layouts" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE80A;"/><TextBlock Text="Layouts"/></StackPanel></RadioButton>
+<RadioButton Name="Tab4" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Ablauf" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE823;"/><TextBlock Text="Ablauf"/></StackPanel></RadioButton>
+<RadioButton Name="Tab1" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Bewegung" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE945;"/><TextBlock Text="Bewegung"/></StackPanel></RadioButton>
+<RadioButton Name="Tab5" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Kamera" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE722;"/><TextBlock Text="Kamera"/></StackPanel></RadioButton>
+<RadioButton Name="Tab16" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Kamera &amp; Raum"><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE809;"/><TextBlock Text="Kamera &amp; Raum"/></StackPanel></RadioButton>
+<RadioButton Name="Tab6" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Übergänge" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE8AB;"/><TextBlock Text="Übergänge"/></StackPanel></RadioButton>
+<RadioButton Name="Tab11" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Fotoauswahl" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE8B1;"/><TextBlock Text="Fotoauswahl"/></StackPanel></RadioButton>
+<RadioButton Name="Tab7" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Sammlung" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE8B7;"/><TextBlock Text="Sammlung"/></StackPanel></RadioButton>
+<RadioButton Name="Tab17" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Motiv &amp; Leistung"><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE9D9;"/><TextBlock Text="Motiv &amp; Leistung"/></StackPanel></RadioButton>
+<RadioButton Name="Tab12" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Speicher &amp; NAS" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE74E;"/><TextBlock Text="Speicher &amp; NAS"/></StackPanel></RadioButton>
+<RadioButton Name="Tab14" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Monitore" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE7F4;"/><TextBlock Text="Monitore"/></StackPanel></RadioButton>
+<RadioButton Name="Tab2" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Profile" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE77B;"/><TextBlock Text="Profile"/></StackPanel></RadioButton>
+<RadioButton Name="Tab13" GroupName="Menue" Height="27" Style="{StaticResource Reiter}" AutomationProperties.Name="Einstellungen" ><StackPanel Orientation="Horizontal"><TextBlock Width="28" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Text="&#xE713;"/><TextBlock Text="Einstellungen"/></StackPanel></RadioButton>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+   <Grid Name="Mitte092" Grid.Column="2">
+    <Grid.RowDefinitions><RowDefinition Height="342"/><RowDefinition Height="42"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid Name="Vorschau" Background="#101C28" ClipToBounds="True"/>
+    <DockPanel Name="Messwerte092" Grid.Row="1">
+     <TextBlock DockPanel.Dock="Left" Name="VorschauMonitor" Visibility="Collapsed" Margin="0,0,18,0" Foreground="{DynamicResource LSAccent}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+     <TextBlock Name="Statistik" Text="Fotos werden geladen …" Foreground="{DynamicResource LSDetail}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+    <Border Grid.Row="2" Name="Ordnerbereich" AllowDrop="True" Background="{DynamicResource LSSurface}" CornerRadius="10" BorderBrush="{DynamicResource LSEdge}" BorderThickness="1" Padding="16,12">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="36"/><RowDefinition Height="48"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="38"/></Grid.RowDefinitions>
+      <TextBlock Text="Fotoordner" Style="{StaticResource titel}" VerticalAlignment="Center"/>
+      <Button Name="Durchsuchen" Content="Durchsuchen …" Padding="11,5" FontSize="13" HorizontalAlignment="Right"/>
+      <Grid Grid.Row="1" Margin="0,9,0,1">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+       <TextBox Name="Pfad" Foreground="{DynamicResource LSInk}" AutomationProperties.Name="Eigener Ordnerpfad" Padding="7,0" VerticalContentAlignment="Center" BorderBrush="#B8CBCE" BorderThickness="1" ToolTip="Pfad aus dem Explorer einfügen und mit Enter bestätigen."/>
+       <TextBlock Name="Beispiel" Text="D:\Fotos  oder  \\NAS\Bilder" Margin="10,0" IsHitTestVisible="False" Foreground="{DynamicResource LSDetail4}" VerticalAlignment="Center"/>
+       <Button Name="Hinzufuegen" Grid.Column="2" Content="Hinzufügen" Padding="4,5" FontSize="13" Background="{DynamicResource LSInfo}" BorderBrush="{DynamicResource LSEdge}" Foreground="{DynamicResource LSAccent}"/>
+      </Grid>
+      <TextBlock Name="Status" Height="22" Grid.Row="2" Foreground="{DynamicResource LSDetail}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Text="Pfad einfügen und mit Enter bestätigen."/>
+      <ListBox Name="Ordner" Grid.Row="3" BorderThickness="0" Margin="0,6,0,5" Background="{DynamicResource LSWell}" Padding="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" FontSize="13" ToolTip="Doppelklick oder F2 zum Bearbeiten">
+       <ListBox.ItemTemplate><DataTemplate>
+        <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" ToolTip="{Binding}" VerticalAlignment="Center"/>
+       </DataTemplate></ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock Name="Demo" Grid.Row="3" IsHitTestVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource LSDetail}" FontSize="13" Text="Ordner hier ablegen"/>
+      <CheckBox Grid.Row="4" Name="Unterordner" Content="Unterordner einbeziehen" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+      <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+       <Button Name="Aendern" Content="Bearbeiten" Padding="9,4" FontSize="13" Margin="0,0,6,0"/>
+       <Button Name="Entfernen" Content="Entfernen" Padding="9,4" FontSize="13" ToolTip="Entfernt nur den Eintrag aus der Liste."/>
+      </StackPanel>
+     </Grid>
+    </Border>
+   </Grid>
+   <Border Name="Kompakt092" Grid.Column="4" Visibility="Collapsed" CornerRadius="10" Background="{DynamicResource LSSurface}" BorderBrush="{DynamicResource LSEdge}" BorderThickness="1" Padding="23,20">
+    <Grid>
+     <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+     </Grid.RowDefinitions>
+     <DockPanel>
+      <Button Name="Verwalten094" DockPanel.Dock="Right" FontSize="13" Background="Transparent" BorderThickness="0" Padding="6,5" Foreground="{DynamicResource LSAccent}" Content="Verwalten" ToolTip="Eigene Profile bearbeiten, als ZIP sichern oder importieren"/>
+      <Border Width="1" Height="14" DockPanel.Dock="Right" Margin="4,0" Background="{DynamicResource LSMuted}"/>
+      <Button Name="Alle092" DockPanel.Dock="Right" FontSize="13" Background="Transparent" BorderThickness="0" Padding="4,5" Foreground="{DynamicResource LSAccent}" Content="Alle Profile"/>
+      <StackPanel Orientation="Horizontal"><TextBlock Text="Profil" Style="{StaticResource titel}" VerticalAlignment="Center"/>
+       <Button Name="Info092" FontFamily="Segoe MDL2 Assets" FontWeight="Normal" Content="&#xE946;" FontSize="15" Background="Transparent" BorderThickness="0" Padding="8,4" Foreground="{DynamicResource LSDetail}" ToolTip="Dieses Profil erklären" AutomationProperties.Name="Profil erklären"/></StackPanel>
+     </DockPanel>
+     <StackPanel Grid.Row="1">
+      <ComboBox Name="Stil092" Height="39" MaxDropDownHeight="310" FontSize="15" Margin="0,10,0,9" AutomationProperties.Name="Profil wählen"/>
+      <TextBlock Name="Beschreibung092" TextWrapping="Wrap" Height="61" LineHeight="20" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource LSDetail}"/>
+     </StackPanel>
+     <StackPanel Grid.Row="2" Margin="0,14,0,0">
+      <TextBlock Text="Bewegungsstärke" FontWeight="SemiBold" Margin="0,0,0,8"/>
+      <ComboBox Name="Tempo092" Height="37" AutomationProperties.Name="Bewegungsstärke"/>
+     </StackPanel>
+     <Border Grid.Row="3" Height="1" Margin="0,24,0,21" Background="{DynamicResource LSEdge}"/>
+     <StackPanel Grid.Row="4">
+      <TextBlock Text="Uhr &amp; Text" Style="{StaticResource titel}"/>
+      <Grid Margin="0,10,0,13">
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><CheckBox Name="Uhr092" Content="Uhrzeit" Margin="0,0,15,0"/><CheckBox Name="Datum092" Content="Datum"/></StackPanel>
+       <ComboBox Name="UhrKurz094" HorizontalAlignment="Right" Width="133" AutomationProperties.Name="Uhrdesign" ToolTip="Uhr auswählen und einblenden"/>
+      </Grid>
+      <CheckBox Name="Titel092" Content="Eigener Text" Margin="0,0,0,10"/>
+     </StackPanel>
+     <Grid Grid.Row="5">
+      <TextBox Name="Text092" Height="66" VerticalContentAlignment="Top" TextWrapping="Wrap" MaxLength="1000" AcceptsReturn="True" Padding="9,7" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Eigener Text" ToolTip="Die erste Textzeile wird beim Schreiben eingeblendet."/>
+      <TextBlock Name="TextTipp092" IsHitTestVisible="False" Text="Text eingeben …" Margin="11,8,0,0" Foreground="{DynamicResource LSDetail}"/>
+     </Grid>
+     <TextBlock Grid.Row="6" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource LSDetail}" Text="Uhr und Text in der Vorschau verschieben."/>
+     <Button Grid.Row="7" Name="Anpassen092" Content="Uhr, Schrift und Position   ›" Padding="9,8" Foreground="{DynamicResource LSAccent}" Background="{DynamicResource LSInfo}" BorderBrush="{DynamicResource LSInfo}" ToolTip="Uhrdesign, Zeiger, Schrift und Position einstellen"/>
+    </Grid>
+   </Border>
+   <Border Name="Detail092" Grid.Column="4" Background="{DynamicResource LSSurface}" CornerRadius="10" BorderBrush="{DynamicResource LSEdge}" BorderThickness="1" Padding="20,16">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="39"/><RowDefinition Height="50"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="60"/><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="148"/></Grid.ColumnDefinitions>
+      <TextBlock Text="Profil" Style="{StaticResource titel}" VerticalAlignment="Center"/>
+      <ComboBox Name="Profil" Grid.Column="1"/>
+      <Button Name="Weiter" Grid.Column="3" Content="Nächste Szene  ›" Padding="4,7" FontSize="13" VerticalAlignment="Center" ToolTip="In der Vorschau zum nächsten Wechsel springen."/>
+     </Grid>
+     <Grid Grid.Row="1" Margin="0,6,0,0"><TextBlock Name="Bereich" Text="Darstellung" VerticalAlignment="Center" Foreground="{DynamicResource LSAccent}" FontSize="15" FontWeight="SemiBold"/><Border VerticalAlignment="Bottom" Height="1" Background="{DynamicResource LSEdge}"/></Grid>
+     <StackPanel Grid.Row="2" Name="Seite20" Visibility="Collapsed"><TextBlock Name="FavoritenHinweis" Margin="0,12,0,10" TextWrapping="Wrap" Foreground="{DynamicResource LSDetail}"/><StackPanel Name="FavoritenListe"/></StackPanel>
+     <StackPanel Grid.Row="2" Name="Seite0">
+      <TextBlock Text="Bildfolge" Style="{StaticResource mini}"/>
+      <ComboBox Name="Modus"/>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="12"/><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock Text="Intervall" Style="{StaticResource mini}"/><ComboBox Name="Sekunden"/><Button Name="ZuZeiten" Content="Zum Ablauf  ›" Padding="4,4" Height="34" Visibility="Collapsed"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Text="Fotos ab" Style="{StaticResource mini}"/><ComboBox Name="Minimum"/></StackPanel>
+       <StackPanel Grid.Column="4"><TextBlock Text="Fotos bis" Style="{StaticResource mini}"/><ComboBox Name="Maximum"/></StackPanel>
+      </Grid>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="1.50*"/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock Text="Übergang" Style="{StaticResource mini}"/><ComboBox Name="Wechsel"/><ComboBox Name="Effekt" Visibility="Collapsed"/><Button Name="ZuEffekten" Content="Übergänge auswählen  ›" Padding="4,4" Height="34" Visibility="Collapsed"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Text="Bildabstand" Style="{StaticResource mini}"/><ComboBox Name="Abstand"/></StackPanel>
+      </Grid>
+      <TextBlock Text="Bildausschnitt" Style="{StaticResource mini}"/>
+      <ComboBox Name="Einpassen"/>
+      <CheckBox Name="Vollbilder" Content="Einzelne Fotos aus der Collage ins Vollbild holen" Margin="0,17,0,0"/>
+      <CheckBox Name="Mischen" Content="Fotos in zufälliger Reihenfolge" Margin="0,12,0,12"/>
+      <Grid><CheckBox Name="Uhr" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Uhrzeit und Datum anzeigen"/><Button Name="TextAn" Content="Uhr &amp; Text  ›" HorizontalAlignment="Right" FontSize="13" Padding="10,5"/></Grid>
+      <Border Background="{DynamicResource LSInfo}" Padding="12,9" Margin="0,16,0,0" CornerRadius="6">
+       <TextBlock Name="Tipp" TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" FontSize="13"/>
+      </Border>
+     </StackPanel>
+     <StackPanel Grid.Row="2" Name="Seite1" Visibility="Collapsed">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock Text="Bewegungsstärke" Style="{StaticResource mini}"/><ComboBox Name="Tempo"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Text="Bildrate" Style="{StaticResource mini}"/><ComboBox Name="Bildrate"/></StackPanel>
+      </Grid>
+      <Grid Margin="0,20,0,0"><TextBlock Text="Zoomgeschwindigkeit"/><TextBlock Name="WertZoom" Style="{StaticResource Wert}"/></Grid>
+      <Slider Name="Zoom" Maximum="200" Minimum="0" AutomationProperties.Name="Zoomgeschwindigkeit"/>
+      <Grid Margin="0,11,0,0"><TextBlock Text="Schwenkgeschwindigkeit"/><TextBlock Name="WertSchwenk" Style="{StaticResource Wert}"/></Grid>
+      <Slider Name="Schwenk" Maximum="200" Minimum="0" AutomationProperties.Name="Schwenkgeschwindigkeit"/>
+      <Grid Margin="0,11,0,0"><TextBlock Name="UebergangsText" Text="Übergangsdauer"/><TextBlock Name="WertDauer" Style="{StaticResource Wert}"/></Grid>
+      <Slider Name="Dauer" Maximum="50" Minimum="5" AutomationProperties.Name="Übergangsdauer"/>
+      <Grid Margin="0,11,0,0"><TextBlock Text="Bewegung der Trennlinien"/><TextBlock Name="WertGrenzen" Style="{StaticResource Wert}"/></Grid>
+      <Slider Name="Grenzen" Maximum="100" Minimum="0" AutomationProperties.Name="Bewegung der Trennlinien"/>
+      <Border Background="{DynamicResource LSInfo}" Padding="12,10" Margin="0,17,0,0" CornerRadius="6">
+       <TextBlock Name="TempoTipp" TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" FontSize="13"/>
+      </Border>
+     </StackPanel>
+     <StackPanel Grid.Row="2" Name="Seite3" Visibility="Collapsed">
+      <Grid Height="42">
+       <TextBlock Text="Collagenlayouts" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+       <StackPanel Name="Mehrfach" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button Name="AlleLayouts" Content="Alle auswählen" Padding="8,4" FontSize="12"/>
+        <Button Name="Leeren" Content="Auswahl aufheben" Padding="8,4" FontSize="12" Margin="6,0,0,0"/>
+       </StackPanel>
+      </Grid>
+      <UniformGrid Name="Karten" Columns="2" Rows="4" Margin="-3,2,-3,2" Height="218"/>
+      <Grid Margin="0,9,0,0">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="114"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <TextBlock Text="Auswahl" VerticalAlignment="Center"/>
+       <ComboBox Grid.Column="1" Name="Wahl" AutomationProperties.Name="Auswahlverfahren"/>
+      </Grid>
+      <CheckBox Name="Sperre" Content="Direkte Wiederholung eines Layouts verhindern" Margin="0,13,0,0"/>
+      <CheckBox Name="Fliessend" Content="Fließende Übergänge zwischen Layouts" Margin="0,10,0,0"/>
+      <Border Background="{DynamicResource LSInfo}" Padding="10,8" Margin="0,12,0,0" CornerRadius="6">
+       <TextBlock Name="LayoutInfo" Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap"/>
+      </Border>
+     </StackPanel>
+     <StackPanel Grid.Row="2" Name="Seite4" Visibility="Collapsed">
+      <TextBlock Text="Zeitfenster in Sekunden" FontSize="16" FontWeight="SemiBold" Margin="0,9,0,4"/>
+      <TextBlock Text="Gleiche Werte für feste Intervalle wählen." FontSize="13" Foreground="{DynamicResource LSDetail}"/>
+      <Grid Name="Zeiten" Margin="0,10,0,0">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="111"/><ColumnDefinition Width="12"/><ColumnDefinition Width="111"/></Grid.ColumnDefinitions>
+       <Grid.RowDefinitions><RowDefinition Height="24"/><RowDefinition Height="44"/><RowDefinition Height="44"/><RowDefinition Height="44"/><RowDefinition Height="44"/></Grid.RowDefinitions>
+       <TextBlock Grid.Column="1" Text="Von" FontSize="13" Foreground="{DynamicResource LSDetail}"/>
+       <TextBlock Grid.Column="3" Text="Bis" FontSize="13" Foreground="{DynamicResource LSDetail}"/>
+       <TextBlock Grid.Row="1" Text="Einzelnes Foto wechseln" VerticalAlignment="Center"/>
+       <ComboBox Grid.Row="1" Grid.Column="1" Name="FotoVon"/><ComboBox Grid.Row="1" Grid.Column="3" Name="FotoBis"/>
+       <TextBlock Grid.Row="2" Text="Layout wechseln" VerticalAlignment="Center"/>
+       <ComboBox Grid.Row="2" Grid.Column="1" Name="FormVon"/><ComboBox Grid.Row="2" Grid.Column="3" Name="FormBis"/>
+       <TextBlock Grid.Row="3" Text="Bis zum nächsten Vollbild" VerticalAlignment="Center"/>
+       <ComboBox Grid.Row="3" Grid.Column="1" Name="VollVon"/><ComboBox Grid.Row="3" Grid.Column="3" Name="VollBis"/>
+       <TextBlock Grid.Row="4" Text="Im Vollbild bleiben" VerticalAlignment="Center"/>
+       <ComboBox Grid.Row="4" Grid.Column="1" Name="HaltVon"/><ComboBox Grid.Row="4" Grid.Column="3" Name="HaltBis"/>
+      </Grid>
+      <Grid Margin="0,10,0,0"><TextBlock Text="Dauer des Layoutübergangs"/><TextBlock Name="WertFormzeit" Style="{StaticResource Wert}"/></Grid>
+      <Slider Name="Formzeit" Maximum="80" Minimum="5" AutomationProperties.Name="Dauer des Layoutübergangs"/>
+      <Grid Margin="0,10,0,0">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="255"/></Grid.ColumnDefinitions>
+       <TextBlock Text="Fotos beim Layoutwechsel" VerticalAlignment="Center"/>
+       <ComboBox Grid.Column="1" Name="Uebernahme" AutomationProperties.Name="Fotos beim Layoutwechsel"/>
+      </Grid>
+      <Border Background="{DynamicResource LSInfo}" Padding="12,9" Margin="0,12,0,0" CornerRadius="6">
+       <TextBlock Name="AblaufInfo" Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap"/>
+      </Border>
+     </StackPanel>
+     <Border Name="Umstieg" Grid.Row="2" Background="{DynamicResource LSSurface}" Visibility="Collapsed">
+      <StackPanel VerticalAlignment="Center" Margin="14">
+       <TextBlock Text="Living Collage Pro" FontSize="21" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+       <TextBlock Text="Aktiviere die neue Bildfolge, um Layouts auszuwählen und die Zeiten getrennt einzustellen. Deine Fotoordner und Bewegungsregler bleiben erhalten." TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource LSDetail}" Margin="0,14,0,18"/>
+       <Button Name="AktivierePro" Content="Für diese Einstellungen aktivieren" HorizontalAlignment="Center" Background="#006D64" Foreground="White"/>
+      </StackPanel>
+     </Border>
+          <StackPanel Grid.Row="2" Name="Seite5" Visibility="Collapsed">
+      <Grid Margin="0,6,0,9"><TextBlock Text="Kamerafahrten" Style="{StaticResource titel}"/><CheckBox Name="Automatik" Content="Intelligent wählen" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+      <StackPanel Name="Fahrten"/>
+      <CheckBox Name="Gesichter" Content="Erkannte Gesichter im Bild halten" Margin="0,13,0,0"/>
+      <CheckBox Name="Motive" Content="Ausschnitt am Motiv ausrichten" Margin="0,9,0,0"/>
+      <Border Background="{DynamicResource LSInfo}" Padding="11,8" Margin="0,13,0,0" CornerRadius="6">
+       <TextBlock Name="KameraInfo" Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Die Analyse läuft lokal auf diesem PC. Mit ▶ testest du eine Kamerafahrt."/>
+      </Border>
+     </StackPanel>
+     <StackPanel Grid.Row="2" Name="Seite6" Visibility="Collapsed">
+      <Grid Margin="0,6,0,10"><TextBlock Text="Vollbildübergänge" Style="{StaticResource titel}"/><CheckBox Name="Zufall" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Zufällige Reihenfolge"/></Grid>
+      <StackPanel Name="Uebergaenge"/>
+      <Border Background="{DynamicResource LSInfo}" Padding="11,9" Margin="0,15,0,0" CornerRadius="6">
+       <TextBlock Name="EffektInfo" Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Stelle für jeden Effekt eine eigene Dauer ein. Mit ▶ siehst du beide Richtungen. Ohne Zufall gilt die Reihenfolge von oben nach unten."/>
+      </Border>
+     </StackPanel>
+     <StackPanel Grid.Row="2" Name="Seite7" Visibility="Collapsed">
+      <TextBlock Text="Fotoauswahl" Style="{StaticResource titel}" Margin="0,4,0,3"/>
+      <CheckBox Name="Historie" Content="Gezeigte Fotos über mehrere Starts hinweg merken" Margin="0,8,0,0"/>
+      <CheckBox Name="Trennen" Content="Ähnliche Serienbilder zeitlich trennen" Margin="0,8,0,0"/>
+      <CheckBox Name="Farbe" Content="Farbauswahl aktivieren" Margin="0,8,0,0"/>
+      <CheckBox Name="Nachladen" Content="Jede Minute nach neuen Fotos suchen" Margin="0,8,0,0"/>
+      <CheckBox Name="Cache" Content="Kleine Vorschaubilder lokal speichern" Margin="0,8,0,0"/>
+      <TextBlock Text="Ordner gewichten" Style="{StaticResource mini}"/>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition Width="107"/><ColumnDefinition Width="58"/></Grid.ColumnDefinitions>
+       <ComboBox Name="GewichtOrdner" ToolTip="Fotoordner für die Gewichtung auswählen"/>
+       <ComboBox Grid.Column="2" Name="Gewicht" ToolTip="Relatives Gewicht von 1 bis 100"/>
+       <TextBlock Grid.Column="3" Name="Prozent" Style="{StaticResource Wert}" VerticalAlignment="Center"/>
+      </Grid>
+      <Grid Margin="0,13,0,4">
+       <TextBlock Text="Ausgeschlossene Ordner" FontWeight="SemiBold" VerticalAlignment="Center"/>
+       <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+        <Button Name="Ausnehmen" Content="Hinzufügen" Padding="9,4" FontSize="12"/>
+        <Button Name="Zulassen" Content="Entfernen" Padding="9,4" FontSize="12" Margin="6,0,0,0"/>
+       </StackPanel>
+      </Grid>
+      <ListBox Name="Ausnahmen" Height="57" Background="{DynamicResource LSWell}" BorderThickness="0" Padding="3" FontSize="12" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+      <TextBlock Name="ArchivInfo" Margin="0,9,0,0" Foreground="{DynamicResource LSDetail}" FontSize="12" TextWrapping="Wrap" Text="Gewichte und Ausschlüsse gelten für deine Ordner in Cinematic Pro. Für Farbwahl und Serienabstand die zufällige Fotoreihenfolge aktivieren."/>
+     </StackPanel>
+<StackPanel Grid.Row="2" Name="Seite8" Visibility="Collapsed"><UniformGrid Columns="5" Margin="0,10,0,4"><RadioButton Name="Teil0" Height="34" GroupName="Ebenen" Margin="0,0,3,0" Style="{StaticResource Reiter}" Content="Uhr" IsChecked="True"/><RadioButton Name="Teil1" Height="34" GroupName="Ebenen" Margin="0,0,3,0" Style="{StaticResource Reiter}" Content="Datum" /><RadioButton Name="Teil2" Height="34" GroupName="Ebenen" Margin="0,0,3,0" Style="{StaticResource Reiter}" Content="Text 1" /><RadioButton Name="Teil3" Height="34" GroupName="Ebenen" Margin="0,0,3,0" Style="{StaticResource Reiter}" Content="Text 2" /><RadioButton Name="Teil4" Height="34" GroupName="Ebenen" Margin="0,0,3,0" Style="{StaticResource Reiter}" Content="Text 3" /></UniformGrid>
+      <Grid Name="Uhrwahl094" Margin="0,6,0,6"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions><TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="Uhrdesign"/><ComboBox Name="Uhrdesign094" Grid.Column="1" AutomationProperties.Name="Uhrdesign"/></Grid>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions><StackPanel><CheckBox Name="Anzeigen" Content="Einblenden" Margin="0,10,0,2"/></StackPanel><StackPanel Grid.Column="2"><CheckBox Name="Uhrdatum094" Content="Datum darunter" Margin="0,10,0,2"/><ComboBox Name="Format" AutomationProperties.Name="Format"/></StackPanel></Grid><TextBox Name="EigenerText" Height="56" Margin="0,6,0,0" MaxLength="1000" AutomationProperties.Name="Eigener Text" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"/>
+      <Grid Name="Analogfeld094" Margin="0,14,0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="128"/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <Border Background="#12232F" CornerRadius="8" Height="128" Padding="8"><Grid Name="Zifferblatt094"/></Border>
+       <StackPanel Grid.Column="2" VerticalAlignment="Center">
+        <CheckBox Name="Sekundenzeiger094" Content="Sekundenzeiger" Margin="0,0,0,10"/>
+        <TextBlock Text="Sekundenbewegung" Style="{StaticResource mini}"/><ComboBox Name="Gleiten094" AutomationProperties.Name="Sekundenbewegung"/>
+       </StackPanel>
+      </Grid>
+      <Grid Name="Schriftwahl094"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="158"/></Grid.ColumnDefinitions><StackPanel><TextBlock Style="{StaticResource mini}" Text="Schriftfamilie"/><ComboBox Name="Familie" AutomationProperties.Name="Schriftfamilie"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Style="{StaticResource mini}" Text="Schriftschnitt"/><ComboBox Name="Schnitt" AutomationProperties.Name="Schriftschnitt"/></StackPanel></Grid><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions>
+      <StackPanel Name="Uhrmass094"><Grid Margin="0,9,0,0"><TextBlock Text="Durchmesser" FontSize="13"/><TextBlock Name="NrUhrmass094" Style="{StaticResource Wert}"/></Grid><Slider Minimum="5" Maximum="50" Name="Durchmesser094" AutomationProperties.Name="Durchmesser der Analoguhr"/></StackPanel>
+      <StackPanel Name="Schriftgrad094"><Grid Margin="0,9,0,0"><TextBlock Text="Schriftgröße" FontSize="13"/><TextBlock Name="NrGrad" Style="{StaticResource Wert}"/></Grid><Slider Minimum="12" Maximum="220" Name="Grad" AutomationProperties.Name="Schriftgröße"/></StackPanel><StackPanel Grid.Column="2"><Grid Margin="0,9,0,0"><TextBlock Text="Deckkraft" FontSize="13"/><TextBlock Name="NrAlpha" Style="{StaticResource Wert}"/></Grid><Slider Minimum="10" Maximum="100" Name="Alpha" AutomationProperties.Name="Deckkraft"/></StackPanel></Grid><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="285"/></Grid.ColumnDefinitions><StackPanel Name="Farbwahl094"><Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="55"/></Grid.ColumnDefinitions><TextBox Name="Tinte" Height="34" AutomationProperties.Name="Farbcode"/><Button Grid.Column="1" Name="TinteWahl" Margin="5,0,0,0" ToolTip="Farbe wählen" Padding="4"/></Grid></StackPanel><StackPanel Grid.Column="2"><StackPanel Orientation="Horizontal" Margin="0,3,0,0"><CheckBox Name="Textschatten" Content="Schatten" Margin="0,10,0,2"/><Border Width="12"/><CheckBox Name="Schild" Content="Hinterlegen" Margin="0,10,0,2"/></StackPanel></StackPanel></Grid>
+      <StackPanel Name="Anker094"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="126"/></Grid.ColumnDefinitions><StackPanel><TextBlock Style="{StaticResource mini}" Text="Position"/><ComboBox Name="Position" AutomationProperties.Name="Position"/></StackPanel><StackPanel Grid.Column="2"><Button Name="Mitte" Content="Zentrieren" Padding="8,7" Margin="0,31,0,0" FontSize="13"/></StackPanel></Grid><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions><StackPanel><Grid Margin="0,9,0,0"><TextBlock Text="Horizontal" FontSize="13"/><TextBlock Name="NrWaagrecht" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Waagrecht" AutomationProperties.Name="Horizontal"/></StackPanel><StackPanel Grid.Column="2"><Grid Margin="0,9,0,0"><TextBlock Text="Vertikal" FontSize="13"/><TextBlock Name="NrSenkrecht" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Senkrecht" AutomationProperties.Name="Vertikal"/></StackPanel></Grid></StackPanel>
+      <StackPanel Name="Schriftsets094"><Grid Margin="0,10,0,0"><TextBlock FontSize="13" Text="Sets für Uhr, Datum und Text 1" Foreground="{DynamicResource LSDetail}"/><TextBlock Name="AnzahlFonts" FontSize="12" HorizontalAlignment="Right" Foreground="{DynamicResource LSAccent}"/></Grid>
+<UniformGrid Columns="3" Margin="0,5,0,1">
+<Button Name="Schrift0" Padding="4,4" Margin="0,0,3,0" Content="Modern" FontSize="15"/>
+<Button Name="Schrift1" Padding="4,4" Margin="3,0" Content="Klassisch" FontSize="17"/>
+<Button Name="Schrift2" Padding="4,4" Margin="3,0,0,0" Content="Signatur" FontSize="16"/>
+</UniformGrid></StackPanel>
+      <Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,10" Margin="0,12,0,0"><TextBlock Name="Uhrhinweis094" Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Ziehe Uhr, Datum und Text in der Vorschau an ihre Position. Oben in der Schriftliste stehen die Favoriten."/></Border></StackPanel>
+<StackPanel Grid.Row="2" Name="Seite9" Visibility="Collapsed"><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Infinity Photo Wall"/><TextBlock Style="{StaticResource mini}" Text="Präsentation"/><ComboBox Name="Wand" AutomationProperties.Name="Präsentation"/><TextBlock Style="{StaticResource mini}" Text="Kamerafahrt über die Fotowand"/><ComboBox Name="Route" AutomationProperties.Name="Kamerafahrt über die Fotowand"/><Grid Margin="0,9,0,0"><TextBlock Text="Dauer des Galeriezyklus" FontSize="13"/><TextBlock Name="NrZyklus" Style="{StaticResource Wert}"/></Grid><Slider Minimum="30" Maximum="150" Name="Zyklus" AutomationProperties.Name="Dauer des Galeriezyklus"/><Grid Margin="0,9,0,0"><TextBlock Text="Räumliche Tiefe" FontSize="13"/><TextBlock Name="NrTiefe" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Tiefe" AutomationProperties.Name="Räumliche Tiefe"/><CheckBox Name="Unscharf" Content="Entfernte Fotos leicht weichzeichnen" Margin="0,10,0,2"/><UniformGrid Columns="3" Name="Demos" Height="90" Margin="0,15,0,0"/><Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,10" Margin="0,12,0,0"><TextBlock Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Cinematic Gallery verbindet bewegte Collagen, Fotowand, Vollbild und räumliche Übergänge. In den Galerieprogrammen steuert der Zyklus die großen Wechsel. Die Vorschau läuft schneller."/></Border></StackPanel>
+<StackPanel Grid.Row="2" Name="Seite10" Visibility="Collapsed"><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Rahmen und Hintergrund"/><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions><StackPanel><TextBlock Style="{StaticResource mini}" Text="Rahmen"/><ComboBox Name="Rahmen" AutomationProperties.Name="Rahmen"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Style="{StaticResource mini}" Text="Hintergrund"/><ComboBox Name="Grund" AutomationProperties.Name="Hintergrund"/></StackPanel></Grid><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions><StackPanel><Grid Margin="0,9,0,0"><TextBlock Text="Rahmenbreite" FontSize="13"/><TextBlock Name="NrDicke" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="48" Name="Dicke" AutomationProperties.Name="Rahmenbreite"/></StackPanel><StackPanel Grid.Column="2"><Grid Margin="0,9,0,0"><TextBlock Text="Eckradius" FontSize="13"/><TextBlock Name="NrRund" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="70" Name="Rund" AutomationProperties.Name="Eckradius"/></StackPanel></Grid><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions><StackPanel><Grid Margin="0,9,0,0"><TextBlock Text="Schattenstärke" FontSize="13"/><TextBlock Name="NrSchatten" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Schatten" AutomationProperties.Name="Schattenstärke"/></StackPanel><StackPanel Grid.Column="2"><Grid Margin="0,9,0,0"><TextBlock Text="Deckkraft des Rahmens" FontSize="13"/><TextBlock Name="NrKraft" Style="{StaticResource Wert}"/></Grid><Slider Minimum="10" Maximum="100" Name="Kraft" AutomationProperties.Name="Deckkraft des Rahmens"/></StackPanel></Grid><TextBlock Style="{StaticResource mini}" Text="Grundfarbe für Hintergrund, Lichtschein und Verlauf"/><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions><StackPanel><TextBox Name="Grundton" Height="34" AutomationProperties.Name="Grundfarbe"/></StackPanel><StackPanel Grid.Column="2"><Button Name="GrundWahl" Content="Farbe auswählen" Padding="8,7" Margin="0,0,0,0" FontSize="13"/></StackPanel></Grid><Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,10" Margin="0,12,0,0"><TextBlock Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Die Rahmen passen sich der Bildschirmgröße an. Bei der Fahrt ins Vollbild werden sie schmaler. Für mehr sichtbaren Hintergrund den Bildabstand unter Darstellung erhöhen."/></Border></StackPanel>
+<StackPanel Grid.Row="2" Name="Seite11" Visibility="Collapsed"><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Motive und Farbstimmung"/><TextBlock Style="{StaticResource mini}" Text="Color Harmony"/><ComboBox Name="Palette" AutomationProperties.Name="Color Harmony"/><TextBlock Style="{StaticResource mini}" Text="Wiederholungssperre"/><ComboBox Name="Verlauf" AutomationProperties.Name="Wiederholungssperre"/><CheckBox Name="Dubletten" Content="Visuell ähnliche Kopien zurückstellen" Margin="0,10,0,2"/><CheckBox Name="Gut" Content="Schärfe und Belichtung berücksichtigen" Margin="0,10,0,2"/><CheckBox Name="Pixel" Content="Kleine Bilder in kleineren Kacheln bevorzugen" Margin="0,10,0,2"/><CheckBox Name="Beste" Content="Geeignete Fotos für das Vollbild bevorzugen" Margin="0,10,0,2"/><CheckBox Name="Balance" Content="Ordnergrößen bei der Gewichtung ausgleichen" Margin="0,10,0,2"/><Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,10" Margin="0,12,0,0"><TextBlock Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Bei zufälliger Bildfolge vergleicht Lichtspielhaus mehrere Kandidaten. Der Farbmodus beeinflusst die Auswahl. Alle Originalfarben bleiben erhalten. Die Sperre verkürzt sich bei kleinen Sammlungen."/></Border></StackPanel>
+<StackPanel Grid.Row="2" Name="Seite12" Visibility="Collapsed"><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Lokaler Zwischenspeicher"/><CheckBox Name="Index" Content="Dateiliste für einen schnelleren Start speichern" Margin="0,10,0,2"/><CheckBox Name="Daten" Content="Bildmerkmale lokal speichern" Margin="0,10,0,2"/><CheckBox Name="Kopien" Content="Kleine JPEG-Vorschauen lokal speichern" Margin="0,10,0,2"/><CheckBox Name="SucheNeu" Content="Ordner im Hintergrund erneut prüfen" Margin="0,10,0,2"/><TextBlock Style="{StaticResource mini}" Text="Speicherziel auf dem Datenträger"/><ComboBox Name="Grenze" AutomationProperties.Name="Speicherziel auf dem Datenträger"/><TextBlock Name="Belegung" Margin="0,15,0,2" TextWrapping="Wrap"/><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions><StackPanel><Button Name="Messen" Content="Größe prüfen" Padding="8,7" Margin="0,9,0,0" FontSize="13"/></StackPanel><StackPanel Grid.Column="2"><Button Name="LeerenCache" Content="Cache leeren …" Padding="8,7" Margin="0,9,0,0" FontSize="13"/></StackPanel></Grid><Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,10" Margin="0,12,0,0"><TextBlock Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Der Index enthält lokale und Netzwerkpfade. Die Bildmerkmale enthalten Farb- und Kontrastwerte. Beide Optionen sind freiwillig. Gesichtspositionen bleiben im Arbeitsspeicher. Bei einem Ausfall bewegen sich geladene Fotos weiter."/></Border></StackPanel>
+<StackPanel Grid.Row="2" Name="Seite13" Visibility="Collapsed"><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Meine Konfiguration"/><Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,10" Margin="0,12,0,0"><TextBlock Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Die vollständige Konfiguration enthält auch Ordnerpfade, eigene Texte, Profile und Monitorzuordnungen. Prüfe die Datei vor der Weitergabe. Zum Teilen eines einzelnen Stils nutze Profile."/></Border><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="216"/></Grid.ColumnDefinitions><StackPanel><Button Name="Sichern" Content="Alles exportieren …" Padding="8,7" Margin="0,9,0,0" FontSize="13"/></StackPanel><StackPanel Grid.Column="2"><Button Name="Lesen" Content="Konfiguration laden …" Padding="8,7" Margin="0,9,0,0" FontSize="13"/></StackPanel></Grid><TextBlock Name="Transfer" Margin="0,12" Foreground="{DynamicResource LSNote}" TextWrapping="Wrap"/><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Bedienung"/><Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,10" Margin="0,12,0,0"><TextBlock Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Mit „Vorher“ vergleichst du deine Änderungen mit dem Stand beim Öffnen. „Zurück“ und „Vor“ wechseln zwischen Bearbeitungsschritten. Strg+F sucht auch in ausgeblendeten Bereichen. F1 erklärt die aktuelle Einstellung. Mit dem Stern merkst du sie dir unter „Favoriten“."/></Border></StackPanel>
+<StackPanel Grid.Row="2" Name="Seite14" Visibility="Collapsed">
+  <TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Bildschirme"/>
+  <TextBlock Style="{StaticResource mini}" Text="Wiedergabe"/>
+  <ComboBox Name="Monitorart" AutomationProperties.Name="Wiedergabe"/>
+  <CheckBox Name="Getrennt" Content="Gleiche Bilder auf mehreren Monitoren möglichst vermeiden" Margin="0,10,0,2"/>
+  <TextBlock Style="{StaticResource mini}" Text="Bildschirm für individuelle Einstellungen"/>
+  <DockPanel>
+    <Button Name="MonitoreIdentifizieren" DockPanel.Dock="Right" Margin="8,0,0,0" Padding="9,5" FontSize="13"
+      Content="Bildschirme identifizieren" ToolTip="Zeigt drei Sekunden lang die Lichtspielhaus-Nummer auf jedem angeschlossenen Bildschirm."/>
+    <ComboBox Name="Bildschirm" AutomationProperties.Name="Bildschirm für individuelle Einstellungen"/>
+  </DockPanel>
+  <TextBlock Style="{StaticResource mini}" Text="Profil dieses Bildschirms"/>
+  <ComboBox Name="Eigenstil" AutomationProperties.Name="Profil dieses Bildschirms"/>
+  <TextBlock Style="{StaticResource mini}" Text="Eigener Fotoordner · leer für die gemeinsame Auswahl"/>
+  <TextBox Name="QuelleMonitor" Height="34" AutomationProperties.Name="Fotoordner dieses Bildschirms"/>
+  <UniformGrid Columns="2">
+    <CheckBox Name="SchirmText" Margin="0,7,8,4" Content="Eigene Beschriftung"/>
+    <CheckBox Name="SchirmLeer" Margin="0,7,8,4" Content="Alles ausblenden"/>
+  </UniformGrid>
+  <StackPanel Name="SchirmTextFelder">
+    <UniformGrid Columns="2">
+      <StackPanel Margin="0,0,8,0">
+        <TextBlock Style="{StaticResource mini}" Text="Textzeile 1"/>
+        <TextBox Name="SchirmZeile1" Height="32" MaxLength="512" AutomationProperties.Name="Erste Textzeile dieses Bildschirms"/>
+      </StackPanel>
+      <StackPanel Margin="0,0,8,0">
+        <TextBlock Style="{StaticResource mini}" Text="Textzeile 2"/>
+        <TextBox Name="SchirmZeile2" Height="32" MaxLength="512" AutomationProperties.Name="Zweite Textzeile dieses Bildschirms"/>
+      </StackPanel>
+    </UniformGrid>
+    <UniformGrid Columns="2">
+      <StackPanel Margin="0,0,8,0">
+        <Grid Margin="0,6,0,0"><TextBlock Text="Horizontal" FontSize="13"/><TextBlock Name="NrSchirmX" Style="{StaticResource Wert}"/></Grid>
+        <Slider Minimum="0" Maximum="100" Name="SchirmX" AutomationProperties.Name="Horizontal" TickFrequency="1" IsSnapToTickEnabled="True"/>
+      </StackPanel>
+      <StackPanel Margin="0,0,8,0">
+        <Grid Margin="0,6,0,0"><TextBlock Text="Vertikal" FontSize="13"/><TextBlock Name="NrSchirmY" Style="{StaticResource Wert}"/></Grid>
+        <Slider Minimum="0" Maximum="100" Name="SchirmY" AutomationProperties.Name="Vertikal" TickFrequency="1" IsSnapToTickEnabled="True"/>
+      </StackPanel>
+    </UniformGrid>
+  </StackPanel>
+  <Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,10" Margin="0,12,0,0">
+    <TextBlock Foreground="{DynamicResource LSNote}" FontSize="13" TextWrapping="Wrap" Text="Die Live-Vorschau links zeigt den gewählten Bildschirm. Uhrzeit und aktuelles Datum erscheinen nur auf dem Hauptbildschirm (1)."/>
+  </Border>
+</StackPanel>
+<StackPanel Grid.Row="2" Name="Seite15" Visibility="Collapsed"><StackPanel Name="BisherigeRegie"><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Dein Programm"/><CheckBox Name="RegieAktiv" Margin="0,7,0,4" Content="Eigene Regie in Cinematic Gallery verwenden"/><TextBlock TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" Margin="0,6,0,4" FontSize="13" Text="Ziehe die Abschnitte am Griff oder nutze die Pfeile. Klicke im Farbbalken auf einen Abschnitt, um ihn anzusehen."/><Grid Name="Zeitleiste" Height="12" Margin="0,11,0,1"/><TextBlock Name="RegieSumme" TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" Margin="0,6,0,4" FontSize="13" Text=""/><Border Name="Takt0" AllowDrop="True" CornerRadius="6" Background="{DynamicResource LSInfo}" Margin="0,4,0,0" Padding="8,4"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="145"/><ColumnDefinition/><ColumnDefinition Width="44"/><ColumnDefinition Width="48"/><ColumnDefinition Width="48"/></Grid.ColumnDefinitions><TextBlock Name="Griff0" Cursor="SizeAll" Foreground="{DynamicResource LSAccent}" FontSize="20" Text="≡" VerticalAlignment="Center" ToolTip="Abschnitt verschieben"/><CheckBox Name="Ein0" Grid.Column="1" VerticalAlignment="Center" FontSize="13"/><Slider Name="Zeit0" Grid.Column="2" Minimum="5" Maximum="300" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center"/><TextBlock Name="Lauf0" Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="13"/><Button Name="Rauf0" Grid.Column="4" Content="↑" Padding="0" Margin="2,0" ToolTip="Nach oben" Height="29"/><Button Name="Runter0" Grid.Column="5" Content="↓" Padding="0" Margin="2,0" ToolTip="Nach unten" Height="29"/></Grid></Border>
+<Border Name="Takt1" AllowDrop="True" CornerRadius="6" Background="{DynamicResource LSInfo}" Margin="0,4,0,0" Padding="8,4"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="145"/><ColumnDefinition/><ColumnDefinition Width="44"/><ColumnDefinition Width="48"/><ColumnDefinition Width="48"/></Grid.ColumnDefinitions><TextBlock Name="Griff1" Cursor="SizeAll" Foreground="{DynamicResource LSAccent}" FontSize="20" Text="≡" VerticalAlignment="Center" ToolTip="Abschnitt verschieben"/><CheckBox Name="Ein1" Grid.Column="1" VerticalAlignment="Center" FontSize="13"/><Slider Name="Zeit1" Grid.Column="2" Minimum="5" Maximum="300" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center"/><TextBlock Name="Lauf1" Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="13"/><Button Name="Rauf1" Grid.Column="4" Content="↑" Padding="0" Margin="2,0" ToolTip="Nach oben" Height="29"/><Button Name="Runter1" Grid.Column="5" Content="↓" Padding="0" Margin="2,0" ToolTip="Nach unten" Height="29"/></Grid></Border>
+<Border Name="Takt2" AllowDrop="True" CornerRadius="6" Background="{DynamicResource LSInfo}" Margin="0,4,0,0" Padding="8,4"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="145"/><ColumnDefinition/><ColumnDefinition Width="44"/><ColumnDefinition Width="48"/><ColumnDefinition Width="48"/></Grid.ColumnDefinitions><TextBlock Name="Griff2" Cursor="SizeAll" Foreground="{DynamicResource LSAccent}" FontSize="20" Text="≡" VerticalAlignment="Center" ToolTip="Abschnitt verschieben"/><CheckBox Name="Ein2" Grid.Column="1" VerticalAlignment="Center" FontSize="13"/><Slider Name="Zeit2" Grid.Column="2" Minimum="5" Maximum="300" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center"/><TextBlock Name="Lauf2" Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="13"/><Button Name="Rauf2" Grid.Column="4" Content="↑" Padding="0" Margin="2,0" ToolTip="Nach oben" Height="29"/><Button Name="Runter2" Grid.Column="5" Content="↓" Padding="0" Margin="2,0" ToolTip="Nach unten" Height="29"/></Grid></Border>
+<Border Name="Takt3" AllowDrop="True" CornerRadius="6" Background="{DynamicResource LSInfo}" Margin="0,4,0,0" Padding="8,4"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="145"/><ColumnDefinition/><ColumnDefinition Width="44"/><ColumnDefinition Width="48"/><ColumnDefinition Width="48"/></Grid.ColumnDefinitions><TextBlock Name="Griff3" Cursor="SizeAll" Foreground="{DynamicResource LSAccent}" FontSize="20" Text="≡" VerticalAlignment="Center" ToolTip="Abschnitt verschieben"/><CheckBox Name="Ein3" Grid.Column="1" VerticalAlignment="Center" FontSize="13"/><Slider Name="Zeit3" Grid.Column="2" Minimum="5" Maximum="300" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center"/><TextBlock Name="Lauf3" Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="13"/><Button Name="Rauf3" Grid.Column="4" Content="↑" Padding="0" Margin="2,0" ToolTip="Nach oben" Height="29"/><Button Name="Runter3" Grid.Column="5" Content="↓" Padding="0" Margin="2,0" ToolTip="Nach unten" Height="29"/></Grid></Border><CheckBox Name="RegieMix" Margin="0,7,0,4" Content="Reihenfolge in jeder Runde mischen"/><UniformGrid Columns="3"><StackPanel Margin="0,0,8,0"><Button Name="VonVorn" Content="Neu starten" Margin="0,3,6,2" Height="32"/></StackPanel><StackPanel Margin="0,0,8,0"><Button Name="Halt07" Content="Pause" Margin="0,3,6,2" Height="32"/></StackPanel><StackPanel Margin="0,0,8,0"><Button Name="RegieSpeichern" Content="Als Profil …" Margin="0,3,6,2" Height="32"/></StackPanel></UniformGrid><Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,6" Margin="0,8,0,0"><TextBlock Name="RegieStand" TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" Margin="0,6,0,4" FontSize="13" Text="Die Vorschau läuft mit verkürzten Abschnitten. Für mehrere Fotos wähle einen Ordner unter „Sammlung“."/></Border></StackPanel>
+  <StackPanel Name="KinoRegie09" Visibility="Collapsed">
+    <TextBlock Text="Cinematic Memories" Style="{StaticResource titel}" Margin="0,10,0,3"/>
+    <TextBlock Name="Mix09" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" Margin="0,4,0,6"/>
+    <StackPanel Name="KinoRegieFelder09"/>
+    <Button Name="ZuKino09" Content="Filmische Einstellungen öffnen" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+  </StackPanel>
+</StackPanel>
+<StackPanel Grid.Row="2" Name="Seite19" Visibility="Collapsed">
+  <DockPanel Height="566">
+    <Button Name="VonKinoZuRegie" DockPanel.Dock="Top" Content="Anteile in der Regie einstellen" HorizontalAlignment="Left" Margin="0,7,0,5"/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Name="KinoFelder09" Margin="0,0,14,12"/>
+    </ScrollViewer>
+  </DockPanel>
+</StackPanel>
+<StackPanel Grid.Row="2" Name="Seite16" Visibility="Collapsed"><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Kamerafahrten"/><TextBlock TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" Margin="0,6,0,4" FontSize="13" Text="Mit 0 % schaltest du den Effekt aus. Orbit und Tunnel wechseln sich bei den Fahrten über die Fotowand ab."/><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Dolly Zoom" FontSize="13"/><TextBlock Name="NrFx0" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Fx0" AutomationProperties.Name="Dolly Zoom" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Slow Reveal" FontSize="13"/><TextBlock Name="NrFx1" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Fx1" AutomationProperties.Name="Slow Reveal" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Golden Ratio" FontSize="13"/><TextBlock Name="NrFx2" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Fx2" AutomationProperties.Name="Golden Ratio" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Focus Journey" FontSize="13"/><TextBlock Name="NrFx3" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Fx3" AutomationProperties.Name="Focus Journey" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Seamless Dive" FontSize="13"/><TextBlock Name="NrFx4" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Fx4" AutomationProperties.Name="Seamless Dive" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Floating Camera" FontSize="13"/><TextBlock Name="NrFx5" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Fx5" AutomationProperties.Name="Floating Camera" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Cinematic Orbit" FontSize="13"/><TextBlock Name="NrFx6" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Fx6" AutomationProperties.Name="Cinematic Orbit" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Infinite Tunnel" FontSize="13"/><TextBlock Name="NrFx7" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Fx7" AutomationProperties.Name="Infinite Tunnel" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Fotowand in 3D"/><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Bilder" FontSize="13"/><TextBlock Name="NrViele" Style="{StaticResource Wert}"/></Grid><Slider Minimum="5" Maximum="25" Name="Viele" AutomationProperties.Name="Bilder" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Tempo" FontSize="13"/><TextBlock Name="NrReiseTempo" Style="{StaticResource Wert}"/></Grid><Slider Minimum="1" Maximum="100" Name="ReiseTempo" AutomationProperties.Name="Tempo" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Krümmung" FontSize="13"/><TextBlock Name="NrWolbung" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Wolbung" AutomationProperties.Name="Krümmung" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Beschleunigung" FontSize="13"/><TextBlock Name="NrAnlauf" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Anlauf" AutomationProperties.Name="Beschleunigung" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Blickwinkel" FontSize="13"/><TextBlock Name="NrWinkel07" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Winkel07" AutomationProperties.Name="Blickwinkel" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Höhenwechsel" FontSize="13"/><TextBlock Name="NrHoehe07" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="100" Name="Hoehe07" AutomationProperties.Name="Höhenwechsel" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Button Name="ReiseTest" Content="Fotowand testen" Margin="0,3,6,2" Height="32"/></StackPanel><StackPanel Margin="0,0,8,0"><Button Name="ZumPfad" Content="Route auswählen …" Margin="0,3,6,2" Height="32"/></StackPanel></UniformGrid><TextBlock TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" Margin="0,6,0,4" FontSize="13" Text=""/></StackPanel>
+<StackPanel Grid.Row="2" Name="Seite17" Visibility="Collapsed"><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Motiv und Bildausschnitt"/><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><CheckBox Name="Horizont" Margin="0,7,0,4" Content="Horizont erkennen"/></StackPanel><StackPanel Margin="0,0,8,0"><CheckBox Name="Hochkant" Margin="0,7,0,4" Content="Hochformate einpassen"/></StackPanel></UniformGrid><CheckBox Name="Breitbild" Margin="0,7,0,4" Content="Panoramen über mehrere Spalten bevorzugen"/><CheckBox Name="Kappung" Margin="0,7,0,4" Content="Beschnitt begrenzen"/><Grid Margin="0,6,0,0"><TextBlock Text="Maximal je Achse" FontSize="13"/><TextBlock Name="NrZuschnitt" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="85" Name="Zuschnitt" AutomationProperties.Name="Maximal je Achse" TickFrequency="1" IsSnapToTickEnabled="True"/><UniformGrid Columns="4"><StackPanel Margin="0,0,8,0"><Button Name="Kappe0" Content="0 %" Margin="0,3,6,2" Height="32"/></StackPanel><StackPanel Margin="0,0,8,0"><Button Name="Kappe10" Content="10 %" Margin="0,3,6,2" Height="32"/></StackPanel><StackPanel Margin="0,0,8,0"><Button Name="Kappe20" Content="20 %" Margin="0,3,6,2" Height="32"/></StackPanel><StackPanel Margin="0,0,8,0"><Button Name="Kappe35" Content="35 %" Margin="0,3,6,2" Height="32"/></StackPanel></UniformGrid><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Wiedergabe"/><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Bildspeicher" FontSize="13"/><TextBlock Name="NrRam07" Style="{StaticResource Wert}"/></Grid><Slider Minimum="128" Maximum="4096" Name="Ram07" AutomationProperties.Name="Bildspeicher" TickFrequency="64" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Vorladen" FontSize="13"/><TextBlock Name="NrVor07" Style="{StaticResource Wert}"/></Grid><Slider Minimum="1" Maximum="4" Name="Vor07" AutomationProperties.Name="Vorladen" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><CheckBox Name="Icc07" Margin="0,7,0,4" Content="ICC-Profile nutzen"/></StackPanel><StackPanel Margin="0,0,8,0"><CheckBox Name="AutoFps" Margin="0,7,0,4" Content="Bildrate anpassen"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Button Name="Messen07" Content="Leistungstest · 10 s" Margin="0,3,6,2" Height="32"/></StackPanel><StackPanel Margin="0,0,8,0"><Button Name="Uebernehmen07" Content="Empfehlung nutzen" Margin="0,3,6,2" Height="32"/></StackPanel></UniformGrid><Border Background="{DynamicResource LSInfo}" CornerRadius="7" Padding="12,6" Margin="0,8,0,0"><TextBlock Name="Messwert07" TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" Margin="0,6,0,4" FontSize="13" Text=""/></Border></StackPanel>
+<StackPanel Grid.Row="2" Name="Seite18" Visibility="Collapsed"><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Textgestaltung"/><ComboBox Name="TypTeil" AutomationProperties.Name="Textebene" Margin="0,4,0,4"/><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><CheckBox Name="TypVerlauf" Margin="0,7,0,4" Content="Farbverlauf"/></StackPanel><StackPanel Margin="0,0,8,0"><CheckBox Name="TypAuto" Margin="0,7,0,4" Content="Automatischer Kontrast"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><TextBox Name="TypFarbe" Height="32" MaxLength="512" Margin="0,3,0,3" AutomationProperties.Name="Endfarbe"/></StackPanel><StackPanel Margin="0,0,8,0"><Button Name="TypWahl" Content="Endfarbe wählen …" Margin="0,3,6,2" Height="32"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Kontur" FontSize="13"/><TextBlock Name="NrTypKontur" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="10" Name="TypKontur" AutomationProperties.Name="Kontur" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Leuchten" FontSize="13"/><TextBlock Name="NrTypLicht" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="15" Name="TypLicht" AutomationProperties.Name="Leuchten" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Zeichenabstand" FontSize="13"/><TextBlock Name="NrTypLauf" Style="{StaticResource Wert}"/></Grid><Slider Minimum="0" Maximum="40" Name="TypLauf" AutomationProperties.Name="Zeichenabstand" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel><StackPanel Margin="0,0,8,0"><Grid Margin="0,6,0,0"><TextBlock Text="Zeilenhöhe" FontSize="13"/><TextBlock Name="NrTypHoehe" Style="{StaticResource Wert}"/></Grid><Slider Minimum="80" Maximum="200" Name="TypHoehe" AutomationProperties.Name="Zeilenhöhe" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel></UniformGrid><Grid Margin="0,6,0,0"><TextBlock Text="Drehung" FontSize="13"/><TextBlock Name="NrTypWinkel" Style="{StaticResource Wert}"/></Grid><Slider Minimum="-180" Maximum="180" Name="TypWinkel" AutomationProperties.Name="Drehung" TickFrequency="1" IsSnapToTickEnabled="True"/><UniformGrid Columns="2"><StackPanel Margin="0,0,8,0"><CheckBox Name="TypGlas" Margin="0,7,0,4" Content="Glashintergrund"/></StackPanel><StackPanel Margin="0,0,8,0"><Button Name="TypZurueck" Content="Schrift &amp; Position …" Margin="0,3,6,2" Height="32"/></StackPanel></UniformGrid><TextBlock Style="{StaticResource titel}" Margin="0,10,0,3" Text="Bildinformationen"/><ComboBox Name="TypToken" AutomationProperties.Name="Platzhalter einfügen" Margin="0,4,0,4"/><CheckBox Name="TypDatum" Margin="0,7,0,4" Content="Fotodatum im entfalteten Vollbild einblenden"/><TextBlock TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" Margin="0,6,0,4" FontSize="13" Text="Platzhalter ergänzen ein Textfeld. Fehlende Angaben bleiben leer. Ortsnamen werden nur aus den Fotodaten gelesen."/>
+  <TextBlock Text="Animation" Style="{StaticResource mini}"/>
+  <ComboBox Name="TypAnimation" AutomationProperties.Name="Textanimation"/>
+  <CheckBox Name="TypPosition" Content="Text automatisch positionieren" Margin="0,8,0,0"/>
+</StackPanel>
+     <Border Name="UmstiegKino" Grid.Row="2" Background="{DynamicResource LSSurface}" Visibility="Collapsed">
+      <StackPanel VerticalAlignment="Center" Margin="12">
+       <TextBlock Text="Cinematic Pro" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+       <TextBlock Text="Aktiviere Cinematic Pro für Kamerafahrten, individuelle Übergänge und die intelligente Fotoauswahl. Die bisherigen Ordner und Layouts bleiben erhalten." TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource LSDetail}" Margin="0,15,0,18"/>
+       <Button Name="KinoAn" Content="Cinematic Pro aktivieren" HorizontalAlignment="Center" Background="#006D64" Foreground="White"/>
+      </StackPanel>
+     </Border>
+     <StackPanel Grid.Row="2" Name="Seite2" Visibility="Collapsed">
+      <TextBlock Text="Kopie der aktuellen Darstellung" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,5"/>
+      <TextBlock Foreground="{DynamicResource LSDetail}" FontSize="13" TextWrapping="Wrap" Text="Eigene Profile enthalten deine Texte und Uhren. Deine Fotoordner bleiben beim Wechsel erhalten."/>
+      <TextBlock Text="Profilname" Style="{StaticResource mini}"/>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition Width="126"/></Grid.ColumnDefinitions>
+       <TextBox Name="NeuerName" Foreground="{DynamicResource LSInk}" Height="36" Padding="7,0" VerticalContentAlignment="Center" MaxLength="40" BorderBrush="#B8CBCE" AutomationProperties.Name="Profilname"/>
+       <Button Name="Merken" Grid.Column="2" Content="Profil anlegen" Padding="5,6" FontSize="13" Background="#E2F3F0" BorderBrush="#ABD5D0" Foreground="#005A54"/>
+      </Grid>
+      <TextBlock Text="Meine Profile" Style="{StaticResource mini}"/>
+      <Grid Height="99">
+       <ListBox Name="Eigene" Background="{DynamicResource LSWell}" BorderThickness="0" Padding="5"/>
+       <TextBlock Name="Keine" IsHitTestVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{DynamicResource LSDetail}" FontSize="13" Text="Noch kein eigenes Profil angelegt."/>
+      </Grid>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+       <Button Name="Laden" Content="Laden" FontSize="13" Padding="12,6"/>
+       <Button Name="Ersetzen" Content="Aktualisieren" FontSize="13" Padding="12,6" Margin="8,0"/>
+       <Button Name="Loeschen" Content="Löschen" FontSize="13" Padding="12,6"/>
+      </StackPanel>
+      <UniformGrid Columns="3" Margin="0,8,0,0">
+       <Button Name="Umbenennen094" Content="Umbenennen …" FontSize="13" Padding="3,5"/>
+       <Button Name="Einzel094" Content="Auswahl als XML …" FontSize="13" Padding="3,5"/>
+       <Button Name="Export" Content="Aktuell als XML …" FontSize="13" Padding="3,5"/>
+      </UniformGrid>
+      <UniformGrid Columns="3" Margin="0,8,0,0">
+       <Button Name="Import" Content="Importieren …" FontSize="13" Padding="3,5"/>
+       <Button Name="Zip094" Content="Alle als ZIP …" FontSize="13" Padding="3,5" Foreground="{DynamicResource LSAccent}" Background="{DynamicResource LSInfo}"/>
+       <Button Name="Ordner094" Content="Profilordner" FontSize="13" Padding="3,5"/>
+      </UniformGrid>
+      <TextBlock Name="ProfilInfo" Margin="0,9,0,0" TextWrapping="Wrap" Foreground="{DynamicResource LSNote}" FontSize="13" Text="Mit „Speichern“ übernimmst du alle Änderungen dauerhaft."/>
+     </StackPanel>
+    </Grid>
+   </Border>
+  </Grid>
+  <Grid Name="Unten092" Grid.Row="2" Margin="24,0">
+   <TextBlock Name="Fuss" MaxWidth="648" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" Text="Die Vorschau läuft beschleunigt." FontSize="13" Foreground="{DynamicResource LSDetail}" VerticalAlignment="Center"/>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <Button Name="HilfeTaste" Content="Hilfe   F1" FontSize="13" Padding="12,8" Margin="0,0,22,0"/>
+    <Button Name="Standard" Content="Bereich zurücksetzen" Margin="0,0,12,0"/><Button Name="Abbruch" Content="Abbrechen" IsCancel="True" Margin="0,0,10,0"/>
+    <Button Name="Speichern" Content="Speichern" Width="123" Background="#006D64" BorderBrush="#006D64" Foreground="White" IsDefault="True"/>
+   </StackPanel>
+  </Grid>
+ </Grid>
+ </Viewbox>
+</Window>

@@ -1,0 +1,107 @@
+﻿Lichtspielhaus 0.9.4 – A New Team
+Windows 11
+Quellcode und Tests
+
+Für die Installation genügt das separate Windows-Paket mit dem Setup.
+Die Dateien in diesem Archiv sind für die Weiterentwicklung gedacht.
+
+Bauen
+
+Entpacke dieses Archiv vollständig in einen beschreibbaren Ordner. Öffne
+darin eine Eingabeaufforderung. Die Skripte verwenden den mit Windows 11
+verfügbaren .NET-Framework-Compiler, WPF und die Windows-Metadaten.
+
+  Setup-Erstellen.cmd       erzeugt Lichtspielhaus.scr und Lichtspielhaus-Setup.exe
+  Erstellen.cmd             erzeugt nur den Bildschirmschoner
+  Erstellen.cmd test        erzeugt Pruefung.exe
+  Erstellen.cmd foto        erzeugt Fototest.exe
+
+Ressourcen.cs komprimiert Fenster.xaml und Hilfe.xml beim Bauen.
+Das Setup komprimiert zusätzlich die fertige SCR-Datei.
+Alle Hilfetexte und die Oberfläche sind in der SCR-Datei enthalten.
+Testprogramme und Quellcode werden nicht mitinstalliert.
+
+Ausprobieren
+
+  Lichtspielhaus.scr /c     Einstellungen öffnen
+  Lichtspielhaus.scr /s     Vollbild starten
+  Lichtspielhaus-Setup.exe /test     Einrichten nur in einem Testordner prüfen
+
+Lichtspielhaus startet immer dunkelblau mit türkisen Akzenten. „Dunkel“
+neben der Suche wechselt das Design für die laufende Sitzung. Es bleibt
+beim Profilwechsel und beim Laden einer Konfiguration erhalten.
+
+Die kompakte Ansicht zeigt die fünf vorausgewählten Vorlagen sowie eigene
+Profile und die aktuelle Auswahl. „Alle Profile“ öffnet die vollständige Liste.
+Über „Erweitert“ gelangst du zu den Detailoptionen. „Übersicht“ führt zurück.
+Mit Strg+F kannst du Einstellungen und Profile suchen. F1 öffnet die Hilfe.
+
+Persönliche Profile
+
+Ändere eine Vorlage und wähle „Speichern“. Übernimm den Vorschlag wie
+„Cinematic_01“ oder gib einen eigenen Windows-Dateinamen mit höchstens
+40 Zeichen ein. Für ein geändertes eigenes Profil kannst du „Aktualisieren“
+oder „Als Kopie speichern“ wählen. Vorlagen bleiben unverändert.
+
+„Verwalten“ führt zu den persönlichen Profilen. Mit „Speichern“ bestätigst
+du Änderungen an der Liste. Beim ersten Speichern übernimmt das Programm
+auch die bisherigen Profile als Einzeldateien. Frühere Versionen findest du
+nach dem Aktualisieren, Umbenennen oder Löschen im Unterordner „Sicherungen“.
+Über „Importieren“ kannst du solche XML-Dateien zurückholen.
+
+  %LOCALAPPDATA%\Lichtspielhaus\Profile
+
+Vor einem Rechnerwechsel zuerst speichern und danach mit „Alle als ZIP“
+die aktuellen persönlichen Profile sichern. „Importieren“ liest das ZIP
+direkt ein. Bereits vergebene Namen erhalten eine freie Nummer. Die Profile
+enthalten eigene Texte, Uhren und Einstellungen der Präsentation. Für
+Ordnerpfade, Monitorzuordnungen und Favoriten zusätzlich „Einstellungen“
+und „Alles exportieren“ wählen. Fotos und alte Profilversionen sind separat
+zu sichern. Ein Import der Gesamtkonfiguration ersetzt die Profilliste.
+
+Uhren
+
+Wähle in der Übersicht „Digital“, „Élégance“, „Minimal“ oder „Station“.
+Unter „Uhr, Schrift und Position“ findest du für die Analoguhren den
+Durchmesser (5–50 % der Bildschirmhöhe), die Deckkraft (10–100 %),
+Schatten, Datum sowie den gleitenden oder tickenden Sekundenzeiger.
+Ziehe die Uhr in der Fotovorschau an ihren Platz. Das Datum folgt der
+Analoguhr. Die Schrift und das Format änderst du unter „Datum“. Uhr und
+Datum erscheinen wie bisher auf dem Hauptbildschirm.
+
+Installation
+
+Die Einstellungen liegen wie bisher unter %LOCALAPPDATA%\Lichtspielhaus.
+Das Setup kopiert die SCR-Datei nach %LOCALAPPDATA%\Programs\Lichtspielhaus.
+Bei einer Aktualisierung kann das Setup eine Sicherung der alten Programmdatei
+erstellen. Die Binärdateien sind nicht digital signiert.
+
+Optionale Tiefenberechnung
+
+Das MiDaS-Modell und seine Lizenz sind in diesem Archiv nicht enthalten.
+Wenn du die Tiefenschätzung aus 0.9.1 verwenden möchtest, lege die vorhandenen
+Dateien model-small.onnx und MiDaS-LIZENZ.txt neben die SCR-Datei und starte
+Lichtspielhaus neu. Alternativ lege beide vor der Installation neben das Setup
+und wähle das Zusatzmodell aus. Ein zuvor installiertes Modell bleibt erhalten.
+Ohne Modell werden normale Kamerafahrten verwendet. Die Parallaxe der Fotowand
+funktioniert unabhängig von MiDaS.
+
+Automatische Prüfungen nach dem Bauen
+
+  Pruefung.exe              Gesamttest, setzt die gebaute SCR-Datei voraus
+  Pruefung.exe team         Profile, Rücksicherung, Dialoge, Uhren und Dunkelstart
+  Pruefung.exe kompakt      Übersicht, Profilwahl, Suche, Pfade und Speicherung
+  Pruefung.exe komfort      Hilfe, Favoriten, Suche und Profilgalerie
+  Pruefung.exe kino09       Filmwiedergabe und ggf. lokal bereitgestelltes Modell
+  Pruefung.exe monitore     simulierte Bildschirme
+
+Pruefung.exe erzeugt für jeden Durchlauf einen eigenen Testordner. Die
+Testfenster liegen außerhalb des sichtbaren Bildschirmbereichs.
+Die optionale Test091.xml ist eine historische Testkonfiguration aus 0.9.1.
+Wenn sie fehlt, überspringt der Test den zusätzlichen Import dieser Datei.
+Verwende dafür keine persönlichen Einstellungen.
+
+Liegt eine alte Lichtspielhaus.scr als Test093.scr neben der Setup-Datei,
+prüft „Lichtspielhaus-Setup.exe /test“ den Austausch der Programmdatei und
+vergleicht die Sicherung mit dem Original. Der Test arbeitet ausschließlich
+in einem temporären Verzeichnis.
