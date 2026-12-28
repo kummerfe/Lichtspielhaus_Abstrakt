@@ -6,11 +6,6 @@ using System.IO;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Diagnostics;
-#if SETUP
-[assembly:AssemblyTitle("Lichtspielhaus abstrakt – Einrichtung")]
-[assembly:AssemblyProduct("Lichtspielhaus abstrakt")]
-[assembly:AssemblyVersion("0.1.2.0")]
-#endif
 namespace Lichtspielhaus {
  internal static class Einrichten {
     internal const string Name="Lichtspielhaus-Abstrakt.scr";
@@ -33,10 +28,10 @@ namespace Lichtspielhaus {
         string ziel=Path.Combine(ordner,Name);
         try{
             using(var src=Quelle())using(var aus=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None))src.CopyTo(aus);
-            if(FileVersionInfo.GetVersionInfo(tmp).ProductName!="Lichtspielhaus abstrakt")throw new IOException("Programmdatei unvollständig.");
+            if(FileVersionInfo.GetVersionInfo(tmp).ProductName!=Edition.Produkt)throw new IOException("Programmdatei unvollständig.");
             if(!File.Exists(ziel))File.Move(tmp,ziel);
             else{
-                if((File.GetAttributes(ziel)&FileAttributes.ReparsePoint)!=0||FileVersionInfo.GetVersionInfo(ziel).ProductName!="Lichtspielhaus abstrakt")
+                if((File.GetAttributes(ziel)&FileAttributes.ReparsePoint)!=0||FileVersionInfo.GetVersionInfo(ziel).ProductName!=Edition.Produkt)
                     throw new IOException("Am Ziel befindet sich eine andere Datei. Sie wurde beibehalten.");
                 if(Hash(ziel)!=Hash(tmp))File.Replace(tmp,ziel,ziel+"."+DateTime.Now.ToString("yyyyMMdd-HHmmssfff")+".bak");
             }
@@ -63,14 +58,14 @@ namespace Lichtspielhaus {
                 string dir=Path.Combine(Path.GetTempPath(),"Lichtspielhaus-Abstrakt-Probe-"+Guid.NewGuid().ToString("N"));
                 var f=Kopieren(dir);Kopieren(dir);
                 string original=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,Name);
-                bool ok=FileVersionInfo.GetVersionInfo(f).FileVersion=="0.1.2.0"&&(!File.Exists(original)||Hash(original)==Hash(f));
+                bool ok=FileVersionInfo.GetVersionInfo(f).FileVersion==Edition.Dateiversion&&(!File.Exists(original)||Hash(original)==Hash(f));
                 File.Delete(f);Directory.Delete(dir,false);return ok?0:1;
             }catch{return 2;}
         }
         var basis=B("13202B");var detail=B("BFD1DB");var mint=B("86E4D2");
         var body=new StackPanel{Margin=new Thickness(30)};
-        var w=new Window{Title="Lichtspielhaus abstrakt 0.1.2",Content=body,Width=570,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterScreen,Background=basis,FontFamily=new FontFamily("Segoe UI")};
-        var logo=Text("Lichtspielhaus abstrakt   ·   0.1.2",18,mint);logo.FontWeight=FontWeights.SemiBold;body.Children.Add(logo);
+        var w=new Window{Title=Edition.Titel,Content=body,Width=570,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterScreen,Background=basis,FontFamily=new FontFamily("Segoe UI")};
+        var logo=Text(Edition.Titel,18,mint);logo.FontWeight=FontWeights.SemiBold;body.Children.Add(logo);
         body.Children.Add(Text("Deine Galerie einrichten",26,Brushes.White));
         body.Children.Add(Text("Die Installation gilt für dein Windows-Konto. Lichtspielhaus 0.9.4 und dessen Profile bleiben erhalten.",15,detail));
         body.Children.Add(Text(Ziel,14,mint));

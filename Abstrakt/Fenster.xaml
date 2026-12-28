@@ -1,5 +1,5 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="Lichtspielhaus abstrakt 0.1.2" Width="1400" Height="914" MinWidth="940" MinHeight="620" WindowStartupLocation="CenterScreen"
+ Width="1400" Height="914" MinWidth="940" MinHeight="620" WindowStartupLocation="CenterScreen"
  FontFamily="Segoe UI" FontSize="14" Background="{DynamicResource Basis}" Foreground="{DynamicResource Ink}" UseLayoutRounding="True" AllowDrop="True">
  <Window.Icon>
   <DrawingImage><DrawingImage.Drawing><DrawingGroup>
@@ -105,7 +105,7 @@
     </Border>
     <TextBlock Text="Lichtspielhaus" FontWeight="SemiBold" FontSize="27" Margin="12,0,7,3" VerticalAlignment="Center"/>
     <TextBlock Text="abstrakt" FontSize="26" Foreground="{DynamicResource Mint}" Margin="0,0,12,2" VerticalAlignment="Center"/>
-    <TextBlock Name="Version" Text="0.1.2" Foreground="{DynamicResource Text}" VerticalAlignment="Center" Margin="0,5,0,0"/>
+    <TextBlock Name="Version" Foreground="{DynamicResource Text}" VerticalAlignment="Center" Margin="0,5,0,0"/>
    </StackPanel>
    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Name="Oben"/>
   </DockPanel>

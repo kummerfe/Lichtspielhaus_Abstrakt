@@ -77,15 +77,34 @@ namespace Lichtspielhaus {
         }));
         Klick(klick);job.Abort();if(problem!=null)throw problem;Check(offen,"Dialog");
     }
+    static void Vorversion(){
+        // Diese Uhrposition wird nur in Projekten ohne Versionsangabe verschoben.
+        var datei=Path.Combine(ziel,"Projekt-012.xml");
+        File.WriteAllText(datei,"<Projekt Version=\"0.1.2\"><Szenen><Szene><Stil>2</Stil><UhrX>0.88</UhrX><UhrY>0.34</UhrY>"+
+            "<Bilder><Ausschnitt><Pfad>Küste.jpg</Pfad><Zoom>2.5</Zoom></Ausschnitt></Bilder></Szene></Szenen></Projekt>");
+        var vorher=File.ReadAllBytes(datei);
+        string warn;
+        var p=Projekt.Lesen(datei,out warn);
+        Check(warn==""&&p.Version=="0.1.2"&&p.Szene.UhrX==.88&&p.Szene.UhrY==.34,"Uhrposition aus 0.1.2");
+        p.Speichern(datei);
+        Check(vorher.SequenceEqual(File.ReadAllBytes(datei+".bak"))&&!File.Exists(datei+".0.1.1.bak"),"Sicherung von 0.1.2");
+        p=Projekt.Lesen(datei,out warn);
+        Check(warn==""&&p.Version==Edition.Nummer&&p.Szene.UhrX==.88&&p.Szene.UhrY==.34,"Versionswechsel");
+        Check(p.Szene.Bilder[0].Pfad=="Küste.jpg"&&p.Szene.Bilder[0].Zoom==2.5,"Bildausschnitt aus 0.1.2");
+        Console.WriteLine("OK  Wechsel von 0.1.2 auf "+Edition.Bezeichnung+" mit Sicherung");
+    }
     static async Task Start(string[] args){
         ziel=Directory.CreateDirectory(Path.Combine(Environment.CurrentDirectory,"bin","Test-"+Guid.NewGuid().ToString("N").Substring(0,7))).FullName;
         Console.WriteLine(ziel);pfad=Path.Combine(ziel,"Projekt.xml");
         string ordner=Path.Combine(ziel,"Testbilder");
+        Vorversion();
         Profiltests.Pruefen(ziel);
         Originale(ordner);var p=new Projekt();p.Normal();
         e=new Editor(p,pfad);
         e.W.WindowStartupLocation=WindowStartupLocation.Manual;e.W.Left=e.W.Top=-24000;e.W.ShowActivated=false;e.W.ShowInTaskbar=false;
         e.W.Show();await Task.Delay(500);FotoAusgabe("Start");
+        var version=(TextBlock)e.W.FindName("Version");
+        Check(e.W.Title==Edition.Titel&&version.Text==Edition.Bezeichnung,"Titel und Versionsname");
         string sub=Directory.CreateDirectory(Path.Combine(ordner,"Unterordner")).FullName;
         File.Copy(Path.Combine(ordner,"2.png"),Path.Combine(sub,"bild.png"));
         File.WriteAllText(Path.Combine(sub,"kein Foto.txt"),"Test");
@@ -116,6 +135,8 @@ namespace Lichtspielhaus {
         Ausblenden();FotoAusgabe("Gallery");
         Klick("Hell");await Task.Delay(150);FotoAusgabe("Hell");Klick("Dunkel");
         double breit=e.W.Width;e.W.Width=960;e.W.Height=646;await Task.Delay(150);FotoAusgabe("Kompakt");
+        var oben=(StackPanel)e.W.FindName("Oben");
+        Check(version.IsVisible&&version.TranslatePoint(new Point(version.ActualWidth,0),e.W).X<=oben.TranslatePoint(new Point(),e.W).X,"Platz für die Version im kompakten Fenster");
         e.W.Width=breit;e.W.Height=914;await Task.Delay(200);
         Klick("Duo");await Warte(()=>e.aktuell.Fotos.Length==2);
         Klick("Einzelbild");await Warte(()=>e.aktuell.Fotos.Length==1);
@@ -136,7 +157,9 @@ namespace Lichtspielhaus {
         var kopie=e.P.Szene.Kopie();kopie.Name="Zweite Szene";kopie.Anzahl=1;kopie.Bilder[0]=new Ausschnitt{Pfad=fotos[index[5]]};kopie.Text="Abendrot";kopie.TextGroesse=10;kopie.TextX=.05;kopie.TextY=.9;kopie.Uhr=0;
         e.P.Szenen.Add(kopie);e.P.Verschiebe(0,1);Check(e.P.Aktiv==1&&e.P.Szene!=kopie,"Sortieren");
         e.P.Aktiv=0;await e.Aktiviere(true);Klick("Szenen");await Task.Delay(350);FotoAusgabe("Szenen");
+        Check(e.W.Title==Edition.Titel+"  •  Ungespeichert","Titel bei Änderungen");
         Check(e.Speichere(),"Speichern");string warn;
+        Check(e.W.Title==Edition.Titel,"Titel nach dem Speichern");
         var nochmals=Projekt.Lesen(pfad,out warn);
         Check(nochmals.Szenen.Count==2&&nochmals.Szenen[1].Bilder[0].Zoom==2.2&&nochmals.Szene.Text=="Abendrot","XML");
         Check(e.Speichere()&&File.Exists(pfad+".bak"),"Sicherung");

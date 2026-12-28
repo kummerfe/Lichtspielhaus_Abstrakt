@@ -39,6 +39,7 @@ namespace Lichtspielhaus {
     public Editor(Projekt p,string path){
         pfad=path;P=p;P.Normal();
         using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("Fenster.xaml"))W=(Window)XamlReader.Load(s);
+        F<TextBlock>("Version").Text=Edition.Bezeichnung;
         var work=SystemParameters.WorkArea;
         W.MinWidth=Math.Min(940,work.Width);W.MinHeight=Math.Min(620,work.Height);
         W.Height=Math.Min(W.Height,work.Height*.94);W.Width=Math.Min(work.Width*.96,Math.Max(1120,Math.Min(1820,Math.Round((W.Height-330)*Saal.Format+403))));
@@ -60,7 +61,7 @@ namespace Lichtspielhaus {
         F<Border>("Panel").Width=W.ActualWidth<1150?288:315;
         F<Border>("Panel").Margin=new Thickness(k?12:22,0,0,0);
         F<UniformGrid>("Streifen").Height=k?57:74;
-        F<TextBlock>("Version").Visibility=k?Visibility.Collapsed:Visibility.Visible;
+        F<TextBlock>("Version").Visibility=W.ActualWidth<940?Visibility.Collapsed:Visibility.Visible;
         if(k!=kompakt){kompakt=k;Kopf();Bedienung();if(bilder!=null&&aktuell!=null)Streifen();}
     }
     void Thema(){
@@ -150,7 +151,7 @@ namespace Lichtspielhaus {
     }
     void Status(){
         if(undo!=null){undo.IsEnabled=alt.Count>0;redo.IsEnabled=neu.Count>0;}
-        W.Title="Lichtspielhaus abstrakt 0.1.2"+(dirty?"  •  Ungespeichert":"");
+        W.Title=Edition.Titel+(dirty?"  •  Ungespeichert":"");
     }
     void Dirty(){dirty=true;Status();}
     void Merken(){

@@ -1,10 +1,34 @@
-# Lichtspielhaus
+# Lichtspielhaus abstrakt 0.1.3 – Take Three
 
-Windows-11-Bildschirmschoner.
-- [Lichtspielhaus abstrakt 0.1.2](Abstrakt/Liesmich.txt) verbindet die Oberfläche aus 0.1.1 mit Profilen, Bildanalyse, Kamera und Filmübergängen aus 0.9.4. Unter Windows 11 erzeugt `Abstrakt\Erstellen.cmd` Programm, Bildschirmschoner und Setup in `Abstrakt\bin`. Beide Quellordner müssen nebeneinander liegen.
-- Für die WPF-Prüfungen zuerst `Abstrakt\Erstellen.cmd test` und dann im Ordner `Abstrakt` die Datei `bin\Test.exe` ausführen. Die Tests erzeugen eigene Bilder und ein temporäres Projekt unter `bin`. Mit `bin\Test.exe "Fotoordner" lang` werden eigene Bilder und die ganze Generalprobe getestet. Dafür mindestens zehn lesbare Fotos verwenden. `bin\Test.exe --bestand` prüft die lokalen Profile und das gespeicherte Projekt im Lesemodus. `bin\Lichtspielhaus-Abstrakt-Setup.exe /test` überprüft das eingebettete Programm in einem temporären Verzeichnis.
-- Die Oberfläche und die Projekte bleiben getrennt von 0.9.4. Nur der Build von abstrakt definiert `ABSTRAKT` für die zusätzlichen XML-Einstellungen im gemeinsamen Profiltyp.
-- `src/`: stabile Version 0.9.4 – A New Team; Build: `src\Setup-Erstellen.cmd`.
-- `Testversion-0.9.5/src/`: Galerie-Test, Quellcode-Snapshot. Private Referenzbilder und generierte Bilddateien sind nicht enthalten; diese Ressourcen sind für den vollständigen Build lokal bereitzustellen.
-- `design/`: vorhandene Design-Quelltexte.
-Die Builds verwenden Windows .NET Framework / WPF und Windows-Metadaten. Persönliche Testbilder, lokale Ausgaben und Binärdateien gehören nicht in dieses Repository.
+Mit Lichtspielhaus abstrakt gestaltest du aus deinen Fotos einen Bildschirmschoner für Windows 11. Die [Anleitung](Abstrakt/Liesmich.txt) erklärt die Vorschau, die Bedienung und die Sicherung deiner Galerie.
+
+## Wechsel von 0.1.2
+
+„Take Three“ erscheint im Editor, im Setup und in den Windows-Dateieigenschaften. Die Galerie und die eigenen Profile bleiben am selben Speicherort. Beim Speichern erhält das Projekt die Versionsnummer `0.1.3`. Die vorherige Fassung liegt in `Projekt.xml.bak`. Auch die portable EXE verwendet das vorhandene Projekt.
+
+## Unter Windows 11 bauen
+
+Die Ordner `Abstrakt` und `src` müssen nebeneinander liegen. Führe im Hauptverzeichnis in PowerShell folgenden Befehl aus.
+
+```powershell
+.\Abstrakt\Erstellen.cmd
+```
+
+Das Skript verwendet .NET Framework, WPF und Windows-Metadaten. In `Abstrakt\bin` entstehen die portable EXE, der Bildschirmschoner als SCR und das Setup. Zum Ausprobieren genügt `Lichtspielhaus-Abstrakt.exe`.
+
+## Tests
+
+```powershell
+Set-Location .\Abstrakt
+.\Erstellen.cmd test
+.\bin\Test.exe
+.\bin\Lichtspielhaus-Abstrakt-Setup.exe /test
+```
+
+Die WPF-Tests erzeugen Bilder und Projekte unter `bin`. Der Setup-Test prüft die eingebettete SCR in einem temporären Ordner. Mit `.\bin\Test.exe "Fotoordner" lang` läuft die vollständige Generalprobe mit mindestens zehn lesbaren Fotos. `.\bin\Test.exe --bestand` liest die vorhandene Galerie und die lokalen Profile zur Prüfung.
+
+## Quellcode
+
+- `Abstrakt/Edition.cs` enthält Versionsnummer und Namen für Editor und Setup.
+- `src/` enthält den gemeinsamen Code aus Lichtspielhaus 0.9.4 – A New Team. Dessen Oberfläche und Projekte sind eigenständig. Nur der Build von abstrakt setzt `ABSTRAKT` für zusätzliche XML-Einstellungen im gemeinsamen Profiltyp.
+- Persönliche Fotos, Testausgaben und Binärdateien bleiben lokal.

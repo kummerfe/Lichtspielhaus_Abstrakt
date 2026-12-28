@@ -4,11 +4,6 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Xml;
 using System.Xml.Serialization;
-using System.Reflection;
-[assembly:AssemblyTitle("Lichtspielhaus abstrakt")]
-[assembly:AssemblyProduct("Lichtspielhaus abstrakt")]
-[assembly:AssemblyVersion("0.1.2.0")]
-[assembly:AssemblyFileVersion("0.1.2.0")]
 
 namespace Lichtspielhaus {
  public class Ausschnitt {
@@ -112,7 +107,7 @@ namespace Lichtspielhaus {
             }catch(XmlException){}
             if(alt)File.Copy(path,path+".0.1.1.bak");
         }
-        Version="0.1.2";
+        Version=Edition.Nummer;
         string dir=Path.GetDirectoryName(Path.GetFullPath(path));Directory.CreateDirectory(dir);
         string tmp=Path.Combine(dir,Guid.NewGuid().ToString("N")+".tmp");
         try{
