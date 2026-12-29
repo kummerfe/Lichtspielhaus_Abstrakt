@@ -13,7 +13,7 @@ namespace Lichtspielhaus {
  internal sealed class Aufteilung {
     public readonly Rect[] Fotos;
     public Rect Tafel=Rect.Empty;
-    readonly Rect bildraum;
+    internal readonly Rect bildraum;
     readonly Form form;
     readonly double spalt;
     readonly int[] ordnung;
@@ -67,7 +67,7 @@ namespace Lichtspielhaus {
         }
     }
  }
- internal class Tafel : FrameworkElement {
+ internal partial class Tafel : FrameworkElement {
     public readonly Ansicht Inhalt;
     readonly Aufteilung plan;
     public Rect[] Rahmen{get{return plan.Fotos;}}
@@ -88,7 +88,7 @@ namespace Lichtspielhaus {
     readonly Blick[] kamera;
     internal string Kameraname{
         get{
-            if(!bewegt)return "";
+            if(!bewegt||collage!=null)return "";
             var blick=kamera.FirstOrDefault(b=>b!=null);
             return blick==null?"Still":Filmstil.Kameras[Galerie.Max(blick.Bewegung.Typ,0,6)];
         }
@@ -104,14 +104,15 @@ namespace Lichtspielhaus {
     BitmapSource[] masken;
     DrawingGroup muster,alt;
     int nummer=-1;
-    public Tafel(Ansicht v,double w,double h,bool anim,double dauer){
+    public Tafel(Ansicht v,double w,double h,bool anim,double dauer,Tafel vorgaenger=null){
         Inhalt=v;Width=w;Height=h;feld=new Rect(0,0,w,h);bewegt=anim;
         var s=v.S;
         grund=s.Stil==1?new SolidColorBrush(Galerie.Ton(s.Rahmenfarbe)):s.Stil>=2?Brushes.FloralWhite:Brushes.Black;
         plan=new Aufteilung(w,h,v.Fotos.Length,s,v.Originale);
         if(v.Fotos.Length>0)leitmotiv=v.Infos[0]??(s.Stil>=2?Analyse.Pruefen(v.Originale[0],false):null);
         kamera=new Blick[v.Fotos.Length];
-        if(anim){
+        if(anim&&s.Animation>0&&v.Fotos.Length>0)CollageStart(vorgaenger);
+        else if(anim){
             var o=s.Vorlage==null?new Optionen():s.Vorlage.Kopie<Optionen>(s.Profil);
             o.Modus=5;o.Einpassen=s.Ganz?1:0;o.Bewegung=true;o.Tempo=s.Tempo;o.Zoom=s.Zoom;o.Schwenk=s.Schwenk;
             o.Film.Gesichter=s.Gesichter;o.Film.Motive=s.Motive;
@@ -131,11 +132,11 @@ namespace Lichtspielhaus {
     }
     internal int WechselVon(Tafel quelle,double dauer,int index,int letzter,bool szene=false){
         var s=Inhalt.S;
-        if(quelle==null||Inhalt.Fotos.Length==0)return letzter;
+        if(fortsetzung||quelle==null||Inhalt.Fotos.Length==0)return letzter;
         bool getrennt=szene&&s.Szenenwechsel>=0;
         effekt=getrennt?s.Szenenwechsel:s.Wechsel;
         int zehntel=getrennt?s.Szeneneffektzeit:s.Effektzeit;
-        if(!szene&&s.Bilder.Take(Rahmen.Length).Any(a=>a.Uebergang>=0)){
+        if(collage==null&&!szene&&s.Bilder.Take(Rahmen.Length).Any(a=>a.Uebergang>=0)){
             feldzeit=new double[Rahmen.Length];
             for(int i=0;i<feldzeit.Length;i++){
                 var a=s.Bilder[i];
@@ -159,7 +160,7 @@ namespace Lichtspielhaus {
         ausklang=Math.Max(ausklang,uebergang);
         return effekt;
     }
-    public bool Laeuft{get{return vorher!=null||bewegt&&(Inhalt.S.Dynamisch||kamera.Any(k=>k!=null));}}
+    public bool Laeuft{get{return vorher!=null||collage!=null||bewegt&&(Inhalt.S.Dynamisch||kamera.Any(k=>k!=null));}}
     public bool Lebt{get{return !Schmuck.IsEmpty&&Inhalt.S.Lebt;}}
     internal bool MusterAktiv(double t){
         if(!Lebt)return false;
@@ -168,7 +169,8 @@ namespace Lichtspielhaus {
     }
     public void Zeit(double t){
         zeit=t;
-        if(bewegt&&Inhalt.S.Dynamisch)plan.Zeit(t);
+        if(collage!=null)collage.Zeit(t);
+        else if(bewegt&&Inhalt.S.Dynamisch)plan.Zeit(t);
         if(t>=ausklang){vorher=null;masken=null;}
         InvalidateVisual();
     }
@@ -203,6 +205,11 @@ namespace Lichtspielhaus {
     }
     void SzeneZeichnen(DrawingContext d,double p=1){
         d.DrawRectangle(grund,null,feld);
+        if(collage!=null){
+            collage.Zeichnen(d);
+            if(!Schmuck.IsEmpty)Farbe(d);
+            return;
+        }
         if(!Schmuck.IsEmpty)Farbe(d);
         for(int i=0;i<Rahmen.Length;i++){
             Rect r=Rahmen[i];bool gast=Gast!=null&&i==Ziel;
@@ -395,7 +402,7 @@ namespace Lichtspielhaus {
     public void Standbild(){spielzeit.Stop();Uhrzeit();}
     public void Anzeige(Ansicht v,bool anim,bool weich,double sec,bool szenenwechsel=false){
         var old=Jetzt;
-        Jetzt=new Tafel(v,W,H,anim,sec);Oben.S=v.S;Oben.Foto=v.Originale.FirstOrDefault();Oben.Schmuck=Jetzt.Schmuck;
+        Jetzt=new Tafel(v,W,H,anim,sec,szenenwechsel?null:old);Oben.S=v.S;Oben.Foto=v.Originale.FirstOrDefault();Oben.Schmuck=Jetzt.Schmuck;
         // Bei kurzen Fotointervallen läuft die Musteruhr über den Bildwechsel hinweg.
         if(weich&&anim&&!szenenwechsel&&old!=null&&old.Lebt&&Jetzt.Lebt)
             Jetzt.MusterOffset=old.MusterOffset+spielzeit.Elapsed.TotalSeconds;

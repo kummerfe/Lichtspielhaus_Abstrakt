@@ -151,6 +151,7 @@ namespace Lichtspielhaus {
         await Task.Delay(130);Kontext(Mitte(e.stage.Oben.Text),"Text");Klick("Gold");Check(v.S.Textfarbe=="#F6BD78","Textfarbe");
         Klick("Zurück zur Gestaltung");Klick("Bewegung");FotoAusgabe("Bewegung");Klick("Zurück zur Gestaltung");
         Geometrie(v);Filme(v);
+        await Animationstests(v);
         Klick("Nachklang Classic");
         v.S.Text="";v.S.Muster=2;v.S.Dynamisch=true;v.S.Minimum=1;v.S.Anzahl=1;
         await e.Aktiviere(true);

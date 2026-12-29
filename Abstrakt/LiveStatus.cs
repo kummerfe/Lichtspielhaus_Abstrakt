@@ -38,7 +38,7 @@ namespace Lichtspielhaus {
         double dauer=lauf?takt.Ende-takt.Beginn:s.Unbegrenzt?double.PositiveInfinity:s.Dauer;
         int nr=lauf?spielIndex:P.Aktiv;
         string layout=v.Fotos.Length==1?"Einzelbild":v.Fotos.Length==2?"Duo":v.Fotos.Length==3?"Trio":v.Fotos.Length+" Fotos";
-        string animation=s.Dynamisch?"Dynamisch":"";
+        string animation=s.Animation>0?Collagen.Name(s):s.Dynamisch?"Dynamisch":"";
         string kamera=stage.Jetzt.Kameraname;
         if(kamera=="")kamera=s.Bilder.Take(v.Fotos.Length).Any(a=>a.Kamera!=-1)?"Je Foto":s.Bewegung?Kameras[s.Kamera]:"Still";
         bool zurSzene=lauf?takt.SzeneFaellig:s.Fotozeit==0||s.Fotozeit>=dauer;
@@ -48,6 +48,7 @@ namespace Lichtspielhaus {
             effekt=ziel.Szenenwechsel>=0?ziel.Szenenwechsel:ziel.Wechsel;
         }
         string uebergang=lauf&&zurSzene&&takt.Letzte?"Ende":Uebergaenge[effekt];
+        if(s.Animation>0&&s.Originalablauf&&!zurSzene)uebergang="Originalablauf";
         string bild=String.Join("   ·   ",new[]{animation,stile[s.Stil],layout,kamera,uebergang}.Where(t=>t!=""));
         ZeigeStand("LiveBild",bild);
         double foto=lauf?takt.Fototermin-spiel.Jetzt:s.Fotozeit>0?s.Fotozeit:double.PositiveInfinity;

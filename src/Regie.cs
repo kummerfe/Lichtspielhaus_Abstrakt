@@ -54,7 +54,17 @@ namespace Lichtspielhaus {
             a.Width+(b.Width-a.Width)*x,a.Height+(b.Height-a.Height)*x);
     }
     internal Rect Sichtbar(double t){return Sichtbar(t,Feld);}
+#if ABSTRAKT
+    internal Ausschnitt Ausschnitt;
     internal Rect Sichtbar(double t,Rect r){
+        if(Ausschnitt==null)return Kamerabild(t,r);
+        if(Ausschnitt.Kamera==0)return Tafel.AusschnittBild(Foto.Bild,r,Ausschnitt,ganz);
+        return Collagen.Ausschnitt(Kamerabild(t,r),r,Ausschnitt);
+    }
+    Rect Kamerabild(double t,Rect r){
+#else
+    internal Rect Sichtbar(double t,Rect r){
+#endif
         if(Bewegung.Typ>=0){var neu=Bewegung.Kino(Foto,r,t,ganz);
             if(zuvor!=null&&t-seit<.75)return Mix(zuvor.Kino(Foto,r,t,vorherGanz),neu,Weich((t-seit)/.75));
             zuvor=null;return neu;
@@ -80,7 +90,7 @@ namespace Lichtspielhaus {
         return new Rect(x-w*.5,y-h*.5,w,h);
     }
  }
- internal sealed class Regie:FrameworkElement {
+ internal sealed partial class Regie:FrameworkElement {
     internal readonly Studio Pro;
     internal readonly Filmregie09 Film09;
     readonly Optionen opt;

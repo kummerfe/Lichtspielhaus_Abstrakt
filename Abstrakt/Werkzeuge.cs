@@ -151,7 +151,7 @@ namespace Lichtspielhaus {
             Titel("Gestaltung");
             Zeile("Profil","\uE77B",()=>Seite(5));
             if(!string.IsNullOrEmpty(s.Profil)){var name=T(s.Profil,13,"Mint");name.TextWrapping=TextWrapping.NoWrap;name.TextTrimming=TextTrimming.CharacterEllipsis;Add(Ecke,name,28,0,0,4);}
-            Layouts();Stile();Linie();
+            Layouts();Zeile("Animationen","\uE8B6",()=>Seite(12));Stile();Linie();
             Zeile("Bewegung","\uE768",()=>Seite(7));
             Zeile("Uhr & Text","\uE823",()=>Seite(1));
             Zeile("Szenen  ·  "+P.Szenen.Count,"\uE8B6",SzenenOeffnen);
@@ -164,6 +164,7 @@ namespace Lichtspielhaus {
         else if(seite==9)RahmenWerkzeug(s);
         else if(seite==10&&s.Stil>=2)NachklangWerkzeug(s);
         else if(seite==11){Titel("Text");SchriftWerkzeug(s);}
+        else if(seite==12)Animationswahl(s);
         else if(seite==1){
             Titel("Uhr & Text");Label("Uhr");
             string[] arten={"Aus","Digital","Elegance","Minimal","Station"};

@@ -70,6 +70,7 @@ namespace Lichtspielhaus {
         bool szenenwechsel=eintritt&&plan.Szenen.Count>1;
         double dauer=Zeiten.Termin-jetzt;
         foreach(var b in ziele)b.Anzeige(v,true,weich,dauer,szenenwechsel);
+        if(ziele[0].Jetzt.OriginalIntervall>0)Zeiten.Foto(Jetzt,ziele[0].Jetzt.OriginalIntervall);
         if(Ausgabe!=null)Ausgabe(v,Zeiten.Index);
         if(Aktiv)Planen();
     }
@@ -87,7 +88,9 @@ namespace Lichtspielhaus {
         if(naechste==null){
             bool neu=Zeiten.SzeneFaellig;
             var sz=plan.Szenen[neu?Zeiten.Naechste:Zeiten.Index];
-            naechste=bilder.Folge(sz,neu&&Zeiten.ErsteRunde,ziele[0].Bild,kante,lauf.Token);
+            var tafel=ziele[0].Jetzt;
+            naechste=!neu&&tafel.OriginalIntervall>0?tafel.OriginalFolge(bilder,kante,lauf.Token)
+                :bilder.Folge(sz,neu&&Zeiten.ErsteRunde,ziele[0].Bild,kante,lauf.Token);
         }
         Wecker(Zeiten.Termin-Jetzt);
     }

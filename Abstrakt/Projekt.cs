@@ -42,6 +42,7 @@ namespace Lichtspielhaus {
         return s;
     }
     public void Normal(){
+        if(Animation<0||Animation>Collagen.Namen.Length)Animation=0;
         Anzahl=Galerie.Max(Anzahl,1,Limit);Stil=Galerie.Max(Stil,0,3);Uhr=Galerie.Max(Uhr,0,4);
         Minimum=Galerie.Max(Minimum,1,Anzahl);Kamera=Galerie.Max(Kamera,0,7);Tempo=Galerie.Max(Tempo,1,3);
         Zoom=Galerie.Max(Zoom,0,200);Schwenk=Galerie.Max(Schwenk,0,200);Abstand=Galerie.Max(Abstand,0,24);

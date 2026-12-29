@@ -77,7 +77,14 @@ namespace Lichtspielhaus {
     readonly bool drehen,spiegeln,kippen;
     readonly double[] spalten=new double[3],zeilen=new double[9];
     readonly double[] x=new double[4],y=new double[4];
+#if ABSTRAKT
+    // Die zehnte Kachel teilt die letzte Zelle. Auch bei einer kleineren
+    // Besetzung bleibt ihre zusammengeklappte Kante für den Übergang erhalten.
+    readonly Rect[] feld=new Rect[10];
+    double teilung;
+#else
     readonly Rect[] feld=new Rect[9];
+#endif
     internal Raster(double w,double h,double abstand,double versatz,int bewegung){
         drehen=w<h;breite=drehen?h:w;hoehe=drehen?w:h;
         spalt=abstand;phase=versatz;staerke=bewegung*.00235;
@@ -85,6 +92,9 @@ namespace Lichtspielhaus {
     }
     internal void Planen(List<Foto> fotos){
         int n=fotos.Count;
+#if ABSTRAKT
+        teilung=n==10?Math.Max(.34,Math.Min(.66,1/(1+Math.Pow(fotos[8].Ratio/fotos[9].Ratio,drehen?-.5:.5)))):1;
+#endif
         for(int s=0;s<3;s++){
             int m=0;double sum=0;
             for(int j=0;j<3;j++){
@@ -92,6 +102,9 @@ namespace Lichtspielhaus {
                 if(i<n){
                     double ratio=drehen?1.0/fotos[i].Ratio:fotos[i].Ratio;
                     anteil=Math.Pow(Math.Max(.48,Math.Min(2.2,ratio)),-.52);
+#if ABSTRAKT
+                    if(i==8&&n==10)anteil*=1.8;
+#endif
                     m++;sum+=anteil;
                 }
                 zeilen[s*3+j]=anteil;
@@ -122,6 +135,20 @@ namespace Lichtspielhaus {
                 feld[Platz[s,j]]=drehen?new Rect(oben,links,h,b):new Rect(links,oben,b,h);
             }
         }
+#if ABSTRAKT
+        Rect r=feld[8];
+        double p=teilung==1?1:Math.Max(.26,Math.Min(.74,teilung*Bewegung(12,t)));
+        double schnitt=kippen?1-p:p;
+        if(drehen){
+            double x0=r.X+r.Width*schnitt;
+            feld[8]=new Rect(kippen?x0:r.X,r.Y,r.Width*p,r.Height);
+            feld[9]=new Rect(kippen?r.X:x0,r.Y,r.Width*(1-p),r.Height);
+        }else{
+            double y0=r.Y+r.Height*schnitt;
+            feld[8]=new Rect(r.X,kippen?y0:r.Y,r.Width,r.Height*p);
+            feld[9]=new Rect(r.X,kippen?r.Y:y0,r.Width,r.Height*(1-p));
+        }
+#endif
         return feld;
     }
     internal Rect MitAbstand(Rect r){

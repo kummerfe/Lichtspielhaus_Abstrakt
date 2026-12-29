@@ -72,6 +72,7 @@ namespace Lichtspielhaus {
             }
         }
         Option("Ganzes Foto einpassen",s.Ganz,v=>P.Szene.Ganz=v);
+        Zeile("Animationen","\uE8B6",()=>Seite(12));
         Linie();Zeile("Rahmen & Abstand","\uE8A7",()=>Seite(9));
         if(s.Stil>=2)Zeile("Nachklang","\uE790",()=>Seite(10));
         Add(Ecke,Knopf("Neu mischen","\uE8B1",()=>{bilder.Neustart();Weiter();}),0,10);

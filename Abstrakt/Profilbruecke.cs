@@ -11,6 +11,8 @@ namespace Lichtspielhaus {
  // 0.9.4 ignoriert diesen XML-Abschnitt. Nur Gestaltungswerte, keine Fotos,
  // Quellen oder weiteren Profile. Auch bei einer Kopie bleibt das XML flach.
  public sealed class Profilzusatz {
+    public int Animation;
+    public bool Originalablauf;
     public bool Unbegrenzt;
     public int Fotozeit, Szenenwechsel=-1, Szeneneffektzeit;
     public int[] Feldwechsel, Feldzeit;
@@ -29,6 +31,7 @@ namespace Lichtspielhaus {
     }
     internal static Profilzusatz Aus(Szene s){
         return new Profilzusatz{
+            Animation=s.Animation,Originalablauf=s.Originalablauf,
             Unbegrenzt=s.Unbegrenzt,Fotozeit=s.Fotozeit,Szenenwechsel=s.Szenenwechsel,Szeneneffektzeit=s.Szeneneffektzeit,
             Feldwechsel=s.Bilder.Select(a=>a.Uebergang).ToArray(),Feldzeit=s.Bilder.Select(a=>a.Zehntel).ToArray(),
             Anzahl=s.Anzahl,Minimum=s.Minimum,Dynamisch=s.Dynamisch,Dauer=s.Dauer,Abstand=s.Abstand,
@@ -40,6 +43,7 @@ namespace Lichtspielhaus {
         };
     }
     internal void Anwenden(Szene s){
+        s.Animation=Animation;s.Originalablauf=Originalablauf;
         s.Unbegrenzt=Unbegrenzt;s.Fotozeit=Fotozeit;s.Szenenwechsel=Szenenwechsel;s.Szeneneffektzeit=Szeneneffektzeit;
         for(int i=0;i<s.Bilder.Length;i++){
             s.Bilder[i].Uebergang=Feldwechsel!=null&&i<Feldwechsel.Length?Feldwechsel[i]:-1;
@@ -161,6 +165,8 @@ namespace Lichtspielhaus {
         s.Rahmen=(int)Math.Round(v.Galerie.Breite/4.8);
         s.Rahmenfarbe=v.Galerie.Rahmen==2?"#000000":v.Galerie.Untergrund==2?v.Galerie.Farbe:"#FFFAF0";
         Bewegung(s,v);Aufschrift(s,v);
+        s.Animation=Array.IndexOf(Collagen.Namen,v.Name)+1;
+        s.Originalablauf=s.Animation>0;
         s.Unbegrenzt=false;s.Fotozeit=0;s.Szenenwechsel=-1;s.Szeneneffektzeit=0;
         foreach(var a in s.Bilder){a.Kamera=-1;a.Uebergang=-1;a.Zehntel=0;}
         if(v.Abstrakt!=null)v.Abstrakt.Anwenden(s);

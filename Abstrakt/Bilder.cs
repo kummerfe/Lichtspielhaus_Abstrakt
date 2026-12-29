@@ -146,7 +146,7 @@ namespace Lichtspielhaus {
     }
  }
 
- internal class Bilder {
+ internal partial class Bilder {
     public readonly Sammlung Quelle;
     public bool Zufall;
     readonly Quelle mini=new Quelle(new Optionen(),0),gross=new Quelle(new Optionen(),0);
@@ -207,6 +207,7 @@ namespace Lichtspielhaus {
     }
  }
  internal class Ansicht {
+    internal CollagenSchritt Schritt;
     public Szene S;
     public BitmapSource[] Fotos;
     internal Inhalt[] Infos;
