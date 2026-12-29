@@ -381,11 +381,11 @@ namespace Lichtspielhaus {
     }
     public void Uhrzeit(){tick.Stop();if(IsLoaded)Takt();}
     public void Standbild(){spielzeit.Stop();Uhrzeit();}
-    public void Anzeige(Ansicht v,bool anim,bool weich,double sec,bool szenenwechsel=false){
+    public void Anzeige(Ansicht v,bool anim,bool weich,double sec,bool szenenwechsel=false,bool fotowechsel=true){
         var old=Jetzt;
         Jetzt=new Tafel(v,W,H,anim,sec,szenenwechsel?null:old);Oben.S=v.S;Oben.Foto=v.Originale.FirstOrDefault();Oben.Schmuck=Jetzt.Schmuck;
         // Bei kurzen Fotointervallen läuft die Musteruhr über den Bildwechsel hinweg.
-        if(weich&&old!=null&&!szenenwechsel)Jetzt.MusterVon(old,spielzeit.Elapsed.TotalSeconds);
+        if(weich&&old!=null&&!szenenwechsel)Jetzt.MusterVon(old,spielzeit.Elapsed.TotalSeconds,fotowechsel);
         Oben.HellerGrund=Jetzt.HellerGrund;
         if(weich)voriger=Jetzt.WechselVon(old,sec,++index,voriger,szenenwechsel);
         if(old!=null)Feld.Children.Remove(old);

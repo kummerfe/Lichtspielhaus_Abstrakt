@@ -209,11 +209,12 @@ namespace Lichtspielhaus {
         if(!original)regie.Zeit(.56);
     }
     internal async Task<Ansicht> Folge(Ansicht v,Bilder bilder,int kante,CancellationToken token){
-        if(regie.Film09!=null){
+        if(regie.Film09!=null||v.S.Anzahl==1){
             // Die Filmregie wählt ihre Abschnitte selbst. Die Galerieauswahl
             // respektiert dabei das Limit der Szene, auch bei Fotowänden.
+            // Bei einem Platz kann die klassische Collage nichts nachfüllen.
             var weiter=await bilder.Folge(v.S,false,v,kante,token);
-            weiter.Schritt=new CollagenSchritt();
+            weiter.Schritt=new CollagenSchritt{Daten=regie.Pro==null?null:CollagenSchritt.Kopie(regie.Pro.Naechste)};
             return weiter;
         }
         var job=regie.Pro==null?null:CollagenSchritt.Kopie(regie.Pro.Naechste);
@@ -284,7 +285,7 @@ namespace Lichtspielhaus {
             // Ein eigener Streifen schützt die Uhr auch während Vollbild- und
             // Fotowandfahrten. Die zusätzliche Kachel zählt zum Fotolimit.
             bool quer=r.Width>=r.Height;
-            double g=Math.Max(2,Math.Min(r.Width,r.Height)*Inhalt.S.Abstand/720);
+            double g=Math.Min(Math.Min(r.Width,r.Height)*.12,Math.Max(2,Math.Min(r.Width,r.Height)*Inhalt.S.Abstand/720));
             double anteil=Inhalt.S.Anzahl<=3?.36:.268;
             double w=r.Width,h=r.Height;
             if(quer){

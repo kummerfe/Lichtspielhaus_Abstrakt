@@ -43,6 +43,7 @@ namespace Lichtspielhaus {
     }
     public void Normal(){
         if(Animation<0||Animation>Collagen.Namen.Length)Animation=0;
+        Sperren&=Lotterie.Alle;Zufallszeit=Galerie.Max(Zufallszeit,1,3599999);
         Anzahl=Galerie.Max(Anzahl,1,Limit);Stil=Galerie.Max(Stil,0,3);Uhr=Galerie.Max(Uhr,0,4);
         Minimum=Galerie.Max(Minimum,1,Anzahl);Kamera=Galerie.Max(Kamera,0,7);Tempo=Galerie.Max(Tempo,1,3);
         Zoom=Galerie.Max(Zoom,0,200);Schwenk=Galerie.Max(Schwenk,0,200);Abstand=Galerie.Max(Abstand,0,24);
@@ -111,15 +112,20 @@ namespace Lichtspielhaus {
     }
     public void Speichern(string path){
         Normal();
-        // Die Zieldatei kann auch nach einem Projektimport noch von 0.1.1 stammen.
-        if(File.Exists(path)&&!File.Exists(path+".0.1.1.bak")){
-            bool alt=false;
+        // Die Zieldatei kann nach einem Projektimport aus einer anderen Version stammen.
+        if(File.Exists(path)){
+            string sicherung=null;
             try{
                 using(var r=XmlReader.Create(path,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=32000000})){
-                    r.MoveToContent();alt=r.LocalName=="Projekt"&&string.IsNullOrEmpty(r.GetAttribute("Version"));
+                    r.MoveToContent();
+                    if(r.LocalName=="Projekt"){
+                        var version=r.GetAttribute("Version");
+                        if(string.IsNullOrEmpty(version))sicherung=path+".0.1.1.bak";
+                        else if(version=="0.1.2")sicherung=path+".0.1.2.bak";
+                    }
                 }
             }catch(XmlException){}
-            if(alt)File.Copy(path,path+".0.1.1.bak");
+            if(sicherung!=null&&!File.Exists(sicherung))File.Copy(path,sicherung);
         }
         Version=Edition.Nummer;
         string dir=Path.GetDirectoryName(Path.GetFullPath(path));Directory.CreateDirectory(dir);

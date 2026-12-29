@@ -155,6 +155,7 @@ namespace Lichtspielhaus {
             Layouts();Zeile("Animationen","\uE8B6",()=>Seite(12));Stile();Linie();
             Zeile("Bewegung","\uE768",()=>Seite(7));
             Zeile("Uhr & Text","\uE823",()=>Seite(1));
+            Zeile("Überrasche mich","\uE8B1",()=>Seite(13));
             Zeile("Szenen  ·  "+P.Szenen.Count,"\uE8B6",SzenenOeffnen);
             Zeile("Meine Fotos","\uEB9F",()=>{Seite(4);szeneLeiste=false;start=0;Streifen();});
             Notiz("Klicke in der Vorschau auf ein Foto, die Uhr oder eine Fläche, um sie zu gestalten.");
@@ -167,6 +168,7 @@ namespace Lichtspielhaus {
         else if(seite==11){Titel("Text");SchriftWerkzeug(s);}
         else if(seite==14&&s.Stil>=2)Farbwerkzeug(s);
         else if(seite==12)Animationswahl(s);
+        else if(seite==13)Zufallswahl();
         else if(seite==1){
             Titel("Uhr & Text");Label("Uhr");
             string[] arten={"Aus","Digital","Elegance","Minimal","Station"};

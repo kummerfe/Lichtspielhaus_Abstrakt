@@ -11,24 +11,38 @@ namespace Lichtspielhaus {
  internal sealed class Zeitplan {
     readonly Projekt plan;
     readonly bool probe;
+    readonly double[] restLos;
     int aufrufe;
     internal int Index {get;private set;}
     internal double Beginn {get;private set;}
     internal double Ende {get;private set;}
     internal double Fototermin {get;private set;}
+    internal double Lostermin {get;private set;}
     internal int Naechste {get{return (Index+1)%plan.Szenen.Count;}}
     internal bool Letzte {get{return probe?aufrufe>=6:!plan.Wiederholen&&Naechste==0;}}
     internal bool ErsteRunde {get{return aufrufe<plan.Szenen.Count;}}
-    internal bool SzeneFaellig {get{return Ende<=Fototermin;}}
-    internal double Termin {get{return Math.Min(Ende,Fototermin);}}
-    internal Zeitplan(Projekt p,bool test){plan=p;probe=test;Index=p.Aktiv;}
+    internal bool SzeneFaellig {get{return Ende<=Math.Min(Fototermin,Lostermin);}}
+    internal bool FotoFaellig {get{return !SzeneFaellig&&Fototermin<=Lostermin+.01;}}
+    internal bool LosFaellig {get{return !SzeneFaellig&&Lostermin<=Fototermin+.01;}}
+    internal double Termin {get{return Math.Min(Ende,Math.Min(Fototermin,Lostermin));}}
+    internal Zeitplan(Projekt p,bool test){
+        plan=p;probe=test;Index=p.Aktiv;
+        restLos=p.Szenen.Select(s=>!probe&&Lotterie.Aktiv(s)?(double)s.Zufallszeit:double.PositiveInfinity).ToArray();
+    }
     internal void Eintritt(double jetzt){
-        if(aufrufe>0)Index=Naechste;
+        if(aufrufe>0){
+            // Bei kurzen Szenen läuft der Rest des Zufallsintervalls in der nächsten Runde ab.
+            if(!double.IsInfinity(Lostermin))restLos[Index]=Math.Max(0,Lostermin-Ende);
+            Index=Naechste;
+        }
         aufrufe++;Beginn=jetzt;
         var s=plan.Szenen[Index];
         Ende=probe?jetzt+20.0/6:s.Unbegrenzt?double.PositiveInfinity:jetzt+s.Dauer;
+        Lostermin=jetzt+restLos[Index];
         Foto(jetzt,0);
     }
+    internal void Los(double jetzt){Lostermin=jetzt+plan.Szenen[Index].Zufallszeit;}
+    internal void Abgelaufen(){Fototermin=Lostermin=double.PositiveInfinity;}
     internal void Foto(double jetzt,double original){
         double takt=original>0?original:plan.Szenen[Index].Fotozeit;
         Fototermin=probe||takt<=0?double.PositiveInfinity:jetzt+takt;
@@ -41,6 +55,7 @@ namespace Lichtspielhaus {
     readonly Bilder bilder;
     readonly List<Buehne> ziele;
     readonly Stopwatch uhr=new Stopwatch();
+    readonly Random zufall=new Random(Guid.NewGuid().GetHashCode());
     CancellationTokenSource lauf=new CancellationTokenSource();
     Task<Ansicht> naechste;
     Projekt plan;
@@ -65,12 +80,21 @@ namespace Lichtspielhaus {
     }
     void Zeige(Ansicht v,bool eintritt,bool weich){
         double jetzt=Jetzt;
+        bool los=!eintritt&&Zeiten.LosFaellig, foto=eintritt||Zeiten.FotoFaellig;
+        bool original=ziele[0].Jetzt!=null&&ziele[0].Jetzt.OriginalIntervall>0;
         if(eintritt)Zeiten.Eintritt(jetzt);
-        else Zeiten.Foto(jetzt,0);
+        else{
+            if(los){
+                Zeiten.Los(jetzt);
+                // Nur der interne Wiedergabeplan merkt sich die neue Variante.
+                plan.Szenen[Zeiten.Index]=v.S.Kopie();
+            }
+            if(foto||original&&!v.S.Originalablauf)Zeiten.Foto(jetzt,0);
+        }
         bool szenenwechsel=eintritt&&plan.Szenen.Count>1;
         double dauer=Zeiten.Termin-jetzt;
-        foreach(var b in ziele)b.Anzeige(v,true,weich,dauer,szenenwechsel);
-        if(ziele[0].Jetzt.OriginalIntervall>0)Zeiten.Foto(Jetzt,ziele[0].Jetzt.OriginalIntervall);
+        foreach(var b in ziele)b.Anzeige(v,true,weich,dauer,szenenwechsel,foto);
+        if(ziele[0].Jetzt.OriginalIntervall>0&&(foto||!original))Zeiten.Foto(Jetzt,ziele[0].Jetzt.OriginalIntervall);
         if(Ausgabe!=null)Ausgabe(v,Zeiten.Index);
         if(Aktiv)Planen();
     }
@@ -89,8 +113,14 @@ namespace Lichtspielhaus {
             bool neu=Zeiten.SzeneFaellig;
             var sz=plan.Szenen[neu?Zeiten.Naechste:Zeiten.Index];
             var tafel=ziele[0].Jetzt;
-            naechste=!neu&&tafel.OriginalIntervall>0?tafel.OriginalFolge(bilder,kante,lauf.Token)
-                :bilder.Folge(sz,neu&&Zeiten.ErsteRunde,ziele[0].Bild,kante,lauf.Token);
+            if(Zeiten.LosFaellig){
+                var los=Lotterie.Los(tafel.Inhalt.S,bilder.Quelle.Fotos.Count,zufall);
+                if(!Zeiten.FotoFaellig&&los.Anzahl==tafel.Inhalt.S.Anzahl){
+                    // Eine neue Gestaltung allein bewegt den Fotozeiger nicht.
+                    var v=tafel.Inhalt.Kopie();v.S=los;naechste=Task.FromResult(v);
+                }else naechste=bilder.Folge(los,!Zeiten.FotoFaellig,tafel.Inhalt,kante,lauf.Token);
+            }else naechste=!neu&&tafel.OriginalIntervall>0?tafel.OriginalFolge(bilder,kante,lauf.Token)
+                :bilder.Folge(sz,neu&&Zeiten.ErsteRunde,tafel.Inhalt,kante,lauf.Token);
         }
         Wecker(Zeiten.Termin-Jetzt);
     }
@@ -111,7 +141,7 @@ namespace Lichtspielhaus {
             if(token.IsCancellationRequested)return;
             naechste=null;
             // Ein langsames Laufwerk darf die Szene nicht um einen Fototakt verlängern.
-            if(!Zeiten.SzeneFaellig&&Jetzt>=Zeiten.Ende){Zeiten.Foto(Jetzt,0);Planen();return;}
+            if(!Zeiten.SzeneFaellig&&Jetzt>=Zeiten.Ende){Zeiten.Abgelaufen();Planen();return;}
             Zeige(v,Zeiten.SzeneFaellig,true);
         }catch(OperationCanceledException){}
     }

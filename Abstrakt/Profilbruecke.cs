@@ -11,6 +11,8 @@ namespace Lichtspielhaus {
  // 0.9.4 ignoriert diesen XML-Abschnitt. Nur Gestaltungswerte, keine Fotos,
  // Quellen oder weiteren Profile. Auch bei einer Kopie bleibt das XML flach.
  public sealed class Profilzusatz {
+    public bool ImmerAnders;
+    public int Sperren,Zufallszeit=30;
     public Farbwelt Farbwelt;
     public int Animation;
     public bool Originalablauf;
@@ -33,6 +35,7 @@ namespace Lichtspielhaus {
     }
     internal static Profilzusatz Aus(Szene s){
         return new Profilzusatz{
+            ImmerAnders=s.ImmerAnders,Sperren=s.Sperren,Zufallszeit=s.Zufallszeit,
             Farbwelt=s.Farbwelt.Kopie(),
             Animation=s.Animation,Originalablauf=s.Originalablauf,
             Unbegrenzt=s.Unbegrenzt,Fotozeit=s.Fotozeit,Szenenwechsel=s.Szenenwechsel,Szeneneffektzeit=s.Szeneneffektzeit,
@@ -46,6 +49,7 @@ namespace Lichtspielhaus {
         };
     }
     internal void Anwenden(Szene s){
+        s.ImmerAnders=ImmerAnders;s.Sperren=Sperren;s.Zufallszeit=Zufallszeit;
         s.Farbwelt=Farbwelt==null?new Farbwelt():Farbwelt.Kopie();
         s.Animation=Animation;s.Originalablauf=Originalablauf;
         s.Unbegrenzt=Unbegrenzt;s.Fotozeit=Fotozeit;s.Szenenwechsel=Szenenwechsel;s.Szeneneffektzeit=Szeneneffektzeit;
@@ -83,7 +87,7 @@ namespace Lichtspielhaus {
     }
     internal void Exportziel(string datei){
         string ziel=Path.GetFullPath(datei);
-        if(Vergleich.Equals(ziel,projekt)||Vergleich.Equals(ziel,projekt+".bak")||Vergleich.Equals(ziel,projekt+".0.1.1.bak")||
+        if(Vergleich.Equals(ziel,projekt)||Vergleich.Equals(ziel,projekt+".bak")||Vergleich.Equals(ziel,projekt+".0.1.1.bak")||Vergleich.Equals(ziel,projekt+".0.1.2.bak")||
             new[]{index,original}.Any(p=>Vergleich.Equals(ziel,p)||ziel.StartsWith(Profilablage094.Ordner(p)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)))
             throw new IOException("Bitte exportiere in eine separate Datei außerhalb der Profilordner.");
     }
@@ -172,6 +176,7 @@ namespace Lichtspielhaus {
         s.Animation=Array.IndexOf(Collagen.Namen,v.Name)+1;
         s.Originalablauf=s.Animation>0;
         s.Unbegrenzt=false;s.Fotozeit=0;s.Szenenwechsel=-1;s.Szeneneffektzeit=0;
+        s.ImmerAnders=false;s.Sperren=0;s.Zufallszeit=30;
         foreach(var a in s.Bilder){a.Kamera=-1;a.Uebergang=-1;a.Zehntel=0;}
         if(v.Abstrakt!=null)v.Abstrakt.Anwenden(s);
         v.Abstrakt=null;s.Vorlage=v;

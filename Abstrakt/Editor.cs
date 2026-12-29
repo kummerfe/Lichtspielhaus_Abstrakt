@@ -187,7 +187,7 @@ namespace Lichtspielhaus {
         if(dlg.ShowDialog(W)!=true)return;
         string warn;var p=Projekt.Lesen(dlg.FileName,out warn);if(warn!=""){Fehler(warn);return;}
         if(dirty&&MessageBox.Show(W,"Projekt wechseln und die ungespeicherten Änderungen verwerfen?",W.Title,MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
-        Halt(false);schnell=false;P=p;alt.Clear();neu.Clear();Dirty();Thema();F<CheckBox>("Rekursiv").IsChecked=P.Unterordner;NeuLesen();
+        Halt(false);schnell=false;P=p;letzteAutomatik=null;alt.Clear();neu.Clear();Dirty();Thema();F<CheckBox>("Rekursiv").IsChecked=P.Unterordner;NeuLesen();
     }
     void Dateien(){
         var dlg=new OpenFileDialog{Title="Fotos hinzufügen",Multiselect=true,Filter="Fotos|*.jpg;*.jpeg;*.jpe;*.jfif;*.tiff;*.tif;*.png;*.gif;*.bmp;*.heic;*.heif;*.webp;*.avif"};
@@ -262,7 +262,12 @@ namespace Lichtspielhaus {
     }
     void Halt(bool behalte=true){
         if(spiel==null||!spiel.Aktiv)return;
+        bool los=!vorfuehren&&stage.Bild!=null&&Lotterie.Aktiv(stage.Bild.S);
         spiel.Stop();vorfuehren=false;PlayStatus();
+        if(los){
+            letzteAutomatik=stage.Bild.S.Kopie();
+            NeuZeichnen();if(seite==13)Tools();return;
+        }
         if(behalte&&stage.Bild!=null){
             aktuell=stage.Bild.Kopie();P.Aktiv=spielIndex;P.Szene.Bilder=aktuell.S.Bilder;aktuell.S=P.Szene;
             NeuZeichnen();Tools();if(szeneLeiste)Streifen();
@@ -276,9 +281,8 @@ namespace Lichtspielhaus {
         spiel.Ausgabe=(a,i)=>{spielIndex=i;Live();if(test)Info("Generalprobe   ·   "+P.Szenen[i].Name,1250);};
         spiel.Fertig=delegate{
             vorfuehren=false;
-            if(!test&&stage.Bild!=null){
-                aktuell=stage.Bild.Kopie();P.Aktiv=spielIndex;P.Szene.Bilder=aktuell.S.Bilder;aktuell.S=P.Szene;
-                Tools();if(szeneLeiste)Streifen();
+            if(!test&&stage.Bild!=null&&Lotterie.Aktiv(stage.Bild.S)){
+                letzteAutomatik=stage.Bild.S.Kopie();if(seite==13)Tools();
             }
             NeuZeichnen();PlayStatus();Info(test?"Generalprobe beendet":"Letzte Szene erreicht");
         };

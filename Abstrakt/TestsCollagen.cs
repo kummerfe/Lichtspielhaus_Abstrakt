@@ -57,6 +57,32 @@ namespace Lichtspielhaus {
         }
         Console.WriteLine("OK  Panorama, 1–2 Fotos bei zehn Plätzen, fehlende Datei und "+(40*durchlauf)+" Originalwechsel");
     }
+    static void Vergleich094(Ansicht v,Stil stil,int nr){
+        // Den Originalrenderer mit der unveränderten 0.9.4-Vorlage aufrufen,
+        // danach dieselben Fotos und Startbedingungen an abstrakt übergeben.
+        var o=stil.Kopie<Optionen>(stil.Name);
+        var fotos=v.Originale.Take(o.Maximum).ToList();
+        int seed=unchecked(fotos[0].Name.GetHashCode()+nr*193);
+        var regie=new Regie(o,seed,320,180,false);
+        if(regie.Film09!=null){
+            var film=new Filmszene09{Art=regie.Film09.Naechste(),Leitbild=fotos[0],Gesamt=fotos.Count};
+            film.Bilder.AddRange(fotos);regie.Film09.Beginnen(film,0);
+        }else regie.Beginnen(fotos,o.Intervall(false),0);
+        var s=new Szene{Animation=nr,Originalablauf=true,Anzahl=o.Maximum,Dynamisch=true,Minimum=o.Minimum};
+        for(int i=0;i<fotos.Count;i++)s.Bilder[i].Pfad=fotos[i].Name;
+        var a=new Ansicht(s,fotos.Select(f=>f.Bild).ToArray(),fotos.Select(f=>f.Info).ToArray(),fotos.ToArray());
+        var feld=new Rect(0,0,320,180);
+        var lauf=new Collagenlauf(a,feld);
+        foreach(double t in new[]{.9,2.1}){
+            var alt=new DrawingVisual();var neu=new DrawingVisual();
+            regie.Zeit(t);lauf.Zeit(t);
+            using(var d=alt.RenderOpen()){
+                d.PushClip(new RectangleGeometry(feld));regie.Zeichnen(d);d.Pop();
+            }
+            using(var d=neu.RenderOpen())lauf.Zeichnen(d);
+            Check(Pixel(alt,320,180).SequenceEqual(Pixel(neu,320,180)),"Pixelvergleich mit 0.9.4 · "+stil.Name);
+        }
+    }
     static async Task Animationstests(Ansicht v){
         Rastertest(v);
         await WenigeFotos(v);
@@ -64,6 +90,13 @@ namespace Lichtspielhaus {
         var pfad=Path.Combine(ziel,"Animation.xml");
         for(int i=1;i<=Collagen.Namen.Length;i++){
             string name=Collagen.Namen[i-1];
+            Vergleich094(v,original.First(x=>x.Name==name),i);
+            var einzeln=v.Kopie();einzeln.S.Animation=i;einzeln.S.Originalablauf=true;einzeln.S.Anzahl=1;
+            einzeln=new Ansicht(einzeln.S,new[]{v.Fotos[0]},new[]{v.Infos[0]},new[]{v.Originale[0]});
+            var start=new Tafel(einzeln,320,180,true,10);
+            var wechsel=await start.OriginalFolge(e.bilder,384,CancellationToken.None);
+            Check(wechsel.Fotos.Length==1&&wechsel.Originale[0].Name!=v.Originale[0].Name,name+" mit nur einem Platz");
+            Aufnahme(new Tafel(wechsel,320,180,true,10,start),.7);
             var p=new Projekt();p.Normal();
             Profilbruecke.Anwenden(p,original.First(x=>x.Name==name));
             Check(p.Szene.Animation==i&&p.Szene.Originalablauf,name+" aus 0.9.4");
@@ -111,7 +144,7 @@ namespace Lichtspielhaus {
         Ausblenden();FotoAusgabe("AlleAnimationen");
         Klick("Ohne Animation");Klick("Weniger anzeigen");Klick("Zurück zur Gestaltung");
         Check(e.P.Szene.Animation==0,"Animation beenden");
-        Console.WriteLine("OK  Zehn Originalanimationen, zehn Fotos, vier Stimmungen, Originaltakt, Quer- und Hochformat, Vorschaukarten");
+        Console.WriteLine("OK  Zehn Originalanimationen, Pixelvergleich 0.9.4, zehn Fotos, vier Stimmungen, Originaltakt, Quer- und Hochformat, Vorschaukarten");
     }
  }
 }

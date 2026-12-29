@@ -27,7 +27,7 @@ namespace Lichtspielhaus {
         motiv=Inhalt.S.Muster;
         zielton=Farbsatz.Bestimmen(Inhalt,Rahmen);
     }
-    internal void MusterVon(Tafel quelle,double seitBild){
+    internal void MusterVon(Tafel quelle,double seitBild,bool fotowechsel=true){
         if(quelle==null||quelle.Schmuck.IsEmpty||Schmuck.IsEmpty)return;
         var s=Inhalt.S;
         MusterOffset=quelle.MusterOffset+seitBild;
@@ -37,7 +37,7 @@ namespace Lichtspielhaus {
         }
         // Beim reinen Farbwechsel behalten auch die Wolken, Gebäude und Wellen
         // ihren Ursprung. Hierfür genügt das kleine Analyseobjekt des Leitmotivs.
-        if(s.Farbwelt.MusterBeimBild){
+        if(fotowechsel&&s.Farbwelt.MusterBeimBild){
             motiv=quelle.Motiv%6+1;
         }else if(quelle.Inhalt.S.Muster==s.Muster&&quelle.Inhalt.S.Variante==s.Variante){
             musterfoto=quelle.musterfoto;motiv=quelle.motiv;

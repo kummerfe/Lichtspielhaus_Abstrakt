@@ -62,6 +62,7 @@ namespace Lichtspielhaus {
             if(s.Farbwelt.MusterBeimBild)muster=Math.Min(muster,foto);
             if(!double.IsInfinity(muster))zeile+="   ·   Muster in "+Bis(muster);
         }
+        if(lauf&&takt.Lostermin<takt.Ende)zeile+="   ·   Variante in "+Bis(takt.Lostermin-spiel.Jetzt);
         ZeigeStand("LiveZeit",zeile);
         F<TextBlock>("LiveTechnik").Visibility=P.Technik?Visibility.Visible:Visibility.Collapsed;
         if(P.Technik&&v.Fotos.Length>0)ZeigeStand("LiveTechnik",v.Fotos[0].PixelWidth+" × "+v.Fotos[0].PixelHeight+" px (Vorschau)   ·   "+Schirmplan.Arten[P.Monitor]+"   ·   "+bilder.Quelle.Fotos.Count+" Dateien");

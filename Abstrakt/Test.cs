@@ -91,6 +91,8 @@ namespace Lichtspielhaus {
         p=Projekt.Lesen(datei,out warn);
         Check(warn==""&&p.Version==Edition.Nummer&&p.Szene.UhrX==.88&&p.Szene.UhrY==.34,"Versionswechsel");
         Check(p.Szene.Bilder[0].Pfad=="Küste.jpg"&&p.Szene.Bilder[0].Zoom==2.5,"Bildausschnitt aus 0.1.2");
+        p.Speichern(datei);
+        Check(vorher.SequenceEqual(File.ReadAllBytes(datei+".0.1.2.bak")),"Dauerhafte Sicherung von 0.1.2");
         Console.WriteLine("OK  Wechsel von 0.1.2 auf "+Edition.Bezeichnung+" mit Sicherung");
     }
     static async Task Start(string[] args){
@@ -214,6 +216,7 @@ namespace Lichtspielhaus {
         await Neues(fotos);
         await ZeitTests(fotos);
         await SzenenTests(fotos);
+        await ZufallsTests(fotos);
         var falsch=Path.Combine(ziel,"defekt.xml");File.WriteAllText(falsch,"<leer");
         File.Copy(pfad,falsch+".bak");
         Check(Projekt.Lesen(falsch,out warn).Szenen.Count==2&&warn!="","Rücksicherung");
