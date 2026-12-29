@@ -16,7 +16,7 @@ namespace Lichtspielhaus {
     sealed class Wahlstand { internal int[] Auswahl; internal int Anker; }
     readonly ConditionalWeakTable<Projekt,Wahlstand> wahlverlauf=new ConditionalWeakTable<Projekt,Wahlstand>();
     void NurAktive(){
-        markiert.Clear();markiert.Add(P.Szene);anker=P.Szene;
+        markiert.Clear();anker=P.Szene;if(anker!=null)markiert.Add(anker);
     }
     void AuswahlPruefen(){
         if(!szeneLeiste||!markiert.Contains(P.Szene))NurAktive();
@@ -82,7 +82,7 @@ namespace Lichtspielhaus {
         SzenenOeffnen();
     }
     internal bool SzenenTaste(Key taste,ModifierKeys tasten,bool wiederholt){
-        if(!szeneLeiste||kleinmodus||block||Keyboard.FocusedElement is TextBox)return false;
+        if(P.Szene==null||anprobeProfil!=null||!szeneLeiste||kleinmodus||block||Keyboard.FocusedElement is TextBox)return false;
         if(tasten==ModifierKeys.Control&&taste==Key.A){if(!wiederholt)AlleSzenen();return true;}
         if(tasten==ModifierKeys.None&&taste==Key.Delete){if(!wiederholt)EntferneSzene();return true;}
         return false;
@@ -129,12 +129,16 @@ namespace Lichtspielhaus {
         anker=s[aktiv];SzeneAnzeigen(aktiv);
     }
     void EntferneSzene(){
-        if(block||P.Szenen.Count<=1)return;
+        if(block||P.Szene==null)return;
         Halt(false);AuswahlPruefen();Merken();
         int erste=P.Szenen.FindIndex(markiert.Contains);
         P.Szenen.RemoveAll(markiert.Contains);
-        // Auch Strg+A und Entf lässt eine leere Startszene und alle Quelldateien stehen.
-        if(P.Szenen.Count==0)P.Szenen.Add(new Szene());
+        if(P.Szenen.Count==0){
+            P.Aktiv=0;NurAktive();start=0;voriges.Clear();letzteAutomatik=null;
+            Leer();Seite(0);Streifen();
+            Info("Alle Szenen entfernt. Deine Fotos bleiben erhalten.   ·   Strg+Z zum Wiederherstellen",5500);
+            return;
+        }
         int i=Math.Min(erste,P.Szenen.Count-1);
         markiert.Clear();markiert.Add(P.Szenen[i]);anker=P.Szenen[i];
         SzeneAnzeigen(i);
@@ -169,7 +173,7 @@ namespace Lichtspielhaus {
         spaeter.IsEnabled=P.Szenen.FindIndex(markiert.Contains)<P.Szenen.Count-n;
         var kopie=Knopf("Duplizieren","\uE8C8",Duplizieren);
         var del=Knopf("Entfernen","\uE74D",EntferneSzene,"","Auswahl entfernen (Entf)");
-        AutomationProperties.SetName(del,n==1?"Szene entfernen":"Szenen entfernen");del.IsEnabled=P.Szenen.Count>1;
+        AutomationProperties.SetName(del,n==1?"Szene entfernen":"Szenen entfernen");del.IsEnabled=true;
         foreach(var b in new[]{neu,um,frueher,spaeter,kopie,del}){
             b.Padding=new Thickness(2,7,2,7);b.FontSize=13;Add(g,b,2,0,2,4);
         }

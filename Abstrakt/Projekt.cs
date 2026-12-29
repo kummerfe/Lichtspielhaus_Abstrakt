@@ -28,7 +28,7 @@ namespace Lichtspielhaus {
     public int Fotozeit=0, Szenenwechsel=-1, Szeneneffektzeit=0;
     public bool Unbegrenzt;
     public double UhrX=.055,UhrY=.875,TextX=.94,TextY=.89,UhrGroesse=17,TextGroesse=5;
-    public bool Datum=true, Bewegung=true, Ganz=false, Sekunde=true;
+    public bool Datum=true, Bewegung=true, Ganz=false, Sekunde=true, UhrAutomatisch;
     public string Profil="", Schriftart="Georgia", Textfarbe="", Rahmenfarbe="#FFFAF0";
     public bool Gleitend=true, Dynamisch=false, Gesichter=true, Motive=true, Lebt=false;
     public int Minimum=1, Kamera=0, Tempo=2, Zoom=100, Schwenk=100, Abstand=2, Effektzeit=0;
@@ -74,11 +74,10 @@ namespace Lichtspielhaus {
     public void Normal(){
         Monitor=Galerie.Max(Monitor,0,2);
         if(Szenen==null)Szenen=new List<Szene>(); Szenen.RemoveAll(s=>s==null);
-        if(Szenen.Count==0) Szenen.Add(new Szene());
-        Aktiv=Math.Min(Szenen.Count-1,Math.Max(0,Aktiv)); foreach(var s in Szenen)s.Normal();
+        Aktiv=Math.Max(0,Math.Min(Szenen.Count-1,Aktiv)); foreach(var s in Szenen)s.Normal();
         if(Quellen==null)Quellen=new List<string>(); if(Aus==null)Aus=new List<string>();
     }
-    public Szene Szene {get{return Szenen[Aktiv];}}
+    public Szene Szene {get{return Szenen.Count==0?null:Szenen[Aktiv];}}
     public Projekt Kopie(){
         var p=(Projekt)MemberwiseClone();p.Quellen=Quellen.ToList();p.Aus=Aus.ToList();p.Szenen=Szenen.Select(s=>s.Kopie()).ToList();return p;
     }
@@ -121,7 +120,7 @@ namespace Lichtspielhaus {
                     if(r.LocalName=="Projekt"){
                         var version=r.GetAttribute("Version");
                         if(string.IsNullOrEmpty(version))sicherung=path+".0.1.1.bak";
-                        else if(version=="0.1.2")sicherung=path+".0.1.2.bak";
+                        else if(version=="0.1.2"||version=="0.1.3")sicherung=path+"."+version+".bak";
                     }
                 }
             }catch(XmlException){}

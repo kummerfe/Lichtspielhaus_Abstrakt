@@ -109,7 +109,7 @@
    </StackPanel>
    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Name="Oben"/>
   </DockPanel>
-  <Grid Grid.Row="1" Name="Editor" Visibility="Collapsed">
+  <Grid Grid.Row="1" Name="Editor">
    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
    <Grid Name="Links">
     <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="56"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
@@ -153,29 +153,5 @@
     </ScrollViewer>
    </Border>
   </Grid>
-  <Border Name="Start" Grid.Row="1" Background="{DynamicResource Eingabe}" CornerRadius="12" BorderBrush="{DynamicResource Rand}" BorderThickness="1" Padding="12">
-   <Grid>
-    <Rectangle RadiusX="10" RadiusY="10" Stroke="{DynamicResource Rand}" StrokeThickness="1.7" StrokeDashArray="5,5"/>
-    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="14">
-     <Viewbox Height="148" Name="Karten">
-      <Canvas Width="370" Height="170">
-       <Border Width="176" Height="116" CornerRadius="7" Canvas.Left="13" Canvas.Top="34" BorderThickness="6" BorderBrush="#38636A" Background="#79CEC0" RenderTransformOrigin=".5,.5"><Border.RenderTransform><RotateTransform Angle="-13"/></Border.RenderTransform>
-        <Canvas><Ellipse Width="27" Height="27" Canvas.Top="14" Canvas.Left="20" Fill="#FFF6E7"/><Path Fill="#337B79" Data="M0,80 L38,48 75,85 113,40 164,90 164,104 0,104Z"/></Canvas>
-       </Border>
-       <Border Width="176" Height="116" CornerRadius="7" Canvas.Left="180" Canvas.Top="34" BorderThickness="6" BorderBrush="#CEAA77" Background="#F6D6A9" RenderTransformOrigin=".5,.5"><Border.RenderTransform><RotateTransform Angle="13"/></Border.RenderTransform>
-        <Canvas><Ellipse Width="27" Height="27" Canvas.Top="14" Canvas.Left="115" Fill="#FFF6E7"/><Path Fill="#B8774F" Data="M0,85 L60,40 95,83 124,57 164,91 164,104 0,104Z"/></Canvas>
-       </Border>
-       <Border Width="176" Height="116" CornerRadius="7" Canvas.Left="97" Canvas.Top="17" BorderThickness="6" BorderBrush="#416174" Background="#B3DAE0" RenderTransformOrigin=".5,.5"><Border.RenderTransform><RotateTransform Angle="-2"/></Border.RenderTransform>
-        <Canvas><Ellipse Width="29" Height="29" Canvas.Top="14" Canvas.Left="105" Fill="#F6D6A9"/><Path Fill="#538D97" Data="M0,93 L58,35 92,76 118,50 164,95 164,104 0,104Z"/><Path Fill="#20535D" Data="M0,88 L35,66 79,94 125,68 164,82 164,104 0,104Z"/></Canvas>
-       </Border>
-      </Canvas>
-     </Viewbox>
-     <TextBlock Text="Willkommen im Lichtspielhaus" FontWeight="SemiBold" FontSize="36" Margin="0,19,0,10" HorizontalAlignment="Center"/>
-     <TextBlock Name="StartText" FontSize="18" Foreground="{DynamicResource Text}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="730"/>
-     <StackPanel Name="StartAktionen" Orientation="Horizontal" Margin="0,27,0,13" HorizontalAlignment="Center"/>
-     <CheckBox Name="Rekursiv" Content="Unterordner einbeziehen" HorizontalAlignment="Center" IsChecked="True"/>
-    </StackPanel>
-   </Grid>
-  </Border>
  </Grid>
 </Window>

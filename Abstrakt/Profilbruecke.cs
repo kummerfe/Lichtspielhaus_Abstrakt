@@ -21,7 +21,7 @@ namespace Lichtspielhaus {
     public int[] Feldwechsel, Feldzeit;
     public int Anzahl, Minimum, Dauer, Abstand, Stil, Rahmen, Wechsel, Effektzeit, Kamera, Tempo;
     public int Muster, Palette, Musterzeit, Variante;
-    public bool Dynamisch, Lebt, Datum;
+    public bool Dynamisch, Lebt, Datum, UhrAutomatisch;
     public string Rahmenfarbe, Textfarbe;
     public double UhrX, UhrY, UhrGroesse, TextX, TextY, TextGroesse;
     public int[] Feldkamera;
@@ -43,7 +43,8 @@ namespace Lichtspielhaus {
             Anzahl=s.Anzahl,Minimum=s.Minimum,Dynamisch=s.Dynamisch,Dauer=s.Dauer,Abstand=s.Abstand,
             Stil=s.Stil,Rahmen=s.Rahmen,Rahmenfarbe=s.Rahmenfarbe,Wechsel=s.Wechsel,Effektzeit=s.Effektzeit,
             Kamera=s.Kamera,Tempo=s.Tempo,Muster=s.Muster,Palette=s.Palette,Musterzeit=s.Musterzeit,
-            Variante=s.Variante,Lebt=s.Lebt,Datum=s.Datum,UhrX=s.UhrX,UhrY=s.UhrY,UhrGroesse=s.UhrGroesse,
+            Variante=s.Variante,Lebt=s.Lebt,Datum=s.Datum,UhrAutomatisch=s.UhrAutomatisch,
+            UhrX=s.UhrX,UhrY=s.UhrY,UhrGroesse=s.UhrGroesse,
             TextX=s.TextX,TextY=s.TextY,TextGroesse=s.TextGroesse,Textfarbe=s.Textfarbe,
             Feldkamera=s.Bilder.Select(a=>a.Kamera).ToArray()
         };
@@ -60,7 +61,8 @@ namespace Lichtspielhaus {
         s.Anzahl=Anzahl;s.Minimum=Minimum;s.Dynamisch=Dynamisch;s.Dauer=Dauer;s.Abstand=Abstand;
         s.Stil=Stil;s.Rahmen=Rahmen;s.Rahmenfarbe=Rahmenfarbe;s.Wechsel=Wechsel;s.Effektzeit=Effektzeit;
         s.Kamera=Kamera;s.Tempo=Tempo;s.Muster=Muster;s.Palette=Palette;s.Musterzeit=Musterzeit;
-        s.Variante=Variante;s.Lebt=Lebt;s.Datum=Datum;s.UhrX=UhrX;s.UhrY=UhrY;s.UhrGroesse=UhrGroesse;
+        s.Variante=Variante;s.Lebt=Lebt;s.Datum=Datum;s.UhrAutomatisch=UhrAutomatisch;
+        s.UhrX=UhrX;s.UhrY=UhrY;s.UhrGroesse=UhrGroesse;
         s.TextX=TextX;s.TextY=TextY;s.TextGroesse=TextGroesse;s.Textfarbe=Textfarbe;
         if(Feldkamera!=null)for(int i=0;i<Math.Min(s.Bilder.Length,Feldkamera.Length);i++)s.Bilder[i].Kamera=Feldkamera[i];
     }
@@ -87,7 +89,7 @@ namespace Lichtspielhaus {
     }
     internal void Exportziel(string datei){
         string ziel=Path.GetFullPath(datei);
-        if(Vergleich.Equals(ziel,projekt)||Vergleich.Equals(ziel,projekt+".bak")||Vergleich.Equals(ziel,projekt+".0.1.1.bak")||Vergleich.Equals(ziel,projekt+".0.1.2.bak")||
+        if(Vergleich.Equals(ziel,projekt)||Vergleich.Equals(ziel,projekt+".bak")||Vergleich.Equals(ziel,projekt+".0.1.1.bak")||Vergleich.Equals(ziel,projekt+".0.1.2.bak")||Vergleich.Equals(ziel,projekt+".0.1.3.bak")||
             new[]{index,original}.Any(p=>Vergleich.Equals(ziel,p)||ziel.StartsWith(Profilablage094.Ordner(p)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)))
             throw new IOException("Bitte exportiere in eine separate Datei außerhalb der Profilordner.");
     }
@@ -178,6 +180,7 @@ namespace Lichtspielhaus {
         s.Unbegrenzt=false;s.Fotozeit=0;s.Szenenwechsel=-1;s.Szeneneffektzeit=0;
         s.ImmerAnders=false;s.Sperren=0;s.Zufallszeit=30;
         foreach(var a in s.Bilder){a.Kamera=-1;a.Uebergang=-1;a.Zehntel=0;}
+        s.UhrAutomatisch=false;
         if(v.Abstrakt!=null)v.Abstrakt.Anwenden(s);
         v.Abstrakt=null;s.Vorlage=v;
         s.Normal();
@@ -224,94 +227,21 @@ namespace Lichtspielhaus {
 
  internal partial class Editor {
     Profilbruecke profile;
-    int profilgruppe=-1;
+    int profilgruppe;
     string profilwahl;
-    void ProfileZeigen(){
-        Titel("Profil");
-        try{
-            if(profile==null){
-                string klassik=String.Equals(Path.GetFullPath(pfad),Projekt.Pfad,StringComparison.OrdinalIgnoreCase)?
-                    Optionen.Datei:Path.Combine(Path.GetDirectoryName(Path.GetFullPath(pfad)),"Klassik","Optionen.xml");
-                profile=new Profilbruecke(pfad,klassik);
-            }
-        }catch(Exception e){Notiz("Die Profile konnten nicht geladen werden. "+e.Message);return;}
-        var gruppen=new[]{profile.Eigene,profile.Klassik,profile.Vorlagen};
-        if(profilgruppe<0){
-            profilwahl=P.Szene.Profil;
-            profilgruppe=Array.FindIndex(gruppen,g=>g.Any(v=>v.Name==profilwahl));
-            if(profilgruppe<0)profilgruppe=Array.FindIndex(gruppen,g=>g.Count>0);
-        }
-        var reiter=new UniformGrid{Rows=1};
-        string[] namen={"Eigene","0.9.4","Vorlagen"};
-        for(int i=0;i<gruppen.Length;i++){
-            int n=i;
-            var knopf=Knopf(namen[i],"",()=>{profilgruppe=n;profilwahl=P.Szene.Profil;Tools();},profilgruppe==i?"Spezial":"",
-                i==0?"In abstrakt gespeicherte Profile":i==1?"Persönliche Profile aus Lichtspielhaus 0.9.4":"Mitgelieferte Profile aus 0.9.4");
-            knopf.Padding=new Thickness(1,7,1,7);knopf.FontSize=13;Add(reiter,knopf,1,0,1);
-        }
-        Add(Ecke,reiter,0,3,0,9);
-        if(profile.Warnung!=null)Notiz(profile.Warnung);
-        var gruppe=gruppen[profilgruppe];
-        if(gruppe.Count>0){
-            var liste=new ListBox{ItemsSource=gruppe.Select(v=>v.Name).ToList(),Height=kompakt?127:176,Padding=new Thickness(3)};
-            liste.SetResourceReference(Control.BackgroundProperty,"Eingabe");
-            liste.SetResourceReference(Control.ForegroundProperty,"Ink");
-            liste.SetResourceReference(Control.BorderBrushProperty,"Rand");
-            ScrollViewer.SetHorizontalScrollBarVisibility(liste,ScrollBarVisibility.Disabled);
-            System.Windows.Automation.AutomationProperties.SetName(liste,"Profile");
-            liste.ItemContainerStyle=(Style)W.FindResource("Profilzeile");
-            Add(Ecke,liste);
-            var details=T("",13,"Text");Add(Ecke,details,0,7,0,10);
-            var anwenden=Knopf("Profil anwenden","\uE73E",()=>{if(liste.SelectedIndex>=0)ProfilAnwenden(gruppe[liste.SelectedIndex]);},"Haupt");
-            liste.SelectionChanged+=delegate{
-                anwenden.IsEnabled=liste.SelectedIndex>=0;
-                if(!anwenden.IsEnabled)return;
-                var v=gruppe[liste.SelectedIndex];profilwahl=v.Name;
-                var probeprojekt=new Projekt();probeprojekt.Normal();Profilbruecke.Anwenden(probeprojekt,v);
-                var s=probeprojekt.Szene;
-                details.Text=(s.Anzahl==1?"Ein Foto":(s.Dynamisch?s.Minimum+"–":"")+s.Anzahl+" Fotos")+"   ·   "+s.Dauer+" s   ·   "+stile[s.Stil];
-                if(!String.IsNullOrWhiteSpace(v.Beschreibung))details.Text+="\n"+v.Beschreibung;
-            };
-            liste.SelectedIndex=Math.Max(0,gruppe.FindIndex(v=>v.Name==profilwahl));
-            liste.ScrollIntoView(liste.SelectedItem);
-            Add(Ecke,anwenden);
-            if(profilgruppe==1)Notiz("Die Profile aus 0.9.4 bleiben im Originalordner unverändert.");
-            if(gruppe.Any(v=>v.Abstrakt==null))Notiz("Die Vorschau übernimmt die passenden Einstellungen aus 0.9.4. Komplexe Filmabläufe werden vereinfacht.");
-        }else Notiz(profilgruppe==0?"Hier erscheinen deine gespeicherten und importierten Profile.":"Keine persönlichen Profile aus 0.9.4 gefunden. Einzelne Dateien oder ZIP-Archive kannst du importieren.");
-        Linie();
-        Add(Ecke,Knopf("Als Profil speichern","\uE74E",ProfilSichern,"Spezial","Die aktuelle Gestaltung ohne Fotos und Ordner speichern"),0,0,0,6);
-        Add(Ecke,Knopf("Importieren","\uE8B7",ProfilImport,"","XML-Profil oder ZIP mit mehreren Profilen übernehmen"));
-        if(gruppe.Count>0){
-            Label("Exportieren");
-            var zeile=new UniformGrid{Rows=1};
-            Add(zeile,Knopf("XML","",()=>ProfilExport(gruppe,false),"","Das markierte Profil als XML-Datei exportieren"),0,0,3);
-            Add(zeile,Knopf("ZIP","",()=>ProfilExport(gruppe,true),"","Alle Profile dieser Liste in ein ZIP-Archiv schreiben"),3);
-            Add(Ecke,zeile);
-            Notiz("XML sichert die Auswahl, ZIP die ganze Liste. Eigene Texte sind enthalten, Bildpfade bleiben im Projekt.");
-        }
-        Add(Ecke,Knopf("Neu einlesen","\uE72C",()=>{profile=null;Tools();},"Frei"));
-    }
-    async void ProfilAnwenden(Stil stil){
-        if(block||aktuell==null)return;
-        Halt();Merken();voriges.Clear();
-        Profilbruecke.Anwenden(P,stil);
-        bilder.Zufall=P.Mischen;bilder.Neustart();
-        await Aktiviere(true);
-        if(weg||P.Szene.Profil!=stil.Name)return;
-        Tools();Streifen();Info("Profil angewendet   ·   "+stil.Name);
-    }
     void ProfilImport(){
         var dlg=new OpenFileDialog{Title="Profile importieren",Filter="Lichtspielhaus-Profile|*.xml;*.zip"};
         if(dlg.ShowDialog(W)!=true)return;
         try{
             var liste=profile.Import(dlg.FileName);
-            profilgruppe=0;profilwahl=liste[0].Name;Tools();
+            AnprobeEnde();
+            profilgruppe=1;profilwahl=liste[0].Name;Tools();
             Info(liste.Count==1?"Importiert   ·   "+profilwahl:liste.Count+" Profile importiert");
         }catch(Exception ex){Fehler("Import fehlgeschlagen.\n"+ex.Message);}
     }
     void ProfilExport(List<Stil> gruppe,bool zip){
         var stil=gruppe.FirstOrDefault(v=>v.Name==profilwahl);
-        if(stil==null)return;
+        if(stil==null&&!zip)return;
         var dlg=new SaveFileDialog{Title=zip?"Liste exportieren":"Profil exportieren",DefaultExt=zip?".zip":".xml",
             Filter=zip?"ZIP-Archiv|*.zip":"Lichtspielhaus-Profil|*.xml",FileName=zip?"Lichtspielhaus-Profile.zip":stil.Name+".xml"};
         if(dlg.ShowDialog(W)!=true)return;
@@ -354,7 +284,7 @@ namespace Lichtspielhaus {
             var stil=Profilbruecke.Erstellen(P,input.Text);
             profile.Speichern(stil,ersetzen);
             Merken();P.Szene.Profil=stil.Name;P.Szene.Vorlage=stil.Kopie<Stil>(stil.Name);P.Szene.Vorlage.Abstrakt=null;
-            profilgruppe=0;profilwahl=stil.Name;Tools();
+            profilgruppe=1;profilwahl=stil.Name;Tools();
             Info("Profil gespeichert   ·   "+stil.Name);
         }catch(Exception ex){Fehler("Profil konnte nicht gespeichert werden.\n"+ex.Message);}
     }

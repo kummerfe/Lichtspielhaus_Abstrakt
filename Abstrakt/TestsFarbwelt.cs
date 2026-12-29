@@ -13,7 +13,8 @@ namespace Lichtspielhaus {
         box.IsChecked=wert;box.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));e.W.UpdateLayout();
     }
     static void Farbmenue(){
-        Farbschalter("Varianten wechseln",true);Farbschalter("Muster beim Fotowechsel",true);
+        Farbschalter("Varianten wechseln",true);Farbschalter("Variante wechselt bei Fotowechsel",true);
+        Check(!Kinder<CheckBox>((StackPanel)e.W.FindName("Werkzeuge")).Any(x=>(string)x.Content=="Tageszeit einbeziehen"),"Kein Tageszeitschalter");
         Klick("Stark");
         Check(e.P.Szene.MusterUhr&&e.P.Szene.Farbwelt.Intensitaet==2&&e.P.Szene.Farbwelt.MusterBeimBild,"Mustersteuerung");
         FotoAusgabe("NachklangLebt");
@@ -30,18 +31,27 @@ namespace Lichtspielhaus {
         string warn;
         var alt=Projekt.Lesen(pfadAlt,out warn);
         Check(warn==""&&alt.Szene.MusterUhr&&alt.Szene.Musterzeit==21&&alt.Szene.Farbwelt.Intensitaet==0,"Früherer Mustertakt");
-        var p=new Projekt();p.Normal();var s=p.Szene;
+        var p=new Projekt();p.Szenen.Add(new Szene());p.Normal();var s=p.Szene;
         Check(!s.MusterUhr&&s.Farbwelt.Tempo==100,"Neue Szene");
         s.Lebt=true;s.Stil=2;s.Muster=3;s.Farbwelt.MusterBeimBild=true;
-        s.Farbwelt.Tageszeit=true;s.Farbwelt.Intensitaet=1;s.Farbwelt.Tempo=64;
+        s.Farbwelt.Intensitaet=1;s.Farbwelt.Tempo=64;
         s.Farbwelt.Quelle=6;s.Farbwelt.Harmonie=3;s.Farbwelt.Kontrast=78;
         s.Farbwelt.Fixiert="#FDF2EA #306087 #20132F #FCBD85";
         var kopie=p.Kopie();kopie.Szene.Farbwelt.Fixiert="";
         Check(!s.MusterUhr&&s.Farbwelt.Fixiert!="","Eigenständige Kopie");
         var pfadNeu=Path.Combine(ziel,"Farben.xml");p.Speichern(pfadNeu);
+        var xml=File.ReadAllText(pfadNeu);
+        Check(!xml.Contains("Tageszeit"),"Projekt ohne Tageszeit");
+        File.WriteAllText(pfadNeu,xml.Replace("</Farbwelt>","<Tageszeit>true</Tageszeit></Farbwelt>"));
         var neu=Projekt.Lesen(pfadNeu,out warn);
         Check(warn==""&&neu.Szene.Farbwelt.Fixiert==s.Farbwelt.Fixiert&&neu.Szene.Lebt&&!neu.Szene.MusterUhr,"Farbwelt im Projekt");
         var profil=Profilbruecke.Erstellen(p,"Blau");
+        var profilAlt=Path.Combine(ziel,"Farben-013.xml");
+        Profilablage094.Export(profilAlt,profil);
+        xml=File.ReadAllText(profilAlt);
+        Check(!xml.Contains("Tageszeit"),"Profil ohne Tageszeit");
+        File.WriteAllText(profilAlt,xml.Replace("</Farbwelt>","<Tageszeit>true</Tageszeit></Farbwelt>"));
+        profil=Profilablage094.Import(profilAlt).Single();
         s.Farbwelt.Kontrast=117;
         var paket=Path.Combine(ziel,"Farben.zip");
         Profilablage094.Zip(paket,new[]{profil});
@@ -81,12 +91,10 @@ namespace Lichtspielhaus {
             bilder.S.Farbwelt.Harmonie=i;return Farbsatz.Bestimmen(bilder,rahmen).Speichern();
         }).ToArray();
         Check(palette.Distinct().Count()==6,"Sechs Harmonien");
-        bilder.S.Farbwelt.Quelle=3;bilder.S.Farbwelt.Fixiert=palette[0];bilder.S.Farbwelt.Tageszeit=true;
+        bilder.S.Farbwelt.Quelle=3;bilder.S.Farbwelt.Fixiert=palette[0];
         var fix=new Tafel(bilder,512,288,false,3);
-        Check(fix.AktuelleFarben.Speichern()==palette[0],"Eingefrorene Farben auch bei Tageszeit");
-        Check(Farbsatz.Tageslicht(0)==0&&Farbsatz.Tageslicht(12)==1&&
-            !fix.AktuelleFarben.Tageszeit(0,false).Equals(fix.AktuelleFarben.Tageszeit(12,false)),"Tageslicht");
-        bilder.S.Farbwelt.Fixiert="";bilder.S.Farbwelt.Tageszeit=false;bilder.S.Farbwelt.Harmonie=0;
+        Check(fix.AktuelleFarben.Speichern()==palette[0],"Eingefrorene Farben");
+        bilder.S.Farbwelt.Fixiert="";bilder.S.Farbwelt.Harmonie=0;
         bilder.S.Farbwelt.Quelle=0;bilder.S.Lebt=true;bilder.S.MusterUhr=false;
         foreach(int i in Enumerable.Range(1,6)){
             bilder.S.Muster=i;
@@ -107,13 +115,13 @@ namespace Lichtspielhaus {
             for(int i=0;i<6;i++){
                 var welt=new Farbwelt{Quelle=3,Harmonie=i};
                 var farben=Farbsatz.Farben(Color.FromRgb(72,144,157),Color.FromRgb(255,154,90),0,welt);
-                Nachklang.Zeichnen(dc,new Rect(8+i%3*326,8+i/3*244,316,234),v.Infos[0],i+1,19,farben,2,.56,-1);
+                Nachklang.Zeichnen(dc,new Rect(8+i%3*326,8+i/3*244,316,234),v.Infos[0],i+1,19,farben,2,.56);
             }
         }
         var bmp=new RenderTargetBitmap(984,496,96,96,PixelFormats.Pbgra32);bmp.Render(tafelbild);
         var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(bmp));
         using(var stream=File.Create(Path.Combine(ziel,"Muster.png")))encoder.Save(stream);
-        Console.WriteLine("OK  Sechs animierte Muster, unabhängiger Takt, Tageszeit, sieben Farbquellen, Harmonie, Speicherung und Überblendung");
+        Console.WriteLine("OK  Sechs animierte Muster, unabhängiger Takt, sieben Farbquellen, Harmonie, Speicherung und Überblendung");
     }
  }
 }

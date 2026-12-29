@@ -18,7 +18,7 @@ namespace Lichtspielhaus {
     public int Quelle,Harmonie,Kontrast=100;
     public string Eigene="#F7ECD8 #588F8A #193748 #E9AA5A",Fixiert="";
     public int Intensitaet,Tempo=100;
-    public bool Tageszeit,MusterBeimBild,Weich=true;
+    public bool MusterBeimBild,Weich=true;
     public bool? Periodisch;
     internal Farbwelt Kopie(){return (Farbwelt)MemberwiseClone();}
     internal void Normal(bool lebt){
@@ -102,15 +102,6 @@ namespace Lichtspielhaus {
         }
         double k=.01*welt.Kontrast;
         return new Farbsatz(Mix(ton,papier,k),ton,Mix(ton,tinte,k),Mix(ton,akzent,k));
-    }
-    internal static double Tageslicht(double stunde){return .5-.5*Math.Cos(stunde*Math.PI/12);}
-    internal Farbsatz Tageszeit(double stunde,bool grau){
-        double licht=Tageslicht(stunde);
-        double daemmerung=1-Math.Abs(2*licht-1);
-        var nacht=grau?RGB(50,50,50):RGB(36,52,89);
-        var gold=grau?RGB(208,208,208):RGB(255,185,121);
-        return new Farbsatz(Mix(Mix(Papier,nacht,.90*(1-licht)),gold,daemmerung*.28),
-            Mix(Ton,nacht,.56*(1-licht)),Mix(Tinte,Colors.Black,.44*(1-licht)),Mix(Akzent,gold,.55*daemmerung));
     }
     internal static Farbsatz Bestimmen(Ansicht v,Rect[] rahmen){
         var s=v.S;var welt=s.Farbwelt;

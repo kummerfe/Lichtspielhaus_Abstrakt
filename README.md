@@ -1,18 +1,19 @@
-# Lichtspielhaus abstrakt 0.1.3 – Take Three
+# Lichtspielhaus abstrakt 0.1.4 – Curtain Up
 
 Mit Lichtspielhaus abstrakt gestaltest du aus deinen Fotos einen Bildschirmschoner für Windows 11. Die [Anleitung](Abstrakt/Liesmich.txt) erklärt die Vorschau, die Bedienung und die Sicherung deiner Galerie.
 
-## Neu in Take Three
+## Neu in Curtain Up
 
-- Szenen, Fotos, Muster und Zufallsvarianten haben eigene Zeitintervalle. Die Live-Anzeige unter der Vorschau zeigt die nächsten Wechsel.
-- Mehrere Szenen lassen sich gemeinsam verschieben, duplizieren, zentrieren und zeitlich abstimmen. Strg+Z setzt die gesamte Aktion zurück.
-- Zehn Animationen aus 0.9.4 lassen sich mit bis zu zehn Fotos, allen vier Stimmungen und den Uhren kombinieren. Die Vorschau zeigt sechs Karten direkt und vier weitere unter „Alle anzeigen“.
-- „Nachklang lebt“ animiert sechs Motive. Sieben Farbquellen, Farbharmonien und die lokale Tageszeit gestalten die Musterfläche.
-- „Überrasche mich“ würfelt die Gestaltung einmal, „Immer wieder anders“ in einem eigenen Takt. Schlösser schützen gewählte Einstellungen. Favoriten werden als neue Szenen gespeichert.
+- Ein leeres Projekt begrüßt dich mit einem von drei Designs und einem von zehn Slogans. Du kannst alle Szenen löschen und mit Strg+Z wiederherstellen. Deine Fotos und gespeicherten Profile bleiben erhalten.
+- Füge einzelne Fotos oder ganze Ordner hinzu. Unter „Vorlagen“ siehst du die mitgelieferten und übernommenen Designs mit deinen Fotos in der großen Vorschau. „Eigene“ zeigt deine gespeicherten Profile.
+- „Überrasche mich“ wählt eine passende Vorlage. „Noch einmal“ zeigt einen weiteren Entwurf. Mit „Als Szene übernehmen“ fügst du eine Szene zum Zeitstrahl hinzu.
+- In den Zufallseinstellungen kannst du einzelne Bereiche sperren, Varianten würfeln und Favoriten speichern. „Immer wieder anders“ wechselt die Gestaltung während der Wiedergabe.
+- Unter „Uhr & Text“ kannst du die Position der digitalen oder analogen Uhr alle 60 Sekunden automatisch wechseln lassen. Das Datum zieht mit.
+- Bei Nachklang schaltet „Variante wechselt bei Fotowechsel“ zum nächsten der sechs Motive. Die Farbwelt folgt deiner gewählten Palette. Ältere Projekte und Profile lassen sich weiterhin öffnen.
 
-## Wechsel von 0.1.2
+## Wechsel von 0.1.3
 
-Die Galerie und die eigenen Profile bleiben am selben Speicherort. Auch die portable EXE verwendet das vorhandene Projekt. Beim ersten Speichern eines 0.1.2-Projekts bleibt die ursprüngliche Fassung als `Projekt.xml.0.1.2.bak` erhalten. Eine vorhandene Versionskopie wird beibehalten. Die laufende Sicherung `Projekt.xml.bak` enthält den vorigen Stand.
+Die Galerie und die eigenen Profile bleiben am selben Speicherort. Auch die portable EXE verwendet das vorhandene Projekt. Beim ersten Speichern eines 0.1.3-Projekts bleibt die ursprüngliche Fassung als `Projekt.xml.0.1.3.bak` erhalten. Eine vorhandene Versionskopie wird beibehalten. Die laufende Sicherung `Projekt.xml.bak` enthält den vorigen Stand.
 
 ## Unter Windows 11 bauen
 

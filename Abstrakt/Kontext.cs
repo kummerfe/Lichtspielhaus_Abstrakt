@@ -160,12 +160,10 @@ namespace Lichtspielhaus {
             Auswahl(new[]{"Sehr dezent","Mittel","Stark"},s.Farbwelt.Intensitaet,n=>P.Szene.Farbwelt.Intensitaet=n);
             Regler("Geschwindigkeit",s.Farbwelt.Tempo,10,300," %",n=>P.Szene.Farbwelt.Tempo=n);
         }
-        Option("Tageszeit einbeziehen",s.Farbwelt.Tageszeit,v=>{P.Szene.Farbwelt.Tageszeit=v;Tools();});
-        if(s.Farbwelt.Tageszeit)Notiz("Die Ortszeit steuert Licht und Sonnenstand. Eingefrorene Farben bleiben erhalten.");
         Linie();
         Option("Varianten wechseln",s.MusterUhr,v=>{P.Szene.MusterUhr=v;Tools();});
         if(s.MusterUhr)Zeitfelder("Musterwechsel",s.Musterzeit,n=>{P.Szene.Musterzeit=n;NeuZeichnen();});
-        Option("Muster beim Fotowechsel",s.Farbwelt.MusterBeimBild,v=>{P.Szene.Farbwelt.MusterBeimBild=v;Tools();});
+        Option("Variante wechselt bei Fotowechsel",s.Farbwelt.MusterBeimBild,v=>{P.Szene.Farbwelt.MusterBeimBild=v;Tools();});
         if(s.Farbwelt.MusterBeimBild)Notiz("Bei jedem Fotowechsel folgt das nächste der sechs Muster. Die gewählte Variante ist der Einstieg.");
         else if(s.Muster==0)Notiz("„Automatisch“ orientiert sich an Bildschwerpunkt, Horizont und erkannten Gesichtern.");
         Zeile("Uhr & Text","\uE823",()=>Seite(1));

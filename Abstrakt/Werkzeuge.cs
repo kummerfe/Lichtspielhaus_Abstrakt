@@ -15,12 +15,16 @@ using System.Windows.Threading;
 namespace Lichtspielhaus {
  internal partial class Editor {
     void Seite(int n){
-        if(kleinmodus)Minimal();Halt();seite=n;F<ScrollViewer>("Scroller").ScrollToHome();Tools();
+        if(kleinmodus)Minimal();
+        if(seite==5&&n!=5)AnprobeEnde();
+        if(seite!=5&&n==5){profilgruppe=0;profilwahl=null;}
+        Halt();seite=n;F<ScrollViewer>("Scroller").ScrollToHome();Tools();
     }
     void Titel(string text){
         var head=new DockPanel();
         if(seite!=0){
-            var back=Knopf("","\uE72B",()=>Seite(0),"Frei","Zurück zur Gestaltung");DockPanel.SetDock(back,Dock.Left);Add(head,back,0,0,7);
+            bool detail=seite==1||seite>=6&&seite!=13&&seite!=15;
+            var back=Knopf("","\uE72B",()=>Seite(seite==13?5:detail?15:0),"Frei",seite==13?"Zurück zu Vorlagen":detail?"Zurück zur Anpassung":"Zurück zur Gestaltung");DockPanel.SetDock(back,Dock.Left);Add(head,back,0,0,7);
         }
         Add(head,T(text,22,"Ink",true));Add(Ecke,head,0,0,0,6);Linie();
     }
@@ -86,9 +90,9 @@ namespace Lichtspielhaus {
     public async void Layoutzahl(int n){
         if(block||n<1||n>Szene.Limit)return;
         Halt();
-        if(n==P.Szene.Anzahl&&!(seite==0&&P.Szene.Dynamisch))return;
+        if(n==P.Szene.Anzahl&&!(seite==15&&P.Szene.Dynamisch))return;
         Merken();var s=P.Szene;s.Anzahl=n;s.Minimum=Math.Min(n,s.Minimum);
-        if(n==1||seite==0)s.Dynamisch=false;
+        if(n==1||seite==15)s.Dynamisch=false;
         if(bilder.Quelle.Fotos.Count<n)Info("Für diese Aufteilung werden "+n+" verschiedene Fotos benötigt.");
         await Aktiviere(true);Tools();if(szeneLeiste)Streifen();
     }
@@ -123,7 +127,7 @@ namespace Lichtspielhaus {
                     if(n==1)r.Inflate(-4,-4);else if(n>=2)r.Width=32;
                     var foto=aktuell.Fotos[0];dc.PushClip(new RectangleGeometry(r));
                     dc.DrawImage(foto,Tafel.AusschnittBild(foto,r,new Ausschnitt(),false));dc.Pop();
-                    if(n>=2)Nachklang.Zeichnen(dc,new Rect(32,0,22,n==2?32:17),aktuell.Infos[0],P.Szene.Muster,P.Szene.Variante,farben,0,0,P.Szene.Farbwelt.Tageszeit?DateTime.Now.TimeOfDay.TotalHours:-1);
+                    if(n>=2)Nachklang.Zeichnen(dc,new Rect(32,0,22,n==2?32:17),aktuell.Infos[0],P.Szene.Muster,P.Szene.Variante,farben,0,0);
                     if(n==3){
                         var klein=new Rect(33,18,21,14);
                         var b2=aktuell.Fotos[aktuell.Fotos.Length>1?1:0];
@@ -147,15 +151,43 @@ namespace Lichtspielhaus {
     void Tools(){
         if(weg||bilder==null)return;
         Ecke.Children.Clear();var s=P.Szene;
+        if(aktuell==null){
+            if(seite==3){
+                Titel("Erweitert");
+                Add(Ecke,Knopf("Kopie speichern","\uE74E",Export),0,1,0,6);
+                Add(Ecke,Knopf("Projekt öffnen","\uE8E5",Oeffnen));
+                return;
+            }
+            if(seite==5&&HatFotos){ProfileZeigen();return;}
+            if(seite!=4){
+                seite=0;Titel("Fotos hinzufügen");
+                Add(Ecke,Knopf("Fotos hinzufügen","\uEB9F",Dateien,"Haupt"));
+                Add(Ecke,Knopf("Ordner hinzufügen","\uE8B7",Ordner),0,6);
+                var unter=new CheckBox{Content="Unterordner einbeziehen",IsChecked=P.Unterordner};
+                unter.Click+=delegate{Merken();P.Unterordner=unter.IsChecked==true;if(P.Quellen.Count>0)NeuLesen();};
+                Add(Ecke,unter,0,6);
+                Linie();Add(Ecke,Knopf("Projekt öffnen","\uE8E5",Oeffnen,"Frei"));
+                if(HatFotos)Zeile("Vorlagen","\uE77B",()=>Seite(5));
+                if(P.Quellen.Count>0)Zeile("Meine Fotos","\uEB9F",Suche);
+                return;
+            }
+        }
         if((seite==10||seite==14)&&s.Stil<2||(seite==8||seite==12||seite==13||seite==14)&&(aktuell==null||aktuell.Fotos.Length==0))seite=0;
         if(seite==0){
             Titel("Gestaltung");
-            Zeile("Profil","\uE77B",()=>Seite(5));
+            Zeile("Vorlagen","\uE77B",()=>Seite(5));
+            Zeile("Gestaltung anpassen","\uE713",()=>Seite(15));
+            Zeile("Szenen  ·  "+P.Szenen.Count,"\uE8B6",SzenenOeffnen);
+            Zeile("Meine Fotos","\uEB9F",Suche);
+            return;
+        }
+        if(seite==15){
+            Titel("Gestaltung anpassen");
+            Zeile("Vorlagen","\uE77B",()=>Seite(5));
             if(!string.IsNullOrEmpty(s.Profil)){var name=T(s.Profil,13,"Mint");name.TextWrapping=TextWrapping.NoWrap;name.TextTrimming=TextTrimming.CharacterEllipsis;Add(Ecke,name,28,0,0,4);}
             Layouts();Zeile("Animationen","\uE8B6",()=>Seite(12));Stile();Linie();
             Zeile("Bewegung","\uE768",()=>Seite(7));
             Zeile("Uhr & Text","\uE823",()=>Seite(1));
-            Zeile("Überrasche mich","\uE8B1",()=>Seite(13));
             Zeile("Szenen  ·  "+P.Szenen.Count,"\uE8B6",SzenenOeffnen);
             Zeile("Meine Fotos","\uEB9F",()=>{Seite(4);szeneLeiste=false;start=0;Streifen();});
             Notiz("Klicke in der Vorschau auf ein Foto, die Uhr oder eine Fläche, um sie zu gestalten.");
@@ -184,6 +216,8 @@ namespace Lichtspielhaus {
                 Zentrierknopf();
                 Regler("Größe",s.UhrGroesse,7,32," %",n=>P.Szene.UhrGroesse=n);
                 Option("Datum anzeigen",s.Datum,v=>P.Szene.Datum=v);
+                Option("Uhrposition automatisch wechseln",s.UhrAutomatisch,v=>{P.Szene.UhrAutomatisch=v;Tools();});
+                if(s.UhrAutomatisch)Notiz("Bei der Wiedergabe wechseln Uhr und Datum alle 60 Sekunden gemeinsam den Platz.");
                 if(s.Uhr>1){
                     Label("Sekundenzeiger");
                     Auswahl(new[]{"Aus","Tickend","Gleitend"},!s.Sekunde?0:s.Gleitend?2:1,n=>{P.Szene.Sekunde=n!=0;P.Szene.Gleitend=n==2;});
@@ -216,7 +250,7 @@ namespace Lichtspielhaus {
             Linie();
             Add(Ecke,Knopf("Ordner hinzufügen","\uE8B7",Ordner,"Spezial"),0,1,0,5);
             Add(Ecke,Knopf("Fotos hinzufügen","\uE710",Dateien));
-            var sub=new CheckBox{Content="Unterordner einbeziehen",IsChecked=P.Unterordner};sub.Click+=delegate{Merken();F<CheckBox>("Rekursiv").IsChecked=P.Unterordner=sub.IsChecked==true;NeuLesen();};
+            var sub=new CheckBox{Content="Unterordner einbeziehen",IsChecked=P.Unterordner};sub.Click+=delegate{Merken();P.Unterordner=sub.IsChecked==true;NeuLesen();};
             Ecke.Children.Add(sub);
             Add(Ecke,Knopf("Aktualisieren","\uE72C",NeuLesen));Linie();
             Label("Quellen  ·  "+P.Quellen.Count);
@@ -248,15 +282,15 @@ namespace Lichtspielhaus {
         return dlg.ShowDialog()==true?input.Text.Trim():null;
     }
     async void Kopie(bool frei){
-        if(aktuell==null)return;
+        if(anprobeProfil!=null&&frei)AnprobeEnde();
+        if(aktuell==null){if(frei&&HatFotos)NeueSzene();return;}
         if(!frei&&!vorfuehren&&spiel!=null&&spiel.Aktiv&&stage.Bild!=null&&Lotterie.Aktiv(stage.Bild.S)){
             Liebling(true);return;
         }
         Halt();
         string n=NameDialog(frei?"Neue Szene":"Genau so!  ·  Szene übernehmen",P.Vorschlag(frei?"Szene":stile[P.Szene.Stil]),false);if(n==null)return;
         Merken();var s=P.Szene.Kopie();s.Name=n;
-        if(!frei&&P.Szenen.Count==1&&P.Szene.Name=="Meine Galerie")P.Szenen[0]=s;
-        else {P.Szenen.Add(s);P.Aktiv=P.Szenen.Count-1;}
+        P.Szenen.Add(s);P.Aktiv=P.Szenen.Count-1;
         voriges.Clear();NurAktive();SzenenOeffnen();
         if(frei)await Aktiviere(false);else NeuZeichnen();
         Streifen();if(!frei)Speichere();

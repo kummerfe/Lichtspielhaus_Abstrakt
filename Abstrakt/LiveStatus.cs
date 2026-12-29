@@ -28,7 +28,7 @@ namespace Lichtspielhaus {
     }
     void Live(){
         var v=stage.Bild;
-        bool an=P.Statuszeile&&v!=null&&!kleinmodus&&!weg;
+        bool an=P.Statuszeile&&anprobeProfil==null&&v!=null&&!kleinmodus&&!weg;
         F<StackPanel>("Live").Visibility=an?Visibility.Visible:Visibility.Collapsed;
         if(!an){liveTakt.Stop();return;}
         var s=v.S;

@@ -32,11 +32,11 @@ namespace Lichtspielhaus {
         if(q==null)q=await Task.Run(()=>Sammlung.Lesen(p,cancel),cancel);
         cancel.ThrowIfCancellationRequested();
         var bilder=new Bilder(q,p.Mischen,gruppe,nr);
-        var erste=await bilder.Folge(p.Szene,true,null,max,cancel);
+        var erste=p.Szene==null?null:await bilder.Folge(p.Szene,true,null,max,cancel);
         cancel.ThrowIfCancellationRequested();
-        if(erste.Fotos.Length==0){
+        if(erste==null||erste.Fotos.Length==0){
             foreach(var item in alle??new List<Buehne>{ziel}){
-                if(p.Quellen.Count==0){
+                if(erste==null||p.Quellen.Count==0){
                     var t=new TextBlock{Text="Lichtspielhaus abstrakt",FontFamily=new FontFamily("Segoe UI"),FontSize=40,Foreground=Brushes.White,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
                     item.Feld.Children.Insert(0,t);
                 }

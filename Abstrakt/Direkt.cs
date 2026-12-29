@@ -27,6 +27,17 @@ namespace Lichtspielhaus {
         klein.Cancel();klein=new CancellationTokenSource();
         var liste=Sichtbar();
         if(szeneLeiste)AuswahlPruefen();
+        if(szeneLeiste&&aktuell==null){
+            Add(kopf,Knopf("Fotos hinzufügen","\uE710",Dateien,"Frei"));
+            Add(kopf,Knopf("Ordner hinzufügen","\uE8B7",Ordner,"Frei"),5);
+            if(HatFotos)Add(kopf,Knopf("Neue Szene","\uE8B6",()=>Kopie(true),"Spezial"),5);
+            area.Columns=1;
+            var ablage=T("Fotos oder Ordner hierher ziehen",14,"Text");
+            ablage.HorizontalAlignment=HorizontalAlignment.Center;
+            Add(area,ablage);
+            F<Button>("Zurueck").IsEnabled=F<Button>("Vor").IsEnabled=false;
+            return;
+        }
         int anzahl=szeneLeiste?P.Szenen.Count:liste.Count;
         int n=ProSeite;start=Math.Max(0,Math.Min(start,((anzahl-1)/n)*n));area.Columns=n;
         var plus=Knopf(kompakt?"":szeneLeiste?"Neue Szene":"Fotos","\uE710",()=>{if(szeneLeiste)Kopie(true);else Dateien();},"Frei",szeneLeiste?"Neue Szene":"Fotos hinzufügen");
@@ -34,7 +45,7 @@ namespace Lichtspielhaus {
         if(!szeneLeiste){
             var od=Knopf(kompakt?"":"Ordner","\uE8B7",Ordner,"Frei","Ordner hinzufügen");DockPanel.SetDock(od,Dock.Right);Add(kopf,od);
         }
-        var a=Knopf("Meine Fotos","",()=>{start=0;if(!szeneLeiste)Seite(seite==4?0:4);else{szeneLeiste=false;NurAktive();Seite(seite==2?0:seite);}Streifen();},szeneLeiste?"Frei":"Spezial");
+        var a=Knopf("Meine Fotos","",()=>{start=0;szeneLeiste=false;NurAktive();Seite(seite==4?0:4);Streifen();},szeneLeiste?"Frei":"Spezial");
         var b=Knopf("Szenen","",SzenenOeffnen,!szeneLeiste?"Frei":"Spezial");
         Add(kopf,a);Add(kopf,b,4);
         var stand=T((anzahl==0?"0":(start+1)+"–"+Math.Min(start+n,anzahl))+" von "+anzahl.ToString("N0",System.Globalization.CultureInfo.GetCultureInfo("de-DE")),13,"Text");
@@ -138,7 +149,7 @@ namespace Lichtspielhaus {
         }catch(OperationCanceledException){}
     }
     public async Task ExternSetze(string f,int i){
-        if(aktuell==null||block)return;
+        if(aktuell==null||block||anprobeProfil!=null)return;
         Halt();
         if(!bilder.Quelle.Namen.Contains(f)){
             Merken();
@@ -154,7 +165,7 @@ namespace Lichtspielhaus {
     }
     async void Einsetzen(string f,int i){await Setze(f,i);}
     public async Task Setze(string f,int i){
-        if(block||aktuell==null||aktuell.Fotos.Length==0||!bilder.Quelle.Namen.Contains(f))return;
+        if(block||aktuell==null||anprobeProfil!=null||aktuell.Fotos.Length==0||!bilder.Quelle.Namen.Contains(f))return;
         Halt();if(i<0||i>=aktuell.Fotos.Length)i=0;
         var token=lesen.Token;
         try{
@@ -166,7 +177,7 @@ namespace Lichtspielhaus {
             foto.Info=await bilder.AnalyseFuer(f,foto.Bild,P.Szene.Gesichter,token);token.ThrowIfCancellationRequested();
             Merken();aktuell.Fotos[i]=foto.Bild;aktuell.Infos[i]=foto.Info;aktuell.Originale[i]=foto;
             P.Szene.Bilder[i]=P.Szene.Bilder[i].NeuesFoto(f);zuletzt=i;
-            NeuZeichnen();if(seite==8||seite==0)Tools();if(szeneLeiste)Streifen();
+            NeuZeichnen();if(seite==8||seite==15)Tools();if(szeneLeiste)Streifen();
         }catch(OperationCanceledException){}
     }
     public void Tausche(int a,int b){
@@ -175,7 +186,7 @@ namespace Lichtspielhaus {
         aktuell.Fotos[a]=aktuell.Fotos[b];aktuell.Fotos[b]=f;P.Szene.Bilder[a]=P.Szene.Bilder[b];P.Szene.Bilder[b]=crop;
         var info=aktuell.Infos[a];aktuell.Infos[a]=aktuell.Infos[b];aktuell.Infos[b]=info;
         var foto=aktuell.Originale[a];aktuell.Originale[a]=aktuell.Originale[b];aktuell.Originale[b]=foto;
-        NeuZeichnen();if(seite==8||seite==0)Tools();if(szeneLeiste)Streifen();
+        NeuZeichnen();if(seite==8||seite==15)Tools();if(szeneLeiste)Streifen();
     }
     // Reservierte Kennungen dürfen mit keinem Fotoplatz kollidieren.
     const int UhrZug=Szene.Limit,TextZug=Szene.Limit+1;
@@ -200,8 +211,9 @@ namespace Lichtspielhaus {
         F<Button>("Zurueck").Click+=delegate{start-=ProSeite;Streifen();};
         F<Button>("Vor").Click+=delegate{start+=ProSeite;Streifen();};
         F<UniformGrid>("Streifen").MouseWheel+=(o,e)=>{start+=e.Delta<0?ProSeite:-ProSeite;Streifen();e.Handled=true;};
-        W.DragOver+=(o,e)=>{e.Effects=e.Data.GetDataPresent(DataFormats.FileDrop)?DragDropEffects.Copy:DragDropEffects.None;e.Handled=true;};
-        W.Drop+=(o,e)=>{var pfade=e.Data.GetData(DataFormats.FileDrop) as string[];if(pfade!=null)Hinzufuegen(pfade);e.Handled=true;};
+        W.DragLeave+=delegate{begruesst.Ziehen=false;};
+        W.DragOver+=(o,e)=>{begruesst.Ziehen=e.Data.GetDataPresent(DataFormats.FileDrop);e.Effects=e.Data.GetDataPresent(DataFormats.FileDrop)?DragDropEffects.Copy:DragDropEffects.None;e.Handled=true;};
+        W.Drop+=(o,e)=>{begruesst.Ziehen=false;var pfade=e.Data.GetData(DataFormats.FileDrop) as string[];if(pfade!=null)Hinzufuegen(pfade);e.Handled=true;};
         var a=stage.Feld;a.AllowDrop=true;
         a.DragOver+=(o,e)=>{
             bool swap=e.Data.GetDataPresent(TauschFormat);
@@ -285,10 +297,11 @@ namespace Lichtspielhaus {
         W.PreviewKeyDown+=(o,e)=>{
             if(e.Key==Key.F11){Voll();e.Handled=true;return;}
             if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.S){Speichere();e.Handled=true;return;}
-            if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.F&&aktuell!=null){Suche();e.Handled=true;return;}
+            if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.F&&HatFotos){Suche();e.Handled=true;return;}
             if(Keyboard.FocusedElement is TextBox)return;
             if(Keyboard.Modifiers==ModifierKeys.Control&&(e.Key==Key.Z||e.Key==Key.Y)){Undo(e.Key==Key.Y);e.Handled=true;return;}
-            if(aktuell==null)return;
+            if(e.Key==Key.Escape&&seite==5){Seite(0);e.Handled=true;return;}
+            if(aktuell==null||anprobeProfil!=null)return;
             if(SzenenTaste(e.Key,Keyboard.Modifiers,e.IsRepeat)){e.Handled=true;return;}
             if(e.Key==Key.Escape){if(spiel!=null&&spiel.Aktiv)Halt(false);else if(kleinmodus)Minimal();else Seite(0);e.Handled=true;}
             if(e.Key==Key.Space){Wiedergabe();e.Handled=true;}

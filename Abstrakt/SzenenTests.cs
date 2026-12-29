@@ -67,8 +67,8 @@ namespace Lichtspielhaus {
         Check(e.SzenenTaste(Key.A,ModifierKeys.Control,false),"Strg+A");
         e.W.UpdateLayout();Klick("Uhren zentrieren (5)");
         Check(e.P.Szenen.All(s=>s.UhrX==.5&&s.UhrY==.5),"Alle Seiten markiert");
-        e.SzenenTaste(Key.Delete,ModifierKeys.None,false);await Warte(bereit);e.W.UpdateLayout();
-        Check(e.P.Szenen.Count==1&&e.P.Szene.Name=="Meine Galerie"&&e.P.Quellen.Count==5,"Neue Startszene, Quellen behalten");
+        e.SzenenTaste(Key.Delete,ModifierKeys.None,false);e.W.UpdateLayout();
+        Check(e.P.Szenen.Count==0&&e.aktuell==null&&e.P.Quellen.Count==5,"Leerer Zeitstrahl, Quellen behalten");
         Klick("Rückgängig (Strg+Z)");await Warte(bereit);
         Check(reihe()=="12345"&&e.Speichere(),"Alle Szenen wiederhergestellt");
         e.W.Close();

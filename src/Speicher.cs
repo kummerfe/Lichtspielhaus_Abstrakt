@@ -28,7 +28,12 @@ namespace Lichtspielhaus{
         int n=0;for(ulong d=a.Hash^b.Hash;d!=0;d&=d-1)n++;return n<=3;
     }
     internal double Farbwert(Inhalt v,List<Foto> neben){
-        int art=opt.Galerie.Farbwahl;if(art==0)return 0;
+        int art=opt.Galerie.Farbwahl;
+#if ABSTRAKT
+        // Übernommene Profile können noch die frühere Tageszeit-Auswahl enthalten.
+        if(art==7)return 0;
+#endif
+        if(art==0)return 0;
         double r=v.R,g=v.G,b=v.B;
         double diff=neben.Where(f=>f.Info!=null).Select(f=>v.Abstand(f.Info)).DefaultIfEmpty().Average()/765;
         switch(art){

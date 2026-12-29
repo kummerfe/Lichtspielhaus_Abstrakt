@@ -16,7 +16,7 @@ namespace Lichtspielhaus {
         int frames=0;
         foreach(int stil in new[]{2,3})for(int i=1;i<=6;i++){
             var s=new Szene{Stil=stil,Anzahl=4,Muster=i,Lebt=true,Musterzeit=1};
-            s.Farbwelt=new Farbwelt{Periodisch=true,Quelle=i-1,Intensitaet=(i-1)%3,Tempo=300,Tageszeit=true};
+            s.Farbwelt=new Farbwelt{Periodisch=true,Quelle=i-1,Intensitaet=(i-1)%3,Tempo=300};
             var v=new Ansicht(s,bilder.Select(f=>f.Bild).ToArray(),bilder.Select(f=>f.Info).ToArray(),bilder);
             var t=new Tafel(v,1280,720,true,4);
             t.Measure(new Size(1280,720));t.Arrange(new Rect(0,0,1280,720));
@@ -45,7 +45,7 @@ namespace Lichtspielhaus {
         string warn;var alt=Projekt.Lesen(datei,out warn);
         Check(warn==""&&alt.Szenen[1].Unbegrenzt&&alt.Szenen[1].Dauer==3599999&&alt.Szene.Fotozeit==4,"Zeit als XML");
         var profil=Profilbruecke.Erstellen(p,"Zeitprofil");
-        var neu=new Projekt();neu.Normal();Profilbruecke.Anwenden(neu,profil);
+        var neu=new Projekt();neu.Szenen.Add(new Szene());neu.Normal();Profilbruecke.Anwenden(neu,profil);
         Check(neu.Szene.Bilder[0].Zehntel==17&&neu.Szene.Szenenwechsel==4&&neu.Szene.Fotozeit==4,"Zeit im Profil");
         a.Dauer=2;a.Fotozeit=1;b.Unbegrenzt=false;b.Dauer=1;b.Fotozeit=0;p.Wiederholen=false;
         var bilder=new Bilder(Sammlung.Lesen(p,CancellationToken.None),false);
@@ -53,6 +53,24 @@ namespace Lichtspielhaus {
         var folge=await bilder.Folge(a,false,erste,450,CancellationToken.None);
         Check(folge.S.Bilder[0].Uebergang==2&&folge.S.Bilder[0].Zehntel==17,"Feldwechsel beim Fototausch");
         var vorher=new Tafel(erste,384,216,false,0);
+        foreach(int art in new[]{1,2,3,4})foreach(int stil in new[]{0,2,3}){
+            var v=erste.Kopie();v.S.Uhr=art;v.S.Stil=stil;v.S.UhrAutomatisch=true;
+            var buehne=new Buehne(1.6);
+            buehne.Anzeige(v,true,false,12);
+            var u=buehne.Oben;
+            u.Measure(new Size(buehne.W,buehne.H));u.Arrange(new Rect(0,0,buehne.W,buehne.H));
+            Pixel(u,(int)buehne.W,(int)buehne.H);
+            var start=u.Uhr;
+            Check(!u.UhrWechsel(59.99,buehne.Jetzt)&&u.Uhr==start,"Uhr bis zum Wechsel fest");
+            Check(u.UhrWechsel(60,buehne.Jetzt)&&u.UhrWechsel(60.75,buehne.Jetzt),"Uhr blendet über");
+            Check(!u.UhrWechsel(61.5,buehne.Jetzt),"Überblendung beendet");
+            Pixel(u,(int)buehne.W,(int)buehne.H);
+            Check(u.Uhr!=start&&u.Bereich(true).Contains(u.Uhr),"Uhr mit Datum im vorgesehenen Bereich");
+            v.S.UhrAutomatisch=false;u.UhrStart();
+            Check(!u.UhrWechsel(120,buehne.Jetzt),"Uhrwechsel ausgeschaltet");
+            buehne.Stop();
+        }
+        Console.WriteLine("OK  Digitale und analoge Uhr mit Datum, 60 Sekunden und 1,5 Sekunden Überblendung");
         for(int i=0;i<5;i++){
             folge.S.Bilder[0].Uebergang=i;
             var tafel=new Tafel(folge,384,216,false,0);

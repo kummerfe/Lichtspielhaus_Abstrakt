@@ -1,26 +1,21 @@
-Lichtspielhaus abstrakt 0.1.3 – Take Three
+Lichtspielhaus abstrakt 0.1.4 – Curtain Up
 Testversion für Windows 11 · Deutsch · nicht digital signiert
-
-Schnellstart für „Take Three“
-
-Für eine erste Probe wähle „Trio“ und „Animationen“. Fahre mit der Maus
-über „Living Collage Pro“ und klicke auf die Karte. Mit der Leertaste
-siehst du die Bewegung. Wähle „Nachklang Mosaic“ für eine eigene Uhrkachel.
-Unter „Überrasche mich“ kannst du einzelne Einstellungen festhalten und
-den Rest neu würfeln.
 
 Zum Ausprobieren
 
 1. Entpacke die ZIP-Datei und öffne Lichtspielhaus-Abstrakt.exe. Das geht
    ohne Installation. Die Windows-Auswahl bleibt dabei unverändert.
-2. Deine bisherige Galerie aus 0.1.1 oder 0.1.2 öffnet sich automatisch.
-   Für eine neue Galerie ziehe Fotos oder Ordner ins Fenster und wähle
-   „Weiter gestalten“.
-3. Unter „Profil“ findest du deine persönlichen Profile aus 0.9.4 und die
-   25 mitgelieferten Vorlagen. Wähle einen Eintrag und „Profil anwenden“.
-   Die Gestaltung gilt für die aktuelle Szene. Die Bildreihenfolge
-   „Zufällig“ gilt für das ganze Projekt. Strg+Z macht die Änderung rückgängig.
-4. Über „Aufteilung“ wählst du ein bis zehn Fotos. „Dynamische Collage“
+2. Deine bisherige Galerie öffnet sich automatisch. Bei einem leeren
+   Zeitstrahl wechselt die Begrüßung bei jedem Start. Ziehe Fotos oder
+   Ordner ins Fenster oder nutze die Schaltflächen zum Hinzufügen.
+3. Unter „Vorlagen“ findest du 25 mitgelieferte und deine übernommenen
+   Designs. „Eigene“ zeigt die in abstrakt gespeicherten Profile.
+   Klicke eine Karte für die Live-Vorschau mit deinen Fotos an.
+   „Überrasche mich“ wählt eine passende Vorlage. Mit „Noch einmal“
+   probierst du eine weitere aus. „Als Szene übernehmen“ fügt die
+   Gestaltung als neue Szene ein. Erst dann kannst du die Wiedergabe
+   und die Generalprobe starten.
+4. Über „Gestaltung anpassen“ und „Aufteilung“ wählst du ein bis zehn Fotos. „Dynamische Collage“
    variiert die Anzahl während der Wiedergabe. Die Vorschau zeigt beim
    Einrichten zunächst die gewählte Höchstzahl, soweit genug Fotos vorliegen.
 5. Mit „Genau so!“ gibst du der Gestaltung einen Namen und speicherst sie
@@ -55,13 +50,18 @@ Szenen, Uhr und Laufzeiten
 Im Szenenstreifen wählst du mit Strg und Klick einzelne Szenen, mit
 Umschalt und Klick einen Bereich. Strg+A markiert alle, auch auf anderen
 Seiten. Ziehen, „Früher“, „Später“, „Duplizieren“ und Entf wirken auf die
-Auswahl. Beim Löschen aller Szenen bleibt eine neue Startszene mit deinen
-Fotoquellen. Strg+Z macht eine ganze Sammelaktion rückgängig.
+Auswahl. Du kannst alle Szenen löschen. Fotos und Profile bleiben erhalten.
+Strg+Z stellt die gelöschten Szenen gemeinsam wieder her.
 
 Die Zeitfelder zeigen Stunden, Minuten und Sekunden der aktiven Szene.
 Ein geänderter Wert gilt für alle markierten Szenen. „Uhren zentrieren“
 setzt die Uhren mittig in die jeweilige Fläche. Eine einzelne Uhr kannst
-du auch unter „Uhr & Text“ zentrieren.
+du auch unter „Uhr & Text“ zentrieren. Mit „Uhrposition automatisch wechseln“
+blenden Uhr und Datum alle 60 Sekunden gemeinsam an einen neuen Platz über.
+Die Überblendung dauert 1,5 Sekunden. Die Einstellung wird im Profil gespeichert.
+Mit „Uhrposition automatisch wechseln“ starten Uhr und Datum am gewählten
+Platz und blenden bei der Wiedergabe alle 60 Sekunden gemeinsam an eine
+neue Stelle über. In Classic und Mosaic bleiben sie in ihrer eigenen Fläche.
 
 Beispiel für eine Szene von zehn Minuten mit wechselnden Collagen
 
@@ -101,8 +101,9 @@ normale Aufteilung. Wähle über „Aufteilung“ bis zu zehn Fotos.
 Fotos und Formen wechseln. Schalte ihn aus, wenn dein eigener Fototakt
 gelten soll. Die Szenendauer gilt in beiden Fällen.
 
-Überrasche mich
+Zufallseinstellungen
 
+Öffne „Vorlagen“ und dann „Zufallseinstellungen“ für die aktive Szene.
 „Neu würfeln“ variiert die Gestaltung. Schließe vorher die Schlösser für
 die Bereiche, die bleiben sollen. „Alles sperren“ und „Alles entsperren“
 ändern die gesamte Auswahl. „Vorherige Variante“ holt die Gestaltung vor
@@ -135,10 +136,9 @@ Uhr oder erneut auf die ausgewählte Stimmung, um das Muster einzustellen.
 „Nachklang lebt“ bewegt Wellen, Berge mit Wolken und Nebel, Skylines mit
 wechselnden Lichtern, organische und geometrische Formen sowie Sonnenbögen.
 Wähle die Intensität und Geschwindigkeit. Die Bewegung beginnt sehr dezent.
-„Tageszeit einbeziehen“ richtet Licht und Sonnenstand nach der lokalen Uhr.
 „Neue Variante“ erzeugt eine andere Zeichnung. „Varianten wechseln“ steuert
-den eigenen Takt. „Muster beim Fotowechsel“ durchläuft beim Bildwechsel
-die sechs Motive. Diese Schalter sind voneinander unabhängig.
+den eigenen Takt. „Variante wechselt bei Fotowechsel“ schaltet mit jedem
+neuen Foto zum nächsten der sechs Motive. Beide Schalter sind unabhängig.
 
 Unter „Farbwelt“ stehen sieben Quellen zur Auswahl. Du kannst zum Beispiel
 die dominanten Töne aller Fotos, das Hauptfoto oder vier eigene Farben
@@ -146,7 +146,7 @@ verwenden. Bei „Alle · nach Fläche“ wiegen große Bildfelder stärker.
 Es zählt die Aufteilung beim Einblenden. Wähle eine Farbstimmung,
 eine Harmonie und den Kontrast. „Sanfter Farbwechsel“ blendet zwischen
 Paletten über. „Palette einfrieren“ erhält die sichtbaren vier Farben
-auch bei einem Fotowechsel, beim Würfeln und bei anderer Tageszeit.
+auch bei einem Fotowechsel und beim Würfeln.
 
 Der automatische Vorschlag nutzt Farben, Bildschwerpunkte, Horizont und,
 falls verfügbar, Gesichter. Er kann Stadt und Wald nicht sicher unterscheiden.
@@ -155,7 +155,7 @@ sich unter „Erweitert“ ausschalten. Der Bildpuffer bleibt im Arbeitsspeicher
 
 Profile und Sicherungen
 
-Unter „Profil“ kannst du die aktuelle Gestaltung ohne Fotos als eigenes
+Unter „Vorlagen“ kannst du die aktuelle Gestaltung ohne Fotos als eigenes
 Profil speichern. XML exportiert das ausgewählte Profil, ZIP die gesamte
 ausgewählte Liste. Beim Import erhalten gleichnamige Profile einen Zusatz.
 Persönliche Profile aus 0.9.4 werden nur gelesen. Komplexe Filmprogramme,
@@ -165,7 +165,7 @@ Die zusätzlichen Einstellungen von abstrakt stehen im eigenen XML-Abschnitt.
 Ältere Versionen können nur die ihnen bekannten Einstellungen verwenden.
 
 Das Projekt enthält lokale Bildpfade. Bewahre die Fotos separat auf.
-Die Versionen 0.1.1 bis 0.1.3 nutzen dieselbe Projektdatei. Auch beim Start
+Die Versionen 0.1.1 bis 0.1.4 nutzen dieselbe Projektdatei. Auch beim Start
 ohne Installation speichert die App Änderungen dort. Über „Erweitert“
 und „Kopie speichern“ kannst du vor dem Wechsel eine Projektkopie anlegen.
 
@@ -173,11 +173,12 @@ und „Kopie speichern“ kannst du vor dem Wechsel eine Projektkopie anlegen.
   %LOCALAPPDATA%\LichtspielhausAbstrakt\Projekt.xml.bak
   %LOCALAPPDATA%\LichtspielhausAbstrakt\Projekt.xml.0.1.1.bak
   %LOCALAPPDATA%\LichtspielhausAbstrakt\Projekt.xml.0.1.2.bak
+  %LOCALAPPDATA%\LichtspielhausAbstrakt\Projekt.xml.0.1.3.bak
   %LOCALAPPDATA%\LichtspielhausAbstrakt\Profile\
   %LOCALAPPDATA%\LichtspielhausAbstrakt\Profilindex.xml
 
-Beim ersten Überschreiben eines Projekts aus 0.1.1 oder 0.1.2 bleibt eine
-Kopie als .0.1.1.bak oder .0.1.2.bak erhalten. Eine vorhandene Versionskopie
+Beim ersten Überschreiben eines Projekts aus 0.1.1 bis 0.1.3 bleibt eine
+Kopie mit der Versionsnummer erhalten. Eine vorhandene Versionskopie
 bleibt unangetastet. Die Datei .bak enthält jeweils die vorherige Fassung.
 Zum Wiederherstellen kopiere die
 gewünschte Sicherung unter einem neuen Namen mit der Endung .xml und

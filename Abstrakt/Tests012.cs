@@ -126,8 +126,8 @@ namespace Lichtspielhaus {
         e=new Editor(p,Path.Combine(ziel,"Neu.xml"));
         e.W.WindowStartupLocation=WindowStartupLocation.Manual;e.W.Left=e.W.Top=-24000;e.W.ShowActivated=false;e.W.ShowInTaskbar=false;
         e.W.Show();await Warte(()=>e.aktuell!=null&&((Grid)e.W.FindName("Editor")).IsVisible,24000);
-        Klick("4–10 Fotos");Klick("10");await Warte(()=>e.aktuell.Fotos.Length==10,30000);
-        Klick("Zurück zur Gestaltung");Klick("Nachklang Mosaic");await Task.Delay(150);Ausblenden();
+        Klick("Gestaltung anpassen");Klick("4–10 Fotos");Klick("10");await Warte(()=>e.aktuell.Fotos.Length==10,30000);
+        Klick("Zurück zur Anpassung");Klick("Nachklang Mosaic");await Task.Delay(150);Ausblenden();
         var v=e.aktuell;
         Check(v.S.Bilder.Select(a=>a.Pfad).Distinct().Count()==10&&v.Infos.All(i=>i!=null),"10 Bilder und Analyse");
         Check(v.S.Bilder.Select(a=>a.Pfad).SequenceEqual(v.Originale.Select(f=>f.Name)),"Fotozuordnung");
@@ -144,12 +144,12 @@ namespace Lichtspielhaus {
         var option=Kinder<CheckBox>((StackPanel)e.W.FindName("Werkzeuge")).First(x=>(string)x.Content=="Nachklang lebt");
         option.IsChecked=true;option.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
         Check(e.stage.Jetzt.Lebt,"Nachklang lebt");Farbmenue();
-        Klick("Zurück zur Gestaltung");Klick("Museum");Kontext(new Point(3,3),"Rahmen & Abstand");Klick("Mint");
+        Klick("Zurück zur Anpassung");Klick("Museum");Kontext(new Point(3,3),"Rahmen & Abstand");Klick("Mint");
         Check(v.S.Rahmenfarbe=="#86E4D2","Rahmenfarbe");
-        Klick("Zurück zur Gestaltung");Klick("Uhr & Text");
+        Klick("Zurück zur Anpassung");Klick("Uhr & Text");
         var box=Kinder<TextBox>((StackPanel)e.W.FindName("Werkzeuge")).First();box.Text="Abendrot";
         await Task.Delay(130);Kontext(Mitte(e.stage.Oben.Text),"Text");Klick("Gold");Check(v.S.Textfarbe=="#F6BD78","Textfarbe");
-        Klick("Zurück zur Gestaltung");Klick("Bewegung");FotoAusgabe("Bewegung");Klick("Zurück zur Gestaltung");
+        Klick("Zurück zur Anpassung");Klick("Bewegung");FotoAusgabe("Bewegung");Klick("Zurück zur Anpassung");
         Geometrie(v);Filme(v);Farbwelten(v);
         await Animationstests(v);
         Klick("Nachklang Classic");
@@ -166,8 +166,9 @@ namespace Lichtspielhaus {
             Check(a.Fotos.Length>=2&&a.Fotos.Length<=10&&a.Originale.Select(f=>f.Name).Distinct().Count()==a.Fotos.Length,"Dynamische Anzahl");
         }
         Check(zahlen.Count>1,"Anzahl variiert");
-        Klick("Zurück zur Gestaltung");Klick("Profil");Klick("Vorlagen");FotoAusgabe("Profil");
-        Klick("Profil anwenden");await Warte(()=>e.aktuell.Fotos.Length==7,20000);
+        Klick("Zurück zur Anpassung");Klick("Vorlagen");Klick("Living Collage");await Warte(()=>e.stage.Bild.S.Profil=="Living Collage",20000);await Task.Delay(250);FotoAusgabe("Profil");
+        Check(p.Szenen.Count==1&&p.Szene.Profil!="Living Collage","Anprobe ohne Projektänderung");
+        Klick("Als Szene übernehmen");await Warte(()=>e.aktuell.Fotos.Length==7,20000);
         Check(p.Szene.Profil=="Living Collage"&&p.Szene.Dynamisch,"Profil in der Vorschau");
         Check(e.Speichere(),"Neues Projekt speichern");
         var gespeichert=Projekt.Lesen(Path.Combine(ziel,"Neu.xml"),out warn);

@@ -26,10 +26,7 @@ namespace Lichtspielhaus {
         }
     }
     Farbsatz VorschauFarben(){
-        var s=aktuell.S;
-        var farben=Farbsatz.Bestimmen(aktuell,stage.Jetzt==null?null:stage.Jetzt.Rahmen);
-        if(s.Farbwelt.Tageszeit&&String.IsNullOrEmpty(s.Farbwelt.Fixiert))farben=farben.Tageszeit(DateTime.Now.TimeOfDay.TotalHours,s.Palette==3);
-        return farben;
+        return Farbsatz.Bestimmen(aktuell,stage.Jetzt==null?null:stage.Jetzt.Rahmen);
     }
     void Farbwerkzeug(Szene s){
         var kopf=new DockPanel();
@@ -58,7 +55,7 @@ namespace Lichtspielhaus {
             Tools();
         });
         if(fixiert){
-            Notiz("Diese Farben gelten auch für neue Fotos und zu anderen Tageszeiten. Löse die Sperre, um die Farben wieder zu bearbeiten.");
+            Notiz("Diese Farben gelten auch für neue Fotos. Löse die Sperre, um die Farben wieder zu bearbeiten.");
             return;
         }
         Linie();

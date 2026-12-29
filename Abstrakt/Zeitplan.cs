@@ -97,7 +97,8 @@ namespace Lichtspielhaus {
             foreach(var b in ziele)b.NeueAuflage(v.S);
             v=ziele[0].Bild;
         }else foreach(var b in ziele)b.Anzeige(v,true,weich,dauer,szenenwechsel,foto);
-        if(ziele[0].Jetzt.OriginalIntervall>0&&(foto||!original))Zeiten.Foto(Jetzt,ziele[0].Jetzt.OriginalIntervall);
+        if(ziele[0].Jetzt.OriginalIntervall>0&&(foto||!original))
+            Zeiten.Foto(Jetzt,Math.Max(.05,ziele[0].Jetzt.OriginalIntervall-ziele[0].VorschauVorlauf));
         if(Ausgabe!=null)Ausgabe(v,Zeiten.Index);
         if(Aktiv)Planen();
     }

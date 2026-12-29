@@ -109,7 +109,7 @@ namespace Lichtspielhaus {
                 Aufnahme(mosaik,.4);
             }
             Check(frischesBild,name+" wechselt auch im Zweier-Mosaic die Fotos");
-            var p=new Projekt();p.Normal();
+            var p=new Projekt();p.Szenen.Add(new Szene());p.Normal();
             Profilbruecke.Anwenden(p,original.First(x=>x.Name==name));
             Check(p.Szene.Animation==i&&p.Szene.Originalablauf,name+" aus 0.9.4");
             p.Szene.Anzahl=10;p.Szene.Stil=3;
@@ -154,7 +154,7 @@ namespace Lichtspielhaus {
         Klick("Floating Memories");await Task.Delay(450);
         Check(e.P.Szene.Animation==8&&e.P.Szene.Stil==stimmung&&e.P.Szene.Uhr==uhr,"Nur Animation ändern");
         Ausblenden();FotoAusgabe("AlleAnimationen");
-        Klick("Ohne Animation");Klick("Weniger anzeigen");Klick("Zurück zur Gestaltung");
+        Klick("Ohne Animation");Klick("Weniger anzeigen");Klick("Zurück zur Anpassung");
         Check(e.P.Szene.Animation==0,"Animation beenden");
         Console.WriteLine("OK  Zehn Originalanimationen, Pixelvergleich 0.9.4, zehn Fotos, vier Stimmungen, Originaltakt, Quer- und Hochformat, Vorschaukarten");
     }

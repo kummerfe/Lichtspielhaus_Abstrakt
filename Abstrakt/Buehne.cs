@@ -180,6 +180,40 @@ namespace Lichtspielhaus {
         }
         return Blick.Mix(basis,dest,Blick.Weich(zeit/1.6));
     }
+    internal double UhrBewertung(Rect ort){
+        double wert=0;
+        for(int i=0;i<Rahmen.Length;i++){
+            var r=Rahmen[i];
+            var teil=Rect.Intersect(ort,r);
+            if(teil.IsEmpty)continue;
+            if(!r.Contains(ort))wert+=1;
+            var info=Inhalt.Infos[i];
+            if(info==null)continue;
+            var bild=collage==null?Bildort(i,r):r;
+            if(!info.Rahmen.IsEmpty){
+                var f=info.Rahmen;
+                var gesicht=new Rect(bild.X+f.X*bild.Width,bild.Y+f.Y*bild.Height,f.Width*bild.Width,f.Height*bild.Height);
+                if(teil.IntersectsWith(gesicht))wert+=20;
+            }
+            if(teil.Contains(bild.X+info.X*bild.Width,bild.Y+info.Y*bild.Height))wert+=3;
+        }
+        return wert;
+    }
+    // Ein kleines Abbild der aktuellen Collage genügt für die Platzwahl.
+    // Es wird nur beim Positionswechsel erstellt.
+    internal byte[] UhrVorschau(int w,int h){
+        var v=new DrawingVisual();
+        using(var dc=v.RenderOpen()){
+            dc.PushTransform(new ScaleTransform(w/Width,h/Height));
+            SzeneZeichnen(dc);
+            dc.Pop();
+        }
+        var b=new RenderTargetBitmap(w,h,96,96,PixelFormats.Pbgra32);
+        b.Render(v);
+        var p=new byte[w*h*4];
+        b.CopyPixels(p,w*4,0);
+        return p;
+    }
     void SzeneZeichnen(DrawingContext d,double p=1){
         d.DrawRectangle(grund,null,feld);
         if(collage!=null){
@@ -271,6 +305,61 @@ namespace Lichtspielhaus {
  }
  internal class Auflage:FrameworkElement {
     public Szene S;public Rect Uhr=Rect.Empty,Text=Rect.Empty,Schmuck=Rect.Empty;
+    const double Intervall=60, Dauer=1.5;
+    Point von,nach;
+    double beginn,anteil;
+    internal void UhrStart(){
+        von=nach=new Point(S.UhrX,S.UhrY);
+        beginn=0;
+    }
+    internal bool UhrWechsel(double zeit,Tafel tafel){
+        if(!S.UhrAutomatisch||S.Uhr==0||Uhr.IsEmpty)return false;
+        if(zeit>=beginn+Intervall){
+            beginn=Math.Floor(zeit/Intervall)*Intervall;
+            von=nach;
+            nach=Uhrplatz(tafel);
+        }
+        if(beginn==0||von==nach)return false;
+        if(zeit-beginn<Dauer){
+            anteil=Blick.Weich((zeit-beginn)/Dauer);
+        }else{
+            von=nach;
+            anteil=1;
+        }
+        InvalidateVisual();
+        return von!=nach;
+    }
+    Point Uhrplatz(Tafel tafel){
+        var flaeche=Bereich(true);
+        double dx=flaeche.Width-Uhr.Width,dy=flaeche.Height-Uhr.Height;
+        if(Math.Max(dx,dy)<1)return von;
+        const int w=128,h=96;
+        byte[] p=tafel.UhrVorschau(w,h);
+        double best=Double.PositiveInfinity;
+        Point ziel=von;
+        foreach(double x in new[]{.05,.5,.95})foreach(double y in new[]{.05,.5,.95}){
+            double abstand=new Vector((x-von.X)*dx,(y-von.Y)*dy).Length;
+            if(abstand<.25*Math.Max(dx,dy))continue;
+            var ort=new Rect(flaeche.X+x*dx,flaeche.Y+y*dy,Uhr.Width,Uhr.Height);
+            double wert=Text.IntersectsWith(ort)?30:0;
+            if(Schmuck.IsEmpty)wert+=tafel.UhrBewertung(ort);
+            // Je ruhiger und kontrastreicher der Hintergrund, desto besser.
+            int l=(int)(ort.Left*w/ActualWidth),r=Math.Min(w,(int)Math.Ceiling(ort.Right*w/ActualWidth));
+            int o=(int)(ort.Top*h/ActualHeight),u=Math.Min(h,(int)Math.Ceiling(ort.Bottom*h/ActualHeight));
+            double summe=0,quadrate=0;
+            for(int j=o;j<u;j++)for(int i=l;i<r;i++){
+                int k=4*(j*w+i);
+                double helligkeit=(p[k]*.11+p[k+1]*.59+p[k+2]*.30)/255;
+                summe+=helligkeit;quadrate+=helligkeit*helligkeit;
+            }
+            int n=(r-l)*(u-o);
+            double mittel=summe/n;
+            wert+=6*(quadrate/n-mittel*mittel)+(HellerGrund&&!Schmuck.IsEmpty?1-mittel:mittel);
+            wert-=.1*abstand/Math.Max(dx,dy);
+            if(wert<best){best=wert;ziel=new Point(x,y);}
+        }
+        return ziel;
+    }
     public Foto Foto;
     public bool HellerGrund=true;
     static readonly CultureInfo De=CultureInfo.GetCultureInfo("de-AT");
@@ -305,22 +394,16 @@ namespace Lichtspielhaus {
             double wh=analog?dia:u.Width,hh=analog?dia:u.Height*.88;
             double bw=Math.Max(wh,S.Datum?dat.Width:0),bh=hh+(S.Datum?dat.Height+unit*.011:0);
             double mass=Math.Min(1,Math.Min(sicher.Width/bw,(!Schmuck.IsEmpty?.50:1)*sicher.Height/bh));
-            double x=sicher.X+S.UhrX*(sicher.Width-bw*mass),y=sicher.Y+S.UhrY*(sicher.Height-bh*mass);
-            Uhr=new Rect(x,y,bw*mass,bh*mass);
-            d.PushTransform(new MatrixTransform(mass,0,0,mass,x,y));
-            if(analog){
-                d.PushTransform(new TranslateTransform((bw-dia)*.5,0));
-                Analog094.Draw(d,S.Uhr-1,dia,now,S.Sekunde,S.Gleitend,true);d.Pop();
-            }else Malen(d,u,new Point((bw-u.Width)*.5,-dia*.1),hell);
-            if(S.Datum){
-                // Auf dunklen Formen am unteren Rand bleibt das Datum kontrastreich.
-                if(hell&&Uhr.Bottom>Schmuck.Top+.68*Schmuck.Height){
-                    var pill=new Rect((bw-dat.Width)*.5-dia*.05,bh-dat.Height,dat.Width+dia*.1,dat.Height);
-                    d.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(212,255,255,250)),null,pill,dia*.04,dia*.04);
-                }
-                Malen(d,dat,new Point((bw-dat.Width)*.5,bh-dat.Height),hell);
+            var start=new Point(S.UhrX,S.UhrY);
+            bool wechsel=S.UhrAutomatisch&&beginn>0&&von!=nach;
+            if(wechsel){
+                d.PushOpacity(1-anteil);
+                UhrMalen(d,now,von,sicher,mass,bw,bh,dia,u,dat,hell);
+                d.Pop();
+                d.PushOpacity(anteil);
             }
-            d.Pop();
+            UhrMalen(d,now,S.UhrAutomatisch&&beginn>0?nach:start,sicher,mass,bw,bh,dia,u,dat,hell);
+            if(wechsel)d.Pop();
         }
         if(!String.IsNullOrWhiteSpace(S.Text)){
             var r=Bereich(false);
@@ -337,6 +420,24 @@ namespace Lichtspielhaus {
             Malen(d,t,p,hell);
         }
     }
+    void UhrMalen(DrawingContext d,DateTime now,Point ort,Rect sicher,double mass,double bw,double bh,double dia,FormattedText u,FormattedText dat,bool hell){
+            double x=sicher.X+ort.X*(sicher.Width-bw*mass),y=sicher.Y+ort.Y*(sicher.Height-bh*mass);
+            Uhr=new Rect(x,y,bw*mass,bh*mass);
+            d.PushTransform(new MatrixTransform(mass,0,0,mass,x,y));
+            if(S.Uhr>1){
+                d.PushTransform(new TranslateTransform((bw-dia)*.5,0));
+                Analog094.Draw(d,S.Uhr-1,dia,now,S.Sekunde,S.Gleitend,true);d.Pop();
+            }else Malen(d,u,new Point((bw-u.Width)*.5,-dia*.1),hell);
+            if(S.Datum){
+                // Auf dunklen Formen am unteren Rand bleibt das Datum kontrastreich.
+                if(hell&&Uhr.Bottom>Schmuck.Top+.68*Schmuck.Height){
+                    var pill=new Rect((bw-dat.Width)*.5-dia*.05,bh-dat.Height,dat.Width+dia*.1,dat.Height);
+                    d.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(212,255,255,250)),null,pill,dia*.04,dia*.04);
+                }
+                Malen(d,dat,new Point((bw-dat.Width)*.5,bh-dat.Height),hell);
+            }
+            d.Pop();
+    }
     protected override void OnRender(DrawingContext d){Zeichnen(d,DateTime.Now);}
  }
  internal class Buehne:Viewbox {
@@ -346,6 +447,10 @@ namespace Lichtspielhaus {
     public Ansicht Bild {get{return Jetzt==null?null:Jetzt.Inhalt;}}
     readonly DispatcherTimer tick=new DispatcherTimer(DispatcherPriority.Background);
     readonly Stopwatch spielzeit=new Stopwatch();
+    // Die Bildfolge startet bei jedem Foto neu. Die Uhr hat ihren eigenen Takt.
+    readonly Stopwatch uhrzeit=new Stopwatch();
+    bool uhrblende;
+    internal double VorschauVorlauf;
     internal double Musterlauf{get{return spielzeit.Elapsed.TotalSeconds+(Jetzt==null?0:Jetzt.MusterOffset);}}
     int index,voriger=-1;
     long sekunde;
@@ -356,8 +461,9 @@ namespace Lichtspielhaus {
         Feld=new Grid{Width=W,Height=H,ClipToBounds=true,Background=Brushes.Black};
         Oben=new Auflage{IsHitTestVisible=false};Feld.Children.Add(Oben);Child=Feld;
         tick.Tick+=delegate{
-            double t=spielzeit.Elapsed.TotalSeconds;
+            double t=spielzeit.Elapsed.TotalSeconds+VorschauVorlauf;
             if(spielzeit.IsRunning&&Jetzt!=null&&(Jetzt.Laeuft||Jetzt.MusterAktiv(t)))Jetzt.Zeit(t);
+            uhrblende=uhrzeit.IsRunning&&Oben.UhrWechsel(uhrzeit.Elapsed.TotalSeconds,Jetzt);
             if(Jetzt!=null&&Jetzt.HellerGrund!=Oben.HellerGrund){
                 Oben.HellerGrund=Jetzt.HellerGrund;Oben.InvalidateVisual();
             }
@@ -375,27 +481,39 @@ namespace Lichtspielhaus {
         bool bewegt=spielzeit.IsRunning&&Jetzt!=null&&(Jetzt.Laeuft||Jetzt.MusterAktiv(spielzeit.Elapsed.TotalSeconds));
         bool muster=spielzeit.IsRunning&&Jetzt!=null&&Jetzt.Lebt;
         if(!bewegt&&!Gleitet&&!muster&&(Oben.S==null||Oben.S.Uhr==0&&!Oben.S.Text.Contains("{"))){tick.Stop();return;}
-        var zeit=TimeSpan.FromMilliseconds(bewegt||Gleitet?33:muster?100:Math.Max(12,1001-DateTime.Now.Millisecond));
+        var zeit=TimeSpan.FromMilliseconds(bewegt||Gleitet||uhrblende?33:muster||uhrzeit.IsRunning?100:Math.Max(12,1001-DateTime.Now.Millisecond));
         if(tick.Interval!=zeit)tick.Interval=zeit;
         if(!tick.IsEnabled)tick.Start();
     }
     public void Uhrzeit(){tick.Stop();if(IsLoaded)Takt();}
-    public void Standbild(){spielzeit.Stop();Uhrzeit();}
+    public void Standbild(){spielzeit.Stop();uhrzeit.Stop();Uhrzeit();}
+    void UhrEinstellen(Szene s,bool anim){
+        if(!anim||!s.UhrAutomatisch||s.Uhr==0){
+            uhrzeit.Reset();uhrblende=false;
+        }
+        if(!uhrzeit.IsRunning){
+            Oben.UhrStart();
+            if(anim&&s.UhrAutomatisch&&s.Uhr>0)uhrzeit.Start();
+        }
+    }
     internal void NeueAuflage(Szene s){
         // Die Uhr und die Schrift haben keine eigene Bildfolge.
-        Jetzt.Inhalt.S=Oben.S=s;Oben.InvalidateVisual();Uhrzeit();
+        Jetzt.Inhalt.S=Oben.S=s;UhrEinstellen(s,true);Oben.InvalidateVisual();Uhrzeit();
     }
     public void Anzeige(Ansicht v,bool anim,bool weich,double sec,bool szenenwechsel=false,bool fotowechsel=true){
         var old=Jetzt;
         Jetzt=new Tafel(v,W,H,anim,sec,szenenwechsel?null:old);Oben.S=v.S;Oben.Foto=v.Originale.FirstOrDefault();Oben.Schmuck=Jetzt.Schmuck;
+        UhrEinstellen(v.S,anim);
         // Bei kurzen Fotointervallen läuft die Musteruhr über den Bildwechsel hinweg.
         if(weich&&old!=null&&!szenenwechsel)Jetzt.MusterVon(old,spielzeit.Elapsed.TotalSeconds,fotowechsel);
         Oben.HellerGrund=Jetzt.HellerGrund;
         if(weich)voriger=Jetzt.WechselVon(old,sec,++index,voriger,szenenwechsel);
         if(old!=null)Feld.Children.Remove(old);
-        Feld.Children.Insert(0,Jetzt);Oben.InvalidateVisual();spielzeit.Restart();Uhrzeit();
+        Feld.Children.Insert(0,Jetzt);Oben.InvalidateVisual();spielzeit.Restart();
+        if(VorschauVorlauf>0)Jetzt.Zeit(VorschauVorlauf);
+        Uhrzeit();
     }
-    public void Stop(){tick.Stop();spielzeit.Stop();Feld.Children.Clear();Feld.Children.Add(Oben);Jetzt=null;Oben.S=null;Oben.Foto=null;}
+    public void Stop(){tick.Stop();spielzeit.Stop();uhrzeit.Reset();uhrblende=false;Feld.Children.Clear();Feld.Children.Add(Oben);Jetzt=null;Oben.S=null;Oben.Foto=null;}
     public int Hit(Point pt){return Jetzt==null?-1:Array.FindIndex(Jetzt.Rahmen,r=>r.Contains(pt));}
  }
 }

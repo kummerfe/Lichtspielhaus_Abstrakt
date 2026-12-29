@@ -10,14 +10,14 @@ namespace Lichtspielhaus {
     internal static void Zeichnen(DrawingContext d,Rect r,Inhalt info,int muster,int variante,int palette){
         info=info??new Inhalt{R=93,G=130,B=137};
         var farben=Farbsatz.Farben(Farbsatz.RGB(info.R,info.G,info.B),null,palette,new Farbwelt());
-        Zeichnen(d,r,info,muster,variante,farben,0,0,-1);
+        Zeichnen(d,r,info,muster,variante,farben,0,0);
     }
     // Nur der Zeitparameter bewegt ein Motiv. Seine Konturen und Zufallswerte
     // bleiben beim Anhalten, Neuzeichnen und Spiegeln auf mehreren Monitoren gleich.
     internal static void Zeichnen(DrawingContext d,Rect r,Inhalt info,int muster,int variante,Farbsatz farben,
-        double zeit,double staerke,double stunde){
+        double zeit,double staerke){
         if(r.IsEmpty||r.Width<=0||r.Height<=0)return;
-        var blatt=new Blatt(d,r,info??new Inhalt{R=93,G=130,B=137},variante,farben,zeit,staerke,stunde);
+        var blatt=new Blatt(d,r,info??new Inhalt{R=93,G=130,B=137},variante,farben,zeit,staerke);
         d.PushClip(new RectangleGeometry(r));
         d.PushTransform(new TranslateTransform(r.X,r.Y));
         blatt.Zeichnen(muster);
@@ -46,7 +46,7 @@ namespace Lichtspielhaus {
         readonly double w,h,u,linie,kueste;
         readonly Color papier,ton,tinte,akzent;
 
-        readonly double zeit,kraft,stunde;
+        readonly double zeit,kraft;
         const double Kreis=2*Math.PI;
         double Schwingung(double sekunden,double phase){return kraft*Math.Sin(Kreis*zeit/sekunden+phase);}
         static SolidColorBrush Farbe(Color c){
@@ -55,12 +55,12 @@ namespace Lichtspielhaus {
         Brush Ton(double t){return Farbe(t<0?Farbsatz.Mix(ton,tinte,-t):Farbsatz.Mix(ton,papier,t));}
         double Los(double a,double b){return a+(b-a)*rng.NextDouble();}
 
-        internal Blatt(DrawingContext dc,Rect r,Inhalt info,int variante,Farbsatz f,double t,double bewegung,double ortszeit){
+        internal Blatt(DrawingContext dc,Rect r,Inhalt info,int variante,Farbsatz f,double t,double bewegung){
             d=dc;foto=info;w=r.Width;h=r.Height;u=Math.Min(w,h);linie=u*.0018;
             rng=new Random(unchecked((int)(info.Hash^(info.Hash>>32))+variante*1000003));
             kueste=h*Math.Max(.768,Math.Min(.83,.79+.10*(info.Horizont-.5)+.045*(info.Y-.5)));
             ton=f.Ton;papier=f.Papier;tinte=f.Tinte;akzent=f.Akzent;
-            zeit=t;kraft=bewegung;stunde=ortszeit;
+            zeit=t;kraft=bewegung;
         }
 
         internal void Zeichnen(int muster){
@@ -188,7 +188,7 @@ namespace Lichtspielhaus {
             Himmel();
             Scheibe(new Point(w*Los(.68,.87),kueste-u*.08),u*.096,Farbe(akzent),2);
             // Phasen sind ortsfest. Licht geht sanft in verschiedenen Wohnungen an und aus.
-            double sonnenstand=stunde<0?.48:Farbsatz.Tageslicht(stunde);
+            const double sonnenstand=.48;
             var fenster=new Brush[13];
             for(int j=0;j<fenster.Length;j++)
                 fenster[j]=Farbe(Farbsatz.Mix(Farbsatz.Mix(ton,tinte,.78),akzent,j/12.0));
@@ -280,9 +280,9 @@ namespace Lichtspielhaus {
         }
         void Sonne(){
             double y=h-u*.099;
-            double bogen=stunde<0?Kreis*zeit*(.3+.7*kraft)/34:Kreis*(stunde-6)/24;
-            double hoehe=stunde<0&&kraft==0?0:Math.Sin(bogen);
-            double ost=stunde<0?kraft*Math.Cos(bogen):Math.Cos(bogen);
+            double bogen=Kreis*zeit*(.3+.7*kraft)/34;
+            double hoehe=kraft==0?0:Math.Sin(bogen);
+            double ost=kraft*Math.Cos(bogen);
             double x0=w*Los(.33,.67);
             var mitte=new Point(x0-.18*u*ost,y-u*(.19*hoehe-(hoehe<0?.14*-hoehe:0)));
             var stift=new Pen(Ton(.23),linie);

@@ -97,6 +97,7 @@ namespace Lichtspielhaus {
     }
  }
 
+#if !ABSTRAKT
  internal partial class Einstellungen {
     string AktiveBeschreibung(){
         var s=eigene==null?null:eigene.FirstOrDefault(x=>x.Name==Aktiv);
@@ -318,4 +319,5 @@ namespace Lichtspielhaus {
         edit.Children.Add(inhalt);edit.Children.Add(knoepfe);feld.Children.Add(edit);
     }
  }
+#endif
 }

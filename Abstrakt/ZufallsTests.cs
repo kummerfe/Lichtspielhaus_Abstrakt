@@ -10,7 +10,7 @@ namespace Lichtspielhaus {
  internal static partial class Test {
     static void AutomatikTests(){
         var rng=new Random(13);
-        var p=new Projekt();p.Normal();var s=p.Szene;
+        var p=new Projekt();p.Szenen.Add(new Szene());p.Normal();var s=p.Szene;
         s.ImmerAnders=true;s.Dauer=4;s.Zufallszeit=9;s.Fotozeit=2;
         s.Sperren=Lotterie.Alle^1;s.Animation=3;s.Uhr=4;s.Anzahl=5;
         var z=new Zeitplan(p,false);
@@ -22,7 +22,7 @@ namespace Lichtspielhaus {
         var stil=Profilbruecke.Erstellen(p,"Überraschung");
         var xml=Path.Combine(ziel,"Zufallsprofil.xml");
         Profilablage094.Export(xml,stil);
-        var q=new Projekt();q.Normal();Profilbruecke.Anwenden(q,Profilablage094.Import(xml).Single());
+        var q=new Projekt();q.Szenen.Add(new Szene());q.Normal();Profilbruecke.Anwenden(q,Profilablage094.Import(xml).Single());
         Check(q.Szene.Sperren==s.Sperren&&q.Szene.ImmerAnders&&q.Szene.Zufallszeit==9,"Sperren und Takt im XML-Profil");
         s.Sperren=0;
         s.Farbwelt.Fixiert=s.Farbwelt.Eigene;
@@ -38,14 +38,14 @@ namespace Lichtspielhaus {
         AutomatikTests();
         var datei=Path.Combine(ziel,"Zufall.xml");
         var projekt=new Projekt{Mischen=false,Quellen=fotos.Take(5).ToList()};
-        projekt.Normal();
+        projekt.Szenen.Add(new Szene());projekt.Normal();
         projekt.Szene.Stil=1;projekt.Szene.Anzahl=2;projekt.Szene.Uhr=3;
         projekt.Szene.Unbegrenzt=true;
         e=new Editor(projekt,datei);
         e.W.WindowStartupLocation=WindowStartupLocation.Manual;e.W.Left=e.W.Top=-24000;
         e.W.ShowActivated=false;e.W.ShowInTaskbar=false;e.W.Show();
         Func<bool> bereit=()=>e.aktuell!=null&&e.aktuell.S==e.P.Szene&&((Grid)e.W.FindName("Editor")).IsVisible;
-        await Warte(bereit,24000);e.W.UpdateLayout();Klick("Überrasche mich");
+        await Warte(bereit,24000);e.W.UpdateLayout();Klick("Vorlagen");Klick("Zufallseinstellungen");
         var panel=(StackPanel)e.W.FindName("Werkzeuge");
         Func<string,Button> knopf=name=>Kinder<Button>(panel).Single(b=>AutomationProperties.GetName(b)==name);
         Klick("Alles sperren");
@@ -65,7 +65,7 @@ namespace Lichtspielhaus {
         Klick("Neu würfeln");await Warte(()=>bereit()&&e.P.Szene!=vorher,24000);e.W.UpdateLayout();
         Check(e.P.Szene.Sperren==1&&e.P.Szene.ImmerAnders&&e.P.Szene.Zufallszeit==vorher.Zufallszeit,"Würfeln bewahrt Steuerung");
         Check(e.stage.Bild==e.aktuell&&e.aktuell.Originale.Select(f=>f.Name).SequenceEqual(e.P.Szene.Bilder.Take(e.aktuell.Fotos.Length).Select(b=>b.Pfad)),"Vorschau synchron");
-        Klick("Zurück zur Gestaltung");Klick("Überrasche mich");
+        Klick("Zurück zu Vorlagen");Klick("Zufallseinstellungen");
         await Task.Delay(150);Ausblenden();FotoAusgabe("Zufallswahl");
         var gewuerfelt=e.P.Szene;
         Klick("Vorherige Variante");await Warte(()=>bereit()&&e.P.Szene!=gewuerfelt,24000);e.W.UpdateLayout();
@@ -87,7 +87,7 @@ namespace Lichtspielhaus {
         Check(e.stage.Bild.S.Bilder[0].Pfad==pfad&&e.stage.Bild.S.Stil==original.Stil,"Nur Uhr automatisch wechseln");
         Klick("Pausieren");
         Check(e.letzteAutomatik!=null&&e.letzteAutomatik.Uhr==uhr&&e.P.Szene==original&&original.Uhr==3,"Wiedergabe ändert die Quellszene nicht");
-        Klick("Zurück zur Gestaltung");Klick("Überrasche mich");
+        Klick("Zurück zur Gestaltung");Klick("Vorlagen");Klick("Zufallseinstellungen");
         NameTest("Letzte Automatik sichern","Liebling_01","Letzte Variante");
         await Warte(()=>bereit()&&e.P.Szenen.Count==2,24000);
         Check(e.P.Szene.Uhr==uhr&&e.P.Szenen[0].Uhr==3&&!e.P.Szene.ImmerAnders,"Letzte Wiedergabe als neue Szene");
@@ -101,7 +101,7 @@ namespace Lichtspielhaus {
         // und die gerade sichtbare Szene sind dann zwei verschiedene Objekte.
         e.P.Szene.Unbegrenzt=false;e.P.Szene.Dauer=1;e.P.Wiederholen=true;
         e.P.Szenen[0].Text="Zweite Szene";
-        Klick("Zurück zur Gestaltung");Klick("Überrasche mich");Klick("Abspielen");
+        Klick("Zurück zur Gestaltung");Klick("Vorlagen");Klick("Zufallseinstellungen");Klick("Abspielen");
         await Warte(()=>e.stage.Bild.S.Text=="Zweite Szene"&&e.stage.Bild.S.Uhr!=3);
         int sichtbar=e.stage.Bild.S.Uhr;
         NameTest("Als Szene speichern","Liebling_01","Nach Szenenwechsel");

@@ -27,7 +27,9 @@ namespace Lichtspielhaus {
     public Bilder bilder;
     Spiel spiel;
     CancellationTokenSource scan=new CancellationTokenSource(),lesen=new CancellationTokenSource(),klein=new CancellationTokenSource();
-    bool weg,dirty,kleinmodus,vorfuehren,szeneLeiste,block,kompakt,schnell;
+    bool weg,dirty,kleinmodus,vorfuehren,szeneLeiste,block,kompakt;
+    readonly Begruessung begruesst;
+    bool HatFotos{get{return bilder!=null&&bilder.Quelle.Fotos.Count>0;}}
     int seite,start,stiltest=-1;
     public Ansicht aktuell;
     readonly List<Projekt> alt=new List<Projekt>(),neu=new List<Projekt>();
@@ -44,9 +46,10 @@ namespace Lichtspielhaus {
         W.MinWidth=Math.Min(940,work.Width);W.MinHeight=Math.Min(620,work.Height);
         W.Height=Math.Min(W.Height,work.Height*.94);W.Width=Math.Min(work.Width*.96,Math.Max(1120,Math.Min(1820,Math.Round((W.Height-330)*Saal.Format+403))));
         stage=new Buehne(Saal.Format);F<Grid>("Buehnenplatz").Children.Add(stage);
+        begruesst=new Begruessung(P.Hell);F<Grid>("Buehnenplatz").Children.Add(begruesst);
         liveTakt.Tick+=delegate{Live();};
         W.Closed+=delegate{liveTakt.Stop();};
-        Thema();Kopf();Starthilfe();Bedienung();Bindung();
+        Thema();Kopf();Bedienung();Bindung();
         meld.Tick+=delegate{meld.Stop();F<Border>("Hinweis").Visibility=Visibility.Collapsed;};
         W.Loaded+=async delegate{Groesse();await Einlesen();};
         W.SizeChanged+=delegate{Groesse();};
@@ -55,7 +58,7 @@ namespace Lichtspielhaus {
             var res=MessageBox.Show(W,"Änderungen vor dem Schließen speichern?",W.Title,MessageBoxButton.YesNoCancel,MessageBoxImage.Question);
             if(res==MessageBoxResult.Cancel||(res==MessageBoxResult.Yes&&!Speichere()))a.Cancel=true;
         };
-        W.Closed+=delegate{weg=true;scan.Cancel();klein.Cancel();lesen.Cancel();meld.Stop();if(spiel!=null)spiel.Stop();stage.Stop();};
+        W.Closed+=delegate{weg=true;anprobeLaden.Cancel();if(vorlagenSpiel!=null)vorlagenSpiel.Stop();scan.Cancel();klein.Cancel();lesen.Cancel();meld.Stop();if(spiel!=null)spiel.Stop();stage.Stop();};
     }
     void Groesse(){
         if(W.ActualWidth<100)return;
@@ -67,6 +70,7 @@ namespace Lichtspielhaus {
         if(k!=kompakt){kompakt=k;Kopf();Bedienung();if(bilder!=null&&aktuell!=null)Streifen();}
     }
     void Thema(){
+        begruesst.Hell=P.Hell;
         var values=P.Hell?new[]{"F4F6F8","FFFFFF","EFF3F5","182937","506574","CFD9DE","006D64","DDF2ED"}:
            new[]{"13202B","202F3C","182733","F2F7FC","BBCCD6","374F5C","86E4D2","173F43"};
         int n=0;foreach(string key in new[]{"Basis","Box","Eingabe","Ink","Text","Rand","Mint","Markiert"})
@@ -102,26 +106,21 @@ namespace Lichtspielhaus {
     void Farbwechsel(){bool vorher=dirty;P.Hell=!P.Hell;Thema();Kopf();if(!vorher&&!block&&P.Quellen.Count>0){try{P.Speichern(pfad);}catch{Dirty();}}}
     void Kopf(){
         var h=F<StackPanel>("Oben");h.Children.Clear();
-        bool an=F<Grid>("Editor").Visibility==Visibility.Visible;
-        if(an&&!schnell){
-            undo=Knopf("","\uE7A7",()=>Undo(false),"Frei","Rückgängig (Strg+Z)");
-            redo=Knopf("","\uE7A6",()=>Undo(true),"Frei","Wiederholen (Strg+Y)");
-            Add(h,undo);Add(h,redo);
-            Add(h,Knopf(kompakt?"":"Erweitert","\uE713",()=>Seite(3),"Frei","Wiedergabe und Einstellungen"),4,0,9);
-        }
+        undo=Knopf("","\uE7A7",()=>Undo(false),"Frei","Rückgängig (Strg+Z)");
+        redo=Knopf("","\uE7A6",()=>Undo(true),"Frei","Wiederholen (Strg+Y)");
+        Add(h,undo);Add(h,redo);
+        Add(h,Knopf(kompakt?"":"Erweitert","\uE713",()=>Seite(3),"Frei","Wiedergabe und Einstellungen"),4,0,9);
         Add(h,Knopf(P.Hell?"Dunkel":"Hell",P.Hell?"\uE708":"\uE706",Farbwechsel,"","Farbschema umschalten"));
         save=Knopf("Speichern","\uE74E",()=>Speichere(),"Haupt","Aktuelles Projekt speichern (Strg+S)");
-        if(an&&!schnell)Add(h,save,12);
+        Add(h,save,12);
         Status();
     }
-    void Starthilfe(){
-        var t=F<StackPanel>("StartAktionen");t.Children.Clear();
-        Add(t,Knopf("Ordner hinzufügen","\uE8B7",Ordner,"Haupt"));
-        Add(t,Knopf("Fotos hinzufügen","\uEB9F",Dateien),12);
-        Add(t,Knopf("Projekt öffnen","\uE8E5",Oeffnen,"Frei"),8);
-        var c=F<CheckBox>("Rekursiv");c.IsChecked=P.Unterordner;
-        c.Click+=delegate{Merken();P.Unterordner=c.IsChecked==true;if(P.Quellen.Count>0)NeuLesen();};
-        F<TextBlock>("StartText").Text="Ziehe Fotos oder ganze Fotoordner hierher.";
+    void Leer(){
+        lesen.Cancel();aktuell=null;stage.Stop();spiel=null;
+        if(kleinmodus){kleinmodus=false;F<Border>("Panel").Visibility=F<Border>("LeisteUnten").Visibility=Visibility.Visible;}
+        begruesst.Fotos=HatFotos;begruesst.Visibility=Visibility.Visible;
+        stage.Visibility=Visibility.Collapsed;szeneLeiste=true;
+        Live();Bedienung();
     }
     void Bedienung(){
         var a=F<StackPanel>("Aktionen");var b=F<StackPanel>("Transport");var c=F<StackPanel>("Rechts");
@@ -132,19 +131,13 @@ namespace Lichtspielhaus {
         Add(b,Knopf("","\uE892",Zurueck,"Frei","Vorheriges Bild"));
         play=Knopf("","\uE768",Wiedergabe,"Spezial","Wiedergabe starten oder pausieren (Leertaste)");Add(b,play);
         Add(b,Knopf("","\uE893",Weiter,"Frei","Nächste Bilder"));
-        if(schnell){
-            b.Children.Clear();
-            if(!kompakt)Add(a,T(bilder.Quelle.Fotos.Count+(bilder.Quelle.Fotos.Count==1?" Bild":" Bilder"),15,"Text"),14);
-            Add(c,Knopf("Weiter gestalten","\uE790",Gestalten,"Spezial"));
-            Add(c,Knopf("Als Bildschirmschoner verwenden","\uE73E",Aktivieren,"Haupt"),10);
-            PlayStatus();return;
-        }
         if(kleinmodus)Add(c,Knopf("Gestalten","\uE790",Minimal,"Frei","Werkzeuge einblenden"));
         else Add(c,Knopf("","\uE8A7",Minimal,"Frei","Große Vorschau (Strg+M)"));
         Add(c,Knopf(kompakt?"":"Vollbild","\uE740",Voll,"Frei","Vollbild testen (F11)"));PlayStatus();
     }
     void PlayStatus(){
         bool laeuft=spiel!=null&&spiel.Aktiv;
+        F<StackPanel>("Transport").IsEnabled=F<StackPanel>("Aktionen").IsEnabled=F<StackPanel>("Rechts").IsEnabled=aktuell!=null&&anprobeProfil==null;
         ((TextBlock)((StackPanel)play.Content).Children[0]).Text=laeuft?"\uE769":"\uE768";
         string aktion=vorfuehren?"Probe beenden":"Generalprobe";
         if(!kompakt)((TextBlock)((StackPanel)probe.Content).Children[1]).Text=aktion;
@@ -162,11 +155,18 @@ namespace Lichtspielhaus {
     }
     async void Undo(bool vor){
         var von=vor?neu:alt;var zu=vor?alt:neu;
-        if(von.Count==0)return;
+        if(von.Count==0||block)return;
+        AnprobeEnde();
         Halt(false);voriges.Clear();zu.Add(AuswahlKopie());var ziel=von.Last();von.RemoveAt(von.Count-1);
         bool neuLaden=P.Unterordner!=ziel.Unterordner||!P.Quellen.SequenceEqual(ziel.Quellen)||!P.Aus.SequenceEqual(ziel.Aus);
-        ziel.Hell=P.Hell;P=ziel;AuswahlLaden(ziel);F<CheckBox>("Rekursiv").IsChecked=P.Unterordner;Dirty();
-        if(neuLaden||bilder==null)await Einlesen();else{bilder.Zufall=P.Mischen;bilder.Neustart();await Aktiviere(true);Tools();Streifen();}
+        ziel.Hell=P.Hell;P=ziel;AuswahlLaden(ziel);Dirty();
+        if(neuLaden||bilder==null)await Einlesen();
+        else{
+            bilder.Zufall=P.Mischen;bilder.Neustart();
+            if(P.Szene==null||!HatFotos){Leer();seite=0;}
+            else{await Aktiviere(true);if(seite==5)seite=0;}
+            Tools();Streifen();
+        }
     }
     void Info(string text,int ms=3200){
         meld.Stop();F<TextBlock>("Meldung").Text=text;F<Border>("Hinweis").Visibility=Visibility.Visible;
@@ -187,7 +187,7 @@ namespace Lichtspielhaus {
         if(dlg.ShowDialog(W)!=true)return;
         string warn;var p=Projekt.Lesen(dlg.FileName,out warn);if(warn!=""){Fehler(warn);return;}
         if(dirty&&MessageBox.Show(W,"Projekt wechseln und die ungespeicherten Änderungen verwerfen?",W.Title,MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
-        Halt(false);schnell=false;P=p;letzteAutomatik=null;alt.Clear();neu.Clear();Dirty();Thema();F<CheckBox>("Rekursiv").IsChecked=P.Unterordner;NeuLesen();
+        Halt(false);P=p;letzteAutomatik=null;alt.Clear();neu.Clear();Dirty();Thema();NeuLesen();
     }
     void Dateien(){
         var dlg=new OpenFileDialog{Title="Fotos hinzufügen",Multiselect=true,Filter="Fotos|*.jpg;*.jpeg;*.jpe;*.jfif;*.tiff;*.tif;*.png;*.gif;*.bmp;*.heic;*.heif;*.webp;*.avif"};
@@ -206,43 +206,35 @@ namespace Lichtspielhaus {
         var neuQ=pfade.Where(q=>Sammlung.Bild(q)||Directory.Exists(q)).Distinct(StringComparer.OrdinalIgnoreCase)
             .Where(q=>!P.Quellen.Contains(q,StringComparer.OrdinalIgnoreCase)||P.Aus.Contains(q,StringComparer.OrdinalIgnoreCase)).ToList();
         if(neuQ.Count==0){string text="Diese Auswahl ist bereits enthalten oder enthält keine unterstützten Fotos.";
-            if(aktuell==null)F<TextBlock>("StartText").Text=text;else Info(text);return;}
-        if(aktuell==null&&P.Quellen.Count==0)schnell=true;
+            Info(text);return;}
         Merken();foreach(var q in neuQ){if(!P.Quellen.Contains(q,StringComparer.OrdinalIgnoreCase))P.Quellen.Add(q);P.Aus.RemoveAll(x=>string.Equals(x,q,StringComparison.OrdinalIgnoreCase));}
         start=0;szeneLeiste=false;NeuLesen();
     }
     async void NeuLesen(){await Einlesen();}
     public async Task Einlesen(){
-        Halt(false);scan.Cancel();scan=new CancellationTokenSource();var token=scan.Token;
+        AnprobeEnde();Halt(false);scan.Cancel();scan=new CancellationTokenSource();var token=scan.Token;
         klein.Cancel();lesen.Cancel();voriges.Clear();
         block=true;
-        F<TextBlock>("StartText").Text="Fotos werden eingelesen …";
-        if(aktuell!=null)Info("Fotos werden eingelesen …");
+        if(P.Quellen.Count>0)Info("Fotos werden eingelesen …");
         F<Grid>("Editor").IsEnabled=false;
         var p=P.Kopie();
         try{
             var q=await Task.Run(()=>Sammlung.Lesen(p,token),token);token.ThrowIfCancellationRequested();
             bilder=new Bilder(q,P.Mischen);aktuell=null;spiel=null;stage.Stop();
-            if(q.Fotos.Count>0)await Aktiviere(true);
+            if(HatFotos&&P.Szene!=null)await Aktiviere(true);
             token.ThrowIfCancellationRequested();block=false;F<Grid>("Editor").IsEnabled=true;
-            bool da=aktuell!=null&&aktuell.Fotos.Length>0;
-            F<Border>("Start").Visibility=da?Visibility.Collapsed:Visibility.Visible;
-            F<Grid>("Editor").Visibility=da?Visibility.Visible:Visibility.Collapsed;
-            Kopf();
-            if(!da){
-                schnell=false;kleinmodus=false;F<Border>("Panel").Visibility=F<Border>("LeisteUnten").Visibility=Visibility.Visible;Bedienung();
-                F<TextBlock>("StartText").Text=P.Quellen.Count==0?"Ziehe Fotos oder ganze Fotoordner hierher.":"Keine lesbaren Fotos gefunden. Wähle andere Fotos oder prüfe die Ordner.";
-                var h=F<StackPanel>("StartAktionen");
-                if(h.Children.Count>3)h.Children.RemoveAt(3);
-                if(P.Quellen.Count>0)Add(h,Knopf("Quellen löschen","",()=>{Merken();P.Quellen.Clear();P.Aus.Clear();NeuLesen();},"Frei","Nur Verweise entfernen"));
-                return;
+            if(aktuell==null||aktuell.Fotos.Length==0){
+                Leer();seite=HatFotos?5:0;profilgruppe=0;profilwahl=null;
+                if(!HatFotos&&P.Quellen.Count>0)Info("Keine lesbaren Fotos gefunden. Wähle andere Fotos oder prüfe die Ordner.");
             }
-            if(schnell){kleinmodus=true;F<Border>("Panel").Visibility=F<Border>("LeisteUnten").Visibility=Visibility.Collapsed;Bedienung();Spielen(false);}
-            Tools();Streifen();Info(q.Fotos.Count.ToString("N0",System.Globalization.CultureInfo.GetCultureInfo("de-AT"))+(q.Fotos.Count==1?" Bild":" Bilder")+(q.Fehler>0?"   ·   "+q.Fehler+" Quellen nicht erreichbar":"   ·   Bereit"));
+            else{if(seite==5)seite=0;szeneLeiste=false;}
+            Kopf();Tools();Streifen();
+            if(!HatFotos)return;
+            Info(q.Fotos.Count.ToString("N0",System.Globalization.CultureInfo.GetCultureInfo("de-AT"))+(q.Fotos.Count==1?" Bild":" Bilder")+(q.Fehler>0?"   ·   "+q.Fehler+" Quellen nicht erreichbar":"   ·   Bereit"));
         }catch(OperationCanceledException){}
     }
     public async Task Aktiviere(bool original){
-        if(bilder==null)return;
+        if(bilder==null||P.Szene==null)return;
         lesen.Cancel();lesen=new CancellationTokenSource();var token=lesen.Token;
         try{
             var a=await bilder.Folge(P.Szene,original,aktuell,kante,token);
@@ -254,8 +246,12 @@ namespace Lichtspielhaus {
                 if(jetzt.Pfad==a.S.Bilder[i].Pfad)a.S.Bilder[i]=jetzt;
             }
             aktuell=a;P.Szene.Bilder=a.S.Bilder;aktuell.S=P.Szene;
-            stage.Anzeige(a,false,!original,P.Szene.Dauer);Live();
+            stage.Anzeige(a,false,!original,P.Szene.Dauer);ZeigeBuehne();
         }catch(OperationCanceledException){}
+    }
+    void ZeigeBuehne(){
+        begruesst.Visibility=Visibility.Collapsed;stage.Visibility=Visibility.Visible;
+        PlayStatus();Live();
     }
     void NeuZeichnen(){
         if(aktuell==null)return;aktuell.S=P.Szene;stage.Anzeige(aktuell,false,false,P.Szene.Dauer);Live();
@@ -275,7 +271,7 @@ namespace Lichtspielhaus {
     }
     int spielIndex;
     void Spielen(bool test){
-        if(aktuell==null||block)return;
+        if(aktuell==null||block||anprobeProfil!=null)return;
         lesen.Cancel();lesen=new CancellationTokenSource();spielIndex=P.Aktiv;
         spiel=new Spiel(bilder,new List<Buehne>{stage},kante);
         spiel.Ausgabe=(a,i)=>{spielIndex=i;Live();if(test)Info("Generalprobe   ·   "+P.Szenen[i].Name,1250);};
@@ -291,26 +287,23 @@ namespace Lichtspielhaus {
     void Probe(){if(vorfuehren){Halt(false);return;}Halt();Spielen(true);}
     void Wiedergabe(){if(spiel!=null&&spiel.Aktiv)Halt();else Spielen(false);}
     async void Weiter(){
-        if(block||aktuell==null)return;Halt();Merken();if(voriges.Count>5)voriges.Clear();voriges.Push(aktuell.Kopie());
-        await Aktiviere(false);if(seite==0||seite==8||seite==14)Tools();if(szeneLeiste)Streifen();
+        if(block||aktuell==null||anprobeProfil!=null)return;Halt();Merken();if(voriges.Count>5)voriges.Clear();voriges.Push(aktuell.Kopie());
+        await Aktiviere(false);if(seite==15||seite==8||seite==14)Tools();if(szeneLeiste)Streifen();
     }
     void Zurueck(){
-        if(aktuell==null)return;Halt();
+        if(aktuell==null||anprobeProfil!=null)return;Halt();
         if(voriges.Count==0){Info("Noch kein vorheriges Bild.");return;}
         Merken();aktuell=voriges.Pop();P.Szenen[P.Aktiv]=aktuell.S;NeuZeichnen();Tools();
     }
     void Voll(){
-        if(aktuell==null||block)return;Halt();
+        if(aktuell==null||block||anprobeProfil!=null)return;Halt();
         new Saal().Start(P.Kopie(),bilder.Quelle,delegate{W.Activate();});
     }
     void Aktivieren(){
-        Halt();if(!Speichere())return;Einrichten.Aktivieren(W);if(schnell)Gestalten();
-    }
-    void Gestalten(){
-        Halt();schnell=false;kleinmodus=true;Minimal();Kopf();Tools();Streifen();
+        Halt();if(!Speichere())return;Einrichten.Aktivieren(W);
     }
     void Minimal(){
-        if(schnell){Gestalten();return;}
+        if(aktuell==null||anprobeProfil!=null)return;
         kleinmodus=!kleinmodus;F<Border>("Panel").Visibility=F<Border>("LeisteUnten").Visibility=kleinmodus?Visibility.Collapsed:Visibility.Visible;
         Bedienung();Live();
     }

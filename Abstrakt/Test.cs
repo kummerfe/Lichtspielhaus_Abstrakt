@@ -105,6 +105,14 @@ namespace Lichtspielhaus {
         e=new Editor(p,pfad);
         e.W.WindowStartupLocation=WindowStartupLocation.Manual;e.W.Left=e.W.Top=-24000;e.W.ShowActivated=false;e.W.ShowInTaskbar=false;
         e.W.Show();await Task.Delay(500);FotoAusgabe("Start");
+        var kombinationen=new HashSet<string>();
+        for(int i=0;i<30;i++){
+            var start=new Begruessung(false,i);
+            start.Measure(new Size(500,250));start.Arrange(new Rect(0,0,500,250));
+            var pixels=Pixel(start,500,250);
+            kombinationen.Add(Convert.ToBase64String(System.Security.Cryptography.SHA256.Create().ComputeHash(pixels)));
+        }
+        Check(kombinationen.Count==30,"30 Begrüßungsvarianten");
         var version=(TextBlock)e.W.FindName("Version");
         Check(e.W.Title==Edition.Titel&&version.Text==Edition.Bezeichnung,"Titel und Versionsname");
         string sub=Directory.CreateDirectory(Path.Combine(ordner,"Unterordner")).FullName;
@@ -123,7 +131,7 @@ namespace Lichtspielhaus {
             fotos=Directory.GetFiles(root,"*",SearchOption.AllDirectories).Where(Sammlung.Bild).OrderBy(f=>f,StringComparer.OrdinalIgnoreCase).ToArray();
             p.Quellen.Add(root);
         }else{fotos=Directory.GetFiles(ordner);p.Quellen.Add(ordner);}
-        p.Szene.Stil=1;p.Szene.Uhr=0;p.Szene.Anzahl=3;
+        p.Szenen.Add(new Szene());p.Szene.Stil=1;p.Szene.Uhr=0;p.Szene.Anzahl=3;
         if(fotos.Length<6)throw new ArgumentException("Für den Galerietest bitte mindestens sechs Fotos bereitstellen.");
         int[] index=Enumerable.Range(0,6).Select(i=>(int)((long)i*fotos.Length/6)).ToArray();
         // Optional können für reproduzierbare Ansichten sechs Bildnummern angegeben werden.
@@ -141,12 +149,12 @@ namespace Lichtspielhaus {
         var oben=(StackPanel)e.W.FindName("Oben");
         Check(version.IsVisible&&version.TranslatePoint(new Point(version.ActualWidth,0),e.W).X<=oben.TranslatePoint(new Point(),e.W).X,"Platz für die Version im kompakten Fenster");
         e.W.Width=breit;e.W.Height=914;await Task.Delay(200);
-        Klick("Duo");await Warte(()=>e.aktuell.Fotos.Length==2);
+        Klick("Gestaltung anpassen");Klick("Duo");await Warte(()=>e.aktuell.Fotos.Length==2);
         Klick("Einzelbild");await Warte(()=>e.aktuell.Fotos.Length==1);
         await e.Setze(fotos[index[3]],0);
         Klick("Nachklang Classic");Klick("Uhr & Text");Klick("Elegance");
         await Task.Delay(220);FotoAusgabe("Nachklang");
-        Klick("Zurück zur Gestaltung");Klick("Pur");Klick("Uhr & Text");Klick("Digital");Klick("Zurück zur Gestaltung");
+        Klick("Zurück zur Anpassung");Klick("Pur");Klick("Uhr & Text");Klick("Digital");Klick("Zurück zur Anpassung");
         await e.Setze(fotos[index[4]],0);e.P.Szene.UhrX=.055;e.P.Szene.UhrY=.875;
         Klick("Große Vorschau (Strg+M)");await Task.Delay(200);FotoAusgabe("Gross");Klick("Gestalten");
         Klick("Meine Fotos");await Task.Delay(140);FotoAusgabe("Fotos");
@@ -154,7 +162,7 @@ namespace Lichtspielhaus {
         Check(((UniformGrid)e.W.FindName("Streifen")).Children.Count>=1,"Dateifilter");feld.Text="";
         Klick("Zurück zur Gestaltung");
         Klick("Erweitert");await Task.Delay(80);FotoAusgabe("Erweitert");Klick("Zurück zur Gestaltung");
-        Klick("Trio");await Warte(()=>e.aktuell.Fotos.Length==3);var name=e.P.Szene.Bilder[1].Pfad;
+        Klick("Gestaltung anpassen");Klick("Trio");await Warte(()=>e.aktuell.Fotos.Length==3);var name=e.P.Szene.Bilder[1].Pfad;
         e.Tausche(1,0);Check(name==e.P.Szene.Bilder[0].Pfad,"Tausch");
         e.P.Szene.Bilder[0].Zoom=2.2;
         var kopie=e.P.Szene.Kopie();kopie.Name="Zweite Szene";kopie.Anzahl=1;kopie.Bilder[0]=new Ausschnitt{Pfad=fotos[index[5]]};kopie.Text="Abendrot";kopie.TextGroesse=10;kopie.TextX=.05;kopie.TextY=.9;kopie.Uhr=0;
@@ -196,15 +204,22 @@ namespace Lichtspielhaus {
         e.W.WindowStartupLocation=WindowStartupLocation.Manual;e.W.Left=e.W.Top=-24000;e.W.ShowActivated=false;e.W.ShowInTaskbar=false;
         e.W.Show();await Task.Delay(150);
         e.Hinzufuegen(new[]{Path.Combine(ordner,"0.png")});
-        await Warte(()=>e.aktuell!=null&&((Grid)e.W.FindName("Editor")).IsVisible);await Task.Delay(120);
-        Check(((Border)e.W.FindName("Panel")).Visibility==Visibility.Collapsed,"Schnellstart");
-        Ausblenden();FotoAusgabe("Schnell");Klick("Weiter gestalten");
-        Check(((Border)e.W.FindName("Panel")).Visibility==Visibility.Visible,"Weiter gestalten");
+        await Warte(()=>e.bilder!=null&&e.bilder.Quelle.Fotos.Count==1);
+        e.W.UpdateLayout();
+        Check(e.P.Szenen.Count==0&&e.aktuell==null,"Import ohne Szene");
+        Check(e.Speichere()&&Projekt.Lesen(Path.Combine(ziel,"Schnell.xml"),out warn).Szenen.Count==0,"Leeres Projekt gespeichert");
+        Check(Kinder<Button>(e.W).Where(b=>new[]{"Generalprobe","Abspielen"}.Contains(System.Windows.Automation.AutomationProperties.GetName(b))).All(b=>!b.IsEnabled),"Wiedergabe gesperrt");
+        Klick("Überrasche mich");await Warte(()=>e.stage.Bild!=null);
+        var erste=e.stage.Bild.S.Profil;
+        Klick("Noch einmal");await Warte(()=>e.stage.Bild!=null&&e.stage.Bild.S.Profil!=erste);
+        Check(e.P.Szenen.Count==0&&e.aktuell==null,"Unverbindliche Anprobe");
+        await Task.Delay(1300);Ausblenden();FotoAusgabe("Vorlagen");Klick("Als Szene übernehmen");
+        Check(e.P.Szenen.Count==1&&e.aktuell.S==e.P.Szene,"Erste Szene");
         await e.ExternSetze(Path.Combine(ordner,"1.png"),0);
         Check(e.bilder.Quelle.Fotos.Count==2&&e.P.Szene.Bilder[0].Pfad.EndsWith("1.png"),"Datei direkt im Rahmen");
         string kaputt=Path.Combine(sub,"defekt.png");File.WriteAllText(kaputt,"kaputt");
         Check(Foto.Laden(kaputt,120)==null,"Unlesbare Datei");
-        Klick("Museum");NameTest("Genau so!","Museum_01","Meine Küste");
+        Klick("Szenen");NameTest("Umbenennen",e.P.Szene.Name,"Meine Küste");
         Check(e.P.Szenen.Count==1&&e.P.Szene.Name=="Meine Küste","Keine doppelte Startszene");
         NameTest("Neue Szene","Szene_01","Wellen");
         await Warte(()=>e.P.Szenen.Count==2&&e.aktuell.S.Name=="Wellen");await Task.Delay(140);
@@ -213,7 +228,7 @@ namespace Lichtspielhaus {
         Klick("Szene entfernen");await Warte(()=>e.P.Szenen.Count==1);
         await Task.Delay(140);Klick("Rückgängig (Strg+Z)");await Warte(()=>e.P.Szenen.Count==2);
         await Task.Delay(140);Klick("Wiederholen (Strg+Y)");await Warte(()=>e.P.Szenen.Count==1);
-        Check(e.Speichere(),"Schnellstart speichern");e.W.Close();
+        Check(e.Speichere(),"Erste Szene speichern");e.W.Close();
         await Neues(fotos);
         if(lang)Dauertest(fotos);
         await ZeitTests(fotos);
@@ -226,7 +241,7 @@ namespace Lichtspielhaus {
         Check(Programm.Befehl(new[]{"/p:78"},out parent)=="p"&&parent.ToInt64()==78,"Vorschauargument");
         Check(Programm.Befehl(new[]{"/S"},out parent)=="s","Startargument");
         Check(Programm.Befehl(new[]{"/c:13"},out parent)=="c","Konfigurationsargument");
-        Console.WriteLine("OK: Schnellstart, direkter Import, Namen, Reihenfolge, Wiederherstellen, ungültige Dateien");
+        Console.WriteLine("OK: Vorlagen, direkter Import, Namen, Reihenfolge, Wiederherstellen, ungültige Dateien");
         Console.WriteLine("OK: Probe, zwei Vollbildfenster, Windows-Vorschau. "+checks+" Prüfungen.");
     }
     [STAThread] public static int Main(string[] args){
@@ -236,6 +251,7 @@ namespace Lichtspielhaus {
             string warn;
             var p=Projekt.Lesen(Projekt.Pfad,out warn);
             var lib=new Profilbruecke(Projekt.Pfad,Optionen.Datei);
+            if(p.Szene==null)p.Szenen.Add(new Szene());
             foreach(var v in lib.Klassik.Concat(lib.Eigene))Profilbruecke.Anwenden(p.Kopie(),v);
             Console.WriteLine("Projekt vorhanden: {0}, Szenen: {1}, persönliche Profile 0.9.4: {2}, eigene Profile: {3}",
                 File.Exists(Projekt.Pfad),p.Szenen.Count,lib.Klassik.Count,lib.Eigene.Count);

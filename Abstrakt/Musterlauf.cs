@@ -12,14 +12,13 @@ namespace Lichtspielhaus {
     Farbsatz zielton;
     Farbsatz? startton;
     double letzteZeichnung=-1;
-    int letzteMinute=-1;
     DrawingGroup muster,alt;
     Rect letzteTafel;
     double Blende{get{return Math.Min(1.15,.74*Inhalt.S.Musterzeit);}}
     int Nummer(double t){return Inhalt.S.MusterUhr?(int)((t+MusterOffset)/Inhalt.S.Musterzeit):0;}
     internal int MusterNummer{get{return Nummer(zeit);}}
     internal int Motiv{get{return Nachklang.Motiv(musterfoto,motiv,unchecked(Inhalt.S.Variante+MusterNummer));}}
-    internal Farbsatz AktuelleFarben{get{return Farben(zeit,DateTime.Now.TimeOfDay.TotalHours);}}
+    internal Farbsatz AktuelleFarben{get{return startton.HasValue?startton.Value.Bis(zielton,Blick.Weich(zeit/1.35)):zielton;}}
     internal bool HellerGrund{get{return !Schmuck.IsEmpty&&Farbsatz.Grau(AktuelleFarben.Papier)>=140;}}
     internal void MusterStart(){
         if(Schmuck.IsEmpty)return;
@@ -46,37 +45,28 @@ namespace Lichtspielhaus {
             }
         }
     }
-    Farbsatz Farben(double t,double stunde){
-        var s=Inhalt.S;
-        var farben=s.Farbwelt.Tageszeit&&String.IsNullOrEmpty(s.Farbwelt.Fixiert)?
-            zielton.Tageszeit(stunde,s.Palette==3):zielton;
-        return startton.HasValue?startton.Value.Bis(farben,Blick.Weich(t/1.35)):farben;
-    }
-    public bool Lebt{get{return !Schmuck.IsEmpty&&(Inhalt.S.Lebt||Inhalt.S.MusterUhr||Inhalt.S.Farbwelt.Tageszeit||startton.HasValue);}}
+    public bool Lebt{get{return !Schmuck.IsEmpty&&(Inhalt.S.Lebt||Inhalt.S.MusterUhr||startton.HasValue);}}
     internal bool MusterAktiv(double t){
         if(!Lebt)return false;
-        return Inhalt.S.Lebt||startton.HasValue||alt!=null||Nummer(t)!=nummer||
-            (Inhalt.S.Farbwelt.Tageszeit&&DateTime.Now.Minute!=letzteMinute);
+        return Inhalt.S.Lebt||startton.HasValue||alt!=null||Nummer(t)!=nummer;
     }
     void Farbe(DrawingContext d){
         var s=Inhalt.S;
         var welt=s.Farbwelt;
         double seit=zeit+MusterOffset;
         int n=Nummer(zeit);
-        DateTime jetzt=welt.Tageszeit?DateTime.Now:DateTime.MinValue;
         // Für Kamera- und Übergangsframes statische Zeichnungen wiederverwenden.
         bool neu=n!=nummer;
         if(letzteTafel!=Schmuck)alt=null;
         else if(neu)alt=muster;
-        if(muster==null||neu||letzteTafel!=Schmuck||letzteMinute!=jetzt.Minute||
+        if(muster==null||neu||letzteTafel!=Schmuck||
             (s.Lebt||startton.HasValue)&&seit!=letzteZeichnung){
             if(zeit>=1.35)startton=null;
-            nummer=n;letzteZeichnung=seit;letzteMinute=jetzt.Minute;letzteTafel=Schmuck;
+            nummer=n;letzteZeichnung=seit;letzteTafel=Schmuck;
             muster=new DrawingGroup();
-            double stunde=welt.Tageszeit?jetzt.TimeOfDay.TotalHours:-1;
             double kraft=!s.Lebt?0:welt.Intensitaet==0?.23:welt.Intensitaet==1?.56:1;
             using(var dc=muster.Open())Nachklang.Zeichnen(dc,Schmuck,musterfoto,motiv,unchecked(s.Variante+n),
-                Farben(zeit,stunde),seit*(.01*welt.Tempo),kraft,stunde);
+                AktuelleFarben,seit*(.01*welt.Tempo),kraft);
             muster.Freeze();
         }
         double p=Blick.Weich((seit-n*(double)s.Musterzeit)/Blende);
