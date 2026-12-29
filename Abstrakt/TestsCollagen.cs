@@ -32,7 +32,7 @@ namespace Lichtspielhaus {
         }
     }
     static async Task WenigeFotos(Ansicht v){
-        int durchlauf=Environment.GetCommandLineArgs().Contains("lang")?15:4;
+        int durchlauf=Environment.GetCommandLineArgs().Any(arg=>arg=="lang"||arg=="--lang")?15:4;
         foreach(int n in new[]{1,2})foreach(int stil in new[]{0,3}){
             var quelle=new Sammlung();
             quelle.Fotos.AddRange(v.Originale.Take(n).Select(f=>f.Name));
@@ -97,6 +97,18 @@ namespace Lichtspielhaus {
             var wechsel=await start.OriginalFolge(e.bilder,384,CancellationToken.None);
             Check(wechsel.Fotos.Length==1&&wechsel.Originale[0].Name!=v.Originale[0].Name,name+" mit nur einem Platz");
             Aufnahme(new Tafel(wechsel,320,180,true,10,start),.7);
+            var duo=v.S.Kopie();duo.Stil=3;duo.Anzahl=duo.Minimum=2;duo.Dynamisch=false;
+            duo.Animation=i;duo.Originalablauf=true;
+            var paar=new Ansicht(duo,v.Fotos.Take(2).ToArray(),v.Infos.Take(2).ToArray(),v.Originale.Take(2).ToArray());
+            var mosaik=new Tafel(paar,320,180,true,10);
+            bool frischesBild=false;
+            for(int j=0;j<4&&!frischesBild;j++){
+                var weiter=await mosaik.OriginalFolge(e.bilder,384,CancellationToken.None);
+                frischesBild=weiter.Originale.Any(f=>paar.Originale.All(alt=>alt.Name!=f.Name));
+                mosaik=new Tafel(weiter,320,180,true,10,mosaik);
+                Aufnahme(mosaik,.4);
+            }
+            Check(frischesBild,name+" wechselt auch im Zweier-Mosaic die Fotos");
             var p=new Projekt();p.Normal();
             Profilbruecke.Anwenden(p,original.First(x=>x.Name==name));
             Check(p.Szene.Animation==i&&p.Szene.Originalablauf,name+" aus 0.9.4");

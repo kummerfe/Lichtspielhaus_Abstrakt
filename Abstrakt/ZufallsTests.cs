@@ -81,7 +81,8 @@ namespace Lichtspielhaus {
         e.P.Szene.Sperren=Lotterie.Alle^(1<<3);
         e.P.Szene.Zufallszeit=1;
         var original=e.P.Szene;var pfad=original.Bilder[0].Pfad;
-        Klick("Abspielen");await Warte(()=>e.stage.Bild.S.Uhr!=original.Uhr,8000);
+        Klick("Abspielen");var laufend=e.stage.Jetzt;await Warte(()=>e.stage.Bild.S.Uhr!=original.Uhr,8000);
+        Check(e.stage.Jetzt==laufend,"Neue Uhr ohne Neustart der Animation");
         int uhr=e.stage.Bild.S.Uhr;
         Check(e.stage.Bild.S.Bilder[0].Pfad==pfad&&e.stage.Bild.S.Stil==original.Stil,"Nur Uhr automatisch wechseln");
         Klick("Pausieren");
@@ -90,6 +91,23 @@ namespace Lichtspielhaus {
         NameTest("Letzte Automatik sichern","Liebling_01","Letzte Variante");
         await Warte(()=>bereit()&&e.P.Szenen.Count==2,24000);
         Check(e.P.Szene.Uhr==uhr&&e.P.Szenen[0].Uhr==3&&!e.P.Szene.ImmerAnders,"Letzte Wiedergabe als neue Szene");
+        Klick("Rückgängig (Strg+Z)");await Warte(()=>bereit()&&e.P.Szenen.Count==1);
+        Klick("Abspielen");await Warte(()=>e.stage.Bild.S.Uhr!=e.P.Szene.Uhr);
+        int direkt=e.stage.Bild.S.Uhr;
+        NameTest("Genau so!","Liebling_01","Live-Favorit");
+        await Warte(()=>bereit()&&e.P.Szenen.Count==2);
+        Check(e.P.Szene.Uhr==direkt&&!e.P.Szene.ImmerAnders&&e.P.Szenen[0].Uhr==3,"Genau so behält die Automatikvariante");
+        // Von der festen Kopie zur Automatik wechseln. Die aktive Editor-Szene
+        // und die gerade sichtbare Szene sind dann zwei verschiedene Objekte.
+        e.P.Szene.Unbegrenzt=false;e.P.Szene.Dauer=1;e.P.Wiederholen=true;
+        e.P.Szenen[0].Text="Zweite Szene";
+        Klick("Zurück zur Gestaltung");Klick("Überrasche mich");Klick("Abspielen");
+        await Warte(()=>e.stage.Bild.S.Text=="Zweite Szene"&&e.stage.Bild.S.Uhr!=3);
+        int sichtbar=e.stage.Bild.S.Uhr;
+        NameTest("Als Szene speichern","Liebling_01","Nach Szenenwechsel");
+        await Warte(()=>bereit()&&e.P.Szenen.Count==3);
+        Check(e.P.Szene.Uhr==sichtbar&&e.P.Szene.Text=="Zweite Szene"&&!e.P.Szene.ImmerAnders&&
+            e.P.Szenen[0].Uhr==3&&e.P.Szenen[1].Uhr==direkt,"Favorit aus der sichtbaren Folgeszene");
         e.W.Close();
         Console.WriteLine("OK  Überraschung, Sperren, Intervall, Wiederherstellen, Favoriten und Undo");
     }

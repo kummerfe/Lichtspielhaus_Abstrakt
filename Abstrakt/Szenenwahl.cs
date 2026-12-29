@@ -242,8 +242,10 @@ namespace Lichtspielhaus {
             if(szeneLeiste)Streifen();
         });
         else Notiz("Die Wiedergabe bleibt in dieser Szene.");
+        if(ziel.Any(z=>z.Originalablauf&&z.Animation>0))
+            Notiz("Für Animationen mit Originalablauf gilt deren eigener Takt. Unter „Animationen“ kannst du ihn ausschalten.");
         Option("Alle Fotos wechseln",s.Fotozeit>0,an=>{
-            foreach(var z in ziel)z.Fotozeit=an?Math.Max(1,z.Fotozeit==0?8:z.Fotozeit):0;
+            foreach(var z in ziel)z.Fotozeit=an?(z.Fotozeit==0?8:z.Fotozeit):0;
             Tools();
         });
         if(s.Fotozeit>0)Zeitfelder("Fotoabstand",s.Fotozeit,n=>{foreach(var z in ziel)z.Fotozeit=n;});

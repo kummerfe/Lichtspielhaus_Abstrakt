@@ -147,7 +147,7 @@ namespace Lichtspielhaus {
     void Tools(){
         if(weg||bilder==null)return;
         Ecke.Children.Clear();var s=P.Szene;
-        if((seite==10||seite==14)&&s.Stil<2||seite==8&&(aktuell==null||aktuell.Fotos.Length==0))seite=0;
+        if((seite==10||seite==14)&&s.Stil<2||(seite==8||seite==12||seite==13||seite==14)&&(aktuell==null||aktuell.Fotos.Length==0))seite=0;
         if(seite==0){
             Titel("Gestaltung");
             Zeile("Profil","\uE77B",()=>Seite(5));
@@ -248,7 +248,11 @@ namespace Lichtspielhaus {
         return dlg.ShowDialog()==true?input.Text.Trim():null;
     }
     async void Kopie(bool frei){
-        if(aktuell==null)return;Halt();
+        if(aktuell==null)return;
+        if(!frei&&!vorfuehren&&spiel!=null&&spiel.Aktiv&&stage.Bild!=null&&Lotterie.Aktiv(stage.Bild.S)){
+            Liebling(true);return;
+        }
+        Halt();
         string n=NameDialog(frei?"Neue Szene":"Genau so!  ·  Szene übernehmen",P.Vorschlag(frei?"Szene":stile[P.Szene.Stil]),false);if(n==null)return;
         Merken();var s=P.Szene.Kopie();s.Name=n;
         if(!frei&&P.Szenen.Count==1&&P.Szene.Name=="Meine Galerie")P.Szenen[0]=s;

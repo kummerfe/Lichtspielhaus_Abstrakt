@@ -93,7 +93,10 @@ namespace Lichtspielhaus {
         }
         bool szenenwechsel=eintritt&&plan.Szenen.Count>1;
         double dauer=Zeiten.Termin-jetzt;
-        foreach(var b in ziele)b.Anzeige(v,true,weich,dauer,szenenwechsel,foto);
+        if(los&&!foto&&Lotterie.NurAuflage(v.S)){
+            foreach(var b in ziele)b.NeueAuflage(v.S);
+            v=ziele[0].Bild;
+        }else foreach(var b in ziele)b.Anzeige(v,true,weich,dauer,szenenwechsel,foto);
         if(ziele[0].Jetzt.OriginalIntervall>0&&(foto||!original))Zeiten.Foto(Jetzt,ziele[0].Jetzt.OriginalIntervall);
         if(Ausgabe!=null)Ausgabe(v,Zeiten.Index);
         if(Aktiv)Planen();
@@ -102,6 +105,12 @@ namespace Lichtspielhaus {
         // WPF begrenzt Timer auf Int32 Millisekunden. Auch sehr lange Szenen bleiben möglich.
         timer.Interval=TimeSpan.FromMilliseconds(Math.Max(1,Math.Min(21600000,Math.Ceiling(sek*1000))));
         timer.Start();
+    }
+    async Task<Ansicht> OriginalMitLos(Tafel tafel,CancellationToken token){
+        var v=await tafel.OriginalFolge(bilder,kante,token);
+        token.ThrowIfCancellationRequested();
+        v.S=Lotterie.Los(v.S,bilder.Quelle.Fotos.Count,zufall);
+        return v;
     }
     void Planen(){
         if(double.IsInfinity(Zeiten.Termin))return;
@@ -113,7 +122,9 @@ namespace Lichtspielhaus {
             bool neu=Zeiten.SzeneFaellig;
             var sz=plan.Szenen[neu?Zeiten.Naechste:Zeiten.Index];
             var tafel=ziele[0].Jetzt;
-            if(Zeiten.LosFaellig){
+            if(Zeiten.LosFaellig&&Zeiten.FotoFaellig&&tafel.OriginalIntervall>0&&Lotterie.NurAuflage(sz)){
+                naechste=OriginalMitLos(tafel,lauf.Token);
+            }else if(Zeiten.LosFaellig){
                 var los=Lotterie.Los(tafel.Inhalt.S,bilder.Quelle.Fotos.Count,zufall);
                 if(!Zeiten.FotoFaellig&&los.Anzahl==tafel.Inhalt.S.Anzahl){
                     // Eine neue Gestaltung allein bewegt den Fotozeiger nicht.

@@ -117,7 +117,8 @@ namespace Lichtspielhaus {
         gem.Aus.Add(Path.Combine(ordner,"0.png"));Check(Sammlung.Lesen(gem,CancellationToken.None).Fotos.Count==9,"Ausschluss");
         gem.Quellen.Add(Path.Combine(sub,"fehlt"));Check(Sammlung.Lesen(gem,CancellationToken.None).Fehler==1,"Offline");
         string[] fotos;
-        if(args.Length>0){
+        bool lang=args.Length==1&&args[0]=="--lang"||args.Length>1&&args[1]=="lang";
+        if(args.Length>0&&args[0]!="--lang"){
             string root=Path.GetFullPath(args[0]);
             fotos=Directory.GetFiles(root,"*",SearchOption.AllDirectories).Where(Sammlung.Bild).OrderBy(f=>f,StringComparer.OrdinalIgnoreCase).ToArray();
             p.Quellen.Add(root);
@@ -177,7 +178,7 @@ namespace Lichtspielhaus {
         Klick("Generalprobe");await Task.Delay(3760);Check(e.stage.Bild.S.Name==e.P.Szenen[1].Name,"Szenenwechsel");
         Klick("Probe beenden");await Task.Delay(150);
         await e.Setze(fotos[index[0]],0);Check(e.aktuell.S.Bilder[0].Pfad==fotos[index[0]],"Austausch nach Wiedergabe");
-        if(args.Length>1&&args[1]=="lang"){
+        if(lang){
             Klick("Generalprobe");
             await Warte(()=>Object.ReferenceEquals(e.stage.Bild,e.aktuell),28000);
             Check(e.stage.Bild.S==e.P.Szene,"Rückkehr nach der Generalprobe");
@@ -214,6 +215,7 @@ namespace Lichtspielhaus {
         await Task.Delay(140);Klick("Wiederholen (Strg+Y)");await Warte(()=>e.P.Szenen.Count==1);
         Check(e.Speichere(),"Schnellstart speichern");e.W.Close();
         await Neues(fotos);
+        if(lang)Dauertest(fotos);
         await ZeitTests(fotos);
         await SzenenTests(fotos);
         await ZufallsTests(fotos);

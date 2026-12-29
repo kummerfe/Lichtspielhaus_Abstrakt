@@ -209,7 +209,7 @@ namespace Lichtspielhaus {
         if(!original)regie.Zeit(.56);
     }
     internal async Task<Ansicht> Folge(Ansicht v,Bilder bilder,int kante,CancellationToken token){
-        if(regie.Film09!=null||v.S.Anzahl==1){
+        if(regie.Film09!=null||opt.Maximum==1){
             // Die Filmregie wählt ihre Abschnitte selbst. Die Galerieauswahl
             // respektiert dabei das Limit der Szene, auch bei Fotowänden.
             // Bei einem Platz kann die klassische Collage nichts nachfüllen.

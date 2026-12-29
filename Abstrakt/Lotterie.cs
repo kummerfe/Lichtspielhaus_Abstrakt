@@ -16,6 +16,10 @@ namespace Lichtspielhaus {
         return anzahl<2?0:(wert+1+rng.Next(anzahl-1))%anzahl;
     }
     internal static bool Aktiv(Szene s){return s.ImmerAnders&&(s.Sperren&Alle)!=Alle;}
+    internal static bool NurAuflage(Szene s){
+        const int auflage=(1<<3)|(1<<9);
+        return (s.Sperren|auflage)==Alle;
+    }
     internal static Szene Los(Szene s,int verfuegbar,Random rng){
         var neu=s.Kopie();
         Func<int,bool> frei=i=>(s.Sperren&(1<<i))==0;

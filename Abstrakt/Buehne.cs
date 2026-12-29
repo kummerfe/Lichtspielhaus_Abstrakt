@@ -381,6 +381,10 @@ namespace Lichtspielhaus {
     }
     public void Uhrzeit(){tick.Stop();if(IsLoaded)Takt();}
     public void Standbild(){spielzeit.Stop();Uhrzeit();}
+    internal void NeueAuflage(Szene s){
+        // Die Uhr und die Schrift haben keine eigene Bildfolge.
+        Jetzt.Inhalt.S=Oben.S=s;Oben.InvalidateVisual();Uhrzeit();
+    }
     public void Anzeige(Ansicht v,bool anim,bool weich,double sec,bool szenenwechsel=false,bool fotowechsel=true){
         var old=Jetzt;
         Jetzt=new Tafel(v,W,H,anim,sec,szenenwechsel?null:old);Oben.S=v.S;Oben.Foto=v.Originale.FirstOrDefault();Oben.Schmuck=Jetzt.Schmuck;

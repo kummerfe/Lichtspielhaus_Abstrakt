@@ -129,6 +129,7 @@ namespace Lichtspielhaus {
         Notiz("Mit dem Mausrad zoomen und den Ausschnitt im Bild verschieben. Mit Umschalt und Ziehen tauschst du Fotos.");
         Linie();
         Liste("Bewegung in diesem Feld",new[]{"Wie Szene","Still"}.Concat(Filmstil.Kameras).ToArray(),z.Kamera+1,n=>P.Szene.Bilder[zuletzt].Kamera=n-1);
+        if(s.Animation!=0)Notiz("Diese Animation steuert die Bildfelder gemeinsam. Einzelübergänge gelten bei „Ohne Animation“.");
         Liste("Fotoübergang in diesem Feld",new[]{"Wie Szene","Schnitt","Überblenden","Schieben","Aufziehen","Zoom"},z.Uebergang+1,
             n=>{var a=P.Szene.Bilder[zuletzt];a.Uebergang=n-1;a.Zehntel=n>1?15:0;});
         if(z.Uebergang>0)Regler("Dauer",z.Zehntel,1,80," s",n=>P.Szene.Bilder[zuletzt].Zehntel=n,.1);

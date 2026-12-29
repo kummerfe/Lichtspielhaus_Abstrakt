@@ -8,6 +8,25 @@ using System.Windows;
 
 namespace Lichtspielhaus {
  internal static partial class Test {
+    // Ein Zeitversatz deckt lange Laufzeiten ab, ohne die Windows-Uhr zu verstellen.
+    static void Dauertest(string[] fotos){
+        var bilder=fotos.Take(4).Select(f=>Foto.Laden(f,480)).Where(f=>f!=null).ToArray();
+        Check(bilder.Length==4,"Vier Bilder für den Belastungstest");
+        foreach(var f in bilder)f.Info=Analyse.Pruefen(f,false);
+        int frames=0;
+        foreach(int stil in new[]{2,3})for(int i=1;i<=6;i++){
+            var s=new Szene{Stil=stil,Anzahl=4,Muster=i,Lebt=true,Musterzeit=1};
+            s.Farbwelt=new Farbwelt{Periodisch=true,Quelle=i-1,Intensitaet=(i-1)%3,Tempo=300,Tageszeit=true};
+            var v=new Ansicht(s,bilder.Select(f=>f.Bild).ToArray(),bilder.Select(f=>f.Info).ToArray(),bilder);
+            var t=new Tafel(v,1280,720,true,4);
+            t.Measure(new Size(1280,720));t.Arrange(new Rect(0,0,1280,720));
+            for(int j=0;j<600;j++){
+                t.Zeit(48*3600+j/30.0);t.Arrange(new Rect(0,0,1280,720));frames++;
+                if(j%100==0)Check(Pixel(t,1280,720).Any(x=>x!=0),"Bild nach Zeitsprung");
+            }
+        }
+        Console.WriteLine("OK  "+frames+" Layout-Updates mit 48 Stunden simulierter Laufzeit, sechs Muster in Classic und Mosaic");
+    }
     static async Task ZeitTests(string[] fotos){
         var p=new Projekt{Mischen=false,Quellen=fotos.Take(6).ToList()};
         var a=new Szene{Name="Eins",Dauer=12,Fotozeit=4,Anzahl=2,Wechsel=1,Szenenwechsel=4,Szeneneffektzeit=13};

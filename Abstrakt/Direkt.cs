@@ -221,7 +221,7 @@ namespace Lichtspielhaus {
             if(e.Data.GetDataPresent(TauschFormat)){int von;if(int.TryParse(e.Data.GetData(TauschFormat) as string,out von))Tausche(von,idx);e.Handled=true;}
         };
         a.MouseWheel+=(o,e)=>{
-            if(aktuell==null||block)return;Halt();Point pt=e.GetPosition(a);int idx=stage.Hit(pt);if(idx<0)return;
+            if(aktuell==null||block)return;Halt();Point pt=e.GetPosition(a);int idx=stage.Hit(pt);if(idx<0||idx>=aktuell.Fotos.Length)return;
             Merken();var z=P.Szene.Bilder[idx];var r=stage.Jetzt.Rahmen[idx];var b=aktuell.Fotos[idx];var vor=Tafel.AusschnittBild(b,r,z,P.Szene.Ganz);
             z.Zoom=Tafel.K(z.Zoom*Math.Pow(1.12,e.Delta/120.0),1,6);
             var nach=Tafel.AusschnittBild(b,r,z,P.Szene.Ganz);
@@ -234,12 +234,14 @@ namespace Lichtspielhaus {
             if(aktuell==null||block)return;
             beginn=e.GetPosition(a);started=false;
             int treffer=Treffer(beginn);
-            Halt();zug=treffer;
+            bool los=spiel!=null&&spiel.Aktiv&&stage.Bild!=null&&Lotterie.Aktiv(stage.Bild.S);
+            Halt();zug=los?Treffer(beginn):treffer;
             var s=P.Szene;
             if(zug==TextZug){x0=s.TextX;y0=s.TextY;}
             else if(zug==UhrZug){x0=s.UhrX;y0=s.UhrY;}
             else{
                 if(zug<0){Kontext(beginn,zug);e.Handled=true;return;}
+                if(zug>=aktuell.Fotos.Length){zug=-1;e.Handled=true;return;}
                 zuletzt=zug;var z=s.Bilder[zug];x0=z.X;y0=z.Y;
                 if(e.ClickCount==2){Merken();z.X=z.Y=.5;z.Zoom=1;stage.Jetzt.InvalidateVisual();zug=-1;if(seite==8)Tools();return;}
             }
@@ -253,6 +255,9 @@ namespace Lichtspielhaus {
             }
             var v=pt-beginn;if(!started&&v.Length<3)return;
             var s=P.Szene;
+            if(zug<UhrZug&&(zug>=aktuell.Fotos.Length||stage.Jetzt==null||zug>=stage.Jetzt.Rahmen.Length)){
+                zug=-1;a.ReleaseMouseCapture();return;
+            }
             if(zug<UhrZug&&(Keyboard.Modifiers&ModifierKeys.Shift)!=0){
                 int von=zug;zug=-1;a.ReleaseMouseCapture();gast=aktuell.Fotos[von];
                 try{DragDrop.DoDragDrop(a,new DataObject(TauschFormat,von.ToString()),DragDropEffects.Move);}finally{GastEnde();}return;

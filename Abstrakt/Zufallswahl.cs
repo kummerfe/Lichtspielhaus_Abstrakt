@@ -33,7 +33,7 @@ namespace Lichtspielhaus {
         if(s.ImmerAnders){
             Label("Neue Variante nach");
             Zeitfelder("Zufallsintervall",s.Zufallszeit,n=>P.Szene.Zufallszeit=n);
-            Notiz("Beim Abspielen wechselt die Gestaltung. Pausiere, um eine Variante als Szene zu sichern.");
+            Notiz("Beim Abspielen wechselt die Gestaltung. Mit „Genau so!“ kannst du die sichtbare Variante sichern.");
         }
         Linie();
         Label("Was soll bleiben?");
@@ -93,9 +93,9 @@ namespace Lichtspielhaus {
     }
     void Liebling(bool automatisch){
         if(block||aktuell==null)return;
-        bool lauf=spiel!=null&&spiel.Aktiv;
+        bool lauf=!vorfuehren&&spiel!=null&&spiel.Aktiv&&stage.Bild!=null&&Lotterie.Aktiv(stage.Bild.S);
         Halt();
-        var szene=(automatisch||lauf&&letzteAutomatik!=null&&P.Szene.ImmerAnders)?letzteAutomatik:P.Szene;
+        var szene=automatisch||lauf?letzteAutomatik:P.Szene;
         if(szene==null)return;
         string name=NameDialog("Als Szene speichern",P.Vorschlag("Liebling"),false);
         if(name==null)return;
@@ -108,11 +108,12 @@ namespace Lichtspielhaus {
         // Bilder zuerst laden. Bei einem Abbruch oder einer zwischenzeitlichen Änderung
         // bleiben Vorschau, aktives Projekt und Undo-Verlauf gemeinsam auf dem alten Stand.
         var original=P.Szene;
+        int werkzeug=seite;
         var stand=alt.LastOrDefault();
         lesen.Cancel();lesen=new CancellationTokenSource();var token=lesen.Token;
         try{
             var v=await bilder.Folge(neu,true,aktuell,kante,token);
-            if(token.IsCancellationRequested||weg||seite!=13||original!=P.Szene||stand!=alt.LastOrDefault())return;
+            if(token.IsCancellationRequested||weg||seite!=werkzeug||original!=P.Szene||stand!=alt.LastOrDefault())return;
             if(v.Fotos.Length==0){Info("Für diese Variante sind keine Fotos lesbar.");return;}
             Merken();voriges.Clear();
             if(speichern){P.Szenen.Add(v.S);P.Aktiv=P.Szenen.Count-1;}
