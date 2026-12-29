@@ -212,6 +212,8 @@ namespace Lichtspielhaus {
         await Task.Delay(140);Klick("Wiederholen (Strg+Y)");await Warte(()=>e.P.Szenen.Count==1);
         Check(e.Speichere(),"Schnellstart speichern");e.W.Close();
         await Neues(fotos);
+        await ZeitTests(fotos);
+        await SzenenTests(fotos);
         var falsch=Path.Combine(ziel,"defekt.xml");File.WriteAllText(falsch,"<leer");
         File.Copy(pfad,falsch+".bak");
         Check(Projekt.Lesen(falsch,out warn).Szenen.Count==2&&warn!="","Rücksicherung");

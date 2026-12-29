@@ -44,6 +44,8 @@ namespace Lichtspielhaus {
         W.MinWidth=Math.Min(940,work.Width);W.MinHeight=Math.Min(620,work.Height);
         W.Height=Math.Min(W.Height,work.Height*.94);W.Width=Math.Min(work.Width*.96,Math.Max(1120,Math.Min(1820,Math.Round((W.Height-330)*Saal.Format+403))));
         stage=new Buehne(Saal.Format);F<Grid>("Buehnenplatz").Children.Add(stage);
+        liveTakt.Tick+=delegate{Live();};
+        W.Closed+=delegate{liveTakt.Stop();};
         Thema();Kopf();Starthilfe();Bedienung();Bindung();
         meld.Tick+=delegate{meld.Stop();F<Border>("Hinweis").Visibility=Visibility.Collapsed;};
         W.Loaded+=async delegate{Groesse();await Einlesen();};
@@ -156,14 +158,14 @@ namespace Lichtspielhaus {
     void Dirty(){dirty=true;Status();}
     void Merken(){
         if(block)return;
-        alt.Add(P.Kopie());if(alt.Count>35)alt.RemoveAt(0);neu.Clear();Dirty();
+        alt.Add(AuswahlKopie());if(alt.Count>35)alt.RemoveAt(0);neu.Clear();Dirty();
     }
     async void Undo(bool vor){
         var von=vor?neu:alt;var zu=vor?alt:neu;
         if(von.Count==0)return;
-        Halt(false);voriges.Clear();zu.Add(P.Kopie());var ziel=von.Last();von.RemoveAt(von.Count-1);
+        Halt(false);voriges.Clear();zu.Add(AuswahlKopie());var ziel=von.Last();von.RemoveAt(von.Count-1);
         bool neuLaden=P.Unterordner!=ziel.Unterordner||!P.Quellen.SequenceEqual(ziel.Quellen)||!P.Aus.SequenceEqual(ziel.Aus);
-        ziel.Hell=P.Hell;P=ziel;F<CheckBox>("Rekursiv").IsChecked=P.Unterordner;Dirty();
+        ziel.Hell=P.Hell;P=ziel;AuswahlLaden(ziel);F<CheckBox>("Rekursiv").IsChecked=P.Unterordner;Dirty();
         if(neuLaden||bilder==null)await Einlesen();else{bilder.Zufall=P.Mischen;bilder.Neustart();await Aktiviere(true);Tools();Streifen();}
     }
     void Info(string text,int ms=3200){
@@ -252,11 +254,11 @@ namespace Lichtspielhaus {
                 if(jetzt.Pfad==a.S.Bilder[i].Pfad)a.S.Bilder[i]=jetzt;
             }
             aktuell=a;P.Szene.Bilder=a.S.Bilder;aktuell.S=P.Szene;
-            stage.Anzeige(a,false,!original,P.Szene.Dauer);
+            stage.Anzeige(a,false,!original,P.Szene.Dauer);Live();
         }catch(OperationCanceledException){}
     }
     void NeuZeichnen(){
-        if(aktuell==null)return;aktuell.S=P.Szene;stage.Anzeige(aktuell,false,false,P.Szene.Dauer);
+        if(aktuell==null)return;aktuell.S=P.Szene;stage.Anzeige(aktuell,false,false,P.Szene.Dauer);Live();
     }
     void Halt(bool behalte=true){
         if(spiel==null||!spiel.Aktiv)return;
@@ -271,8 +273,15 @@ namespace Lichtspielhaus {
         if(aktuell==null||block)return;
         lesen.Cancel();lesen=new CancellationTokenSource();spielIndex=P.Aktiv;
         spiel=new Spiel(bilder,new List<Buehne>{stage},kante);
-        spiel.Ausgabe=(a,i)=>{spielIndex=i;if(test)Info("Generalprobe   ·   "+P.Szenen[i].Name,1250);};
-        spiel.Fertig=delegate{vorfuehren=false;NeuZeichnen();PlayStatus();Info("Generalprobe beendet");};
+        spiel.Ausgabe=(a,i)=>{spielIndex=i;Live();if(test)Info("Generalprobe   ·   "+P.Szenen[i].Name,1250);};
+        spiel.Fertig=delegate{
+            vorfuehren=false;
+            if(!test&&stage.Bild!=null){
+                aktuell=stage.Bild.Kopie();P.Aktiv=spielIndex;P.Szene.Bilder=aktuell.S.Bilder;aktuell.S=P.Szene;
+                Tools();if(szeneLeiste)Streifen();
+            }
+            NeuZeichnen();PlayStatus();Info(test?"Generalprobe beendet":"Letzte Szene erreicht");
+        };
         vorfuehren=test;spiel.Start(P,aktuell.Kopie(),test);PlayStatus();
     }
     void Probe(){if(vorfuehren){Halt(false);return;}Halt();Spielen(true);}
@@ -299,7 +308,7 @@ namespace Lichtspielhaus {
     void Minimal(){
         if(schnell){Gestalten();return;}
         kleinmodus=!kleinmodus;F<Border>("Panel").Visibility=F<Border>("LeisteUnten").Visibility=kleinmodus?Visibility.Collapsed:Visibility.Visible;
-        Bedienung();
+        Bedienung();Live();
     }
  }
 }

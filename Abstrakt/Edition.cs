@@ -16,7 +16,7 @@ namespace Lichtspielhaus {
     internal const string Produkt="Lichtspielhaus abstrakt";
     internal const string Nummer="0.1.3";
     internal const string Dateiversion=Nummer+".0";
-    internal const string Bezeichnung=Nummer+" – Take Three";
+    internal const string Bezeichnung=Nummer+"a – Take Three";
     internal const string Titel=Produkt+" "+Bezeichnung;
  }
 }

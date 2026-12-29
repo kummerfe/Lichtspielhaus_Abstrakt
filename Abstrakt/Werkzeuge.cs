@@ -154,7 +154,7 @@ namespace Lichtspielhaus {
             Layouts();Stile();Linie();
             Zeile("Bewegung","\uE768",()=>Seite(7));
             Zeile("Uhr & Text","\uE823",()=>Seite(1));
-            Zeile("Szenen  ·  "+P.Szenen.Count,"\uE8B6",()=>{Seite(2);szeneLeiste=true;start=0;Streifen();});
+            Zeile("Szenen  ·  "+P.Szenen.Count,"\uE8B6",SzenenOeffnen);
             Zeile("Meine Fotos","\uEB9F",()=>{Seite(4);szeneLeiste=false;start=0;Streifen();});
             Notiz("Klicke in der Vorschau auf ein Foto, die Uhr oder eine Fläche, um sie zu gestalten.");
         }else if(seite==5)ProfileZeigen();
@@ -176,6 +176,7 @@ namespace Lichtspielhaus {
                 }Add(Ecke,b,0,1);
             }
             if(s.Uhr>0){
+                Zentrierknopf();
                 Regler("Größe",s.UhrGroesse,7,32," %",n=>P.Szene.UhrGroesse=n);
                 Option("Datum anzeigen",s.Datum,v=>P.Szene.Datum=v);
                 if(s.Uhr>1){
@@ -185,24 +186,14 @@ namespace Lichtspielhaus {
             }
             Linie();SchriftWerkzeug(s);
         }else if(seite==2){
-            Titel("Szenen");
-            Label(s.Name);
-            Add(Ecke,Knopf("Neue Szene","\uE710",()=>Kopie(true),"Spezial"),0,1,0,6);
-            Add(Ecke,Knopf("Umbenennen","\uE70F",Umbenennen),0,1,0,6);
-            var positions=new UniformGrid{Rows=1};
-            var frueher=Knopf("Früher","\uE76B",()=>Sortiere(-1));frueher.IsEnabled=P.Aktiv>0;
-            var spaeter=Knopf("Später","\uE76C",()=>Sortiere(1));spaeter.IsEnabled=P.Aktiv<P.Szenen.Count-1;
-            Add(positions,frueher,0,0,3);Add(positions,spaeter,3);Add(Ecke,positions,0,0,0,5);
-            var del=Knopf("Szene entfernen","\uE74D",EntferneSzene);del.IsEnabled=P.Szenen.Count>1;Add(Ecke,del);
-            Linie();Zeit();
-            Notiz("Ziehe die Szenen unten in die gewünschte Reihenfolge. Die Wiedergabe wechselt bei jedem Durchlauf die Fotos.");
-            Zeile("Fotostreifen einblenden","\uEB9F",()=>{szeneLeiste=false;start=0;Seite(0);Streifen();});
+            SzenenWerkzeug();
         }else if(seite==3){
             Titel("Erweitert");
             Liste("Bildschirme",Schirmplan.Arten.Take(3).ToArray(),P.Monitor,n=>P.Monitor=n);
             Option("Gesichter schützen",s.Gesichter,Erkennung);
             Notiz("Die Bildanalyse läuft lokal auf diesem PC.");
             Zeit();
+            StatusOptionen();
             Option("Zufällige Reihenfolge",P.Mischen,v=>{P.Mischen=v;bilder.Zufall=v;bilder.Neustart();});
             Linie();Add(Ecke,Knopf("In Windows auswählen","\uE7F4",Aktivieren,"Spezial"));Linie();Label("Projekt");
             Add(Ecke,Knopf("Kopie speichern","\uE74E",Export),0,1,0,6);
@@ -234,11 +225,6 @@ namespace Lichtspielhaus {
             if(bilder.Quelle.Fehler>0||bilder.Fehler>0)Notiz("Nicht erreichbare Quellen: "+bilder.Quelle.Fehler+"   ·   Nicht lesbar: "+bilder.Fehler);
         }
     }
-    void Zeit(){
-        Label("Wiedergabe");
-        Regler("Anzeigedauer",P.Szene.Dauer,3,Math.Max(120,P.Szene.Dauer)," s",n=>{P.Szene.Dauer=n;if(szeneLeiste)Streifen();});
-        Uebergang(P.Szene);
-    }
     string NameDialog(string titel,string vorgabe,bool umbenennen){
         var panel=new StackPanel{Margin=new Thickness(25)};
         var dlg=new Window{Width=470,Title=titel,Content=panel,Owner=W,WindowStartupLocation=WindowStartupLocation.CenterOwner,ResizeMode=ResizeMode.NoResize,
@@ -262,17 +248,10 @@ namespace Lichtspielhaus {
         Merken();var s=P.Szene.Kopie();s.Name=n;
         if(!frei&&P.Szenen.Count==1&&P.Szene.Name=="Meine Galerie")P.Szenen[0]=s;
         else {P.Szenen.Add(s);P.Aktiv=P.Szenen.Count-1;}
-        voriges.Clear();start=(P.Aktiv/4)*4;szeneLeiste=true;Seite(2);
+        voriges.Clear();NurAktive();SzenenOeffnen();
         if(frei)await Aktiviere(false);else NeuZeichnen();
         Streifen();if(!frei)Speichere();
     }
-    void Sortiere(int delta){
-        Halt();Merken();P.Verschiebe(P.Aktiv,P.Aktiv+delta);start=P.Aktiv/ProSeite*ProSeite;
-        Tools();Streifen();
-    }
     void Umbenennen(){var n=NameDialog("Szene umbenennen",P.Szene.Name,true);if(n==null)return;Merken();P.Szene.Name=n;Tools();Streifen();}
-    async void EntferneSzene(){
-        Halt();if(P.Szenen.Count<=1)return;Merken();P.Szenen.RemoveAt(P.Aktiv);P.Normal();voriges.Clear();await Aktiviere(true);Tools();Streifen();
-    }
  }
 }

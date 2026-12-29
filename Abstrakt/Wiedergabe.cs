@@ -15,53 +15,6 @@ using System.Diagnostics;
 using Forms=System.Windows.Forms;
 
 namespace Lichtspielhaus {
- // Vorschau, Generalprobe, eingebettete Windows-Vorschau und Vollbild teilen denselben Ablauf.
- internal sealed class Spiel {
-    readonly DispatcherTimer timer=new DispatcherTimer(DispatcherPriority.Background);
-    readonly int kante;
-    readonly Bilder bilder;
-    readonly List<Buehne> ziele;
-    CancellationTokenSource lauf=new CancellationTokenSource();
-    Task<Ansicht> naechste;
-    int index,vorbereitet,probe,gezeigt;
-    double sek;
-    Projekt plan;
-    public Action<Ansicht,int> Ausgabe;
-    public Action Fertig;
-    public bool Aktiv {get;private set;}
-    public Spiel(Bilder b,List<Buehne> l,int size){
-        bilder=b;ziele=l;kante=size;
-        timer.Tick+=delegate{Weiter();};
-    }
-    public void Stop(){
-        Aktiv=false;timer.Stop();lauf.Cancel();naechste=null;
-    }
-    public void Start(Projekt p,Ansicht a,bool test){
-        Stop();lauf=new CancellationTokenSource();plan=p.Kopie();Aktiv=true;
-        index=p.Aktiv;probe=test?6:0;gezeigt=0;
-        Zeige(a,false);
-    }
-    void Zeige(Ansicht v,bool weich){
-        sek=probe>0?20.0/6:v.S.Dauer;
-        foreach(var b in ziele)b.Anzeige(v,true,weich,sek);
-        if(Ausgabe!=null)Ausgabe(v,index);
-        timer.Interval=TimeSpan.FromSeconds(sek); timer.Start();
-        vorbereitet=(index+1)%plan.Szenen.Count;
-        var sz=plan.Szenen[vorbereitet];
-        gezeigt++;
-        if(probe!=1)naechste=bilder.Folge(sz,gezeigt<plan.Szenen.Count,v,kante,lauf.Token);
-    }
-    async void Weiter(){
-        timer.Stop();var token=lauf.Token;
-        if(!Aktiv)return;
-        if(probe>0&&--probe==0){Stop();if(Fertig!=null)Fertig();return;}
-        try{
-            var b=await naechste;
-            if(token.IsCancellationRequested)return;
-            index=vorbereitet;Zeige(b,true);
-        }catch(OperationCanceledException){}
-    }
- }
  internal class Saal {
     [DllImport("user32.dll")]static extern bool SetWindowPos(IntPtr hwnd,IntPtr after,int x,int y,int w,int h,uint flags);
     readonly List<Window> fenster=new List<Window>();

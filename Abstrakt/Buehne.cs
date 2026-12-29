@@ -86,9 +86,17 @@ namespace Lichtspielhaus {
     readonly Rect feld;
     readonly Brush grund;
     readonly Blick[] kamera;
+    internal string Kameraname{
+        get{
+            if(!bewegt)return "";
+            var blick=kamera.FirstOrDefault(b=>b!=null);
+            return blick==null?"Still":Filmstil.Kameras[Galerie.Max(blick.Bewegung.Typ,0,6)];
+        }
+    }
     readonly bool bewegt;
     readonly Inhalt leitmotiv;
-    double zeit,uebergang;
+    double zeit,uebergang,ausklang;
+    double[] feldzeit;
     double letzteZeichnung;
     internal double MusterOffset;
     int effekt;
@@ -121,20 +129,34 @@ namespace Lichtspielhaus {
         }
         RenderOptions.SetBitmapScalingMode(this,BitmapScalingMode.Linear);
     }
-    internal int WechselVon(Tafel quelle,double dauer,int index,int letzter){
+    internal int WechselVon(Tafel quelle,double dauer,int index,int letzter,bool szene=false){
         var s=Inhalt.S;
-        if(quelle==null||s.Wechsel==0||Inhalt.Fotos.Length==0)return letzter;
+        if(quelle==null||Inhalt.Fotos.Length==0)return letzter;
+        bool getrennt=szene&&s.Szenenwechsel>=0;
+        effekt=getrennt?s.Szenenwechsel:s.Wechsel;
+        int zehntel=getrennt?s.Szeneneffektzeit:s.Effektzeit;
+        if(!szene&&s.Bilder.Take(Rahmen.Length).Any(a=>a.Uebergang>=0)){
+            feldzeit=new double[Rahmen.Length];
+            for(int i=0;i<feldzeit.Length;i++){
+                var a=s.Bilder[i];
+                if(a.Uebergang<=0)continue;
+                double zeitfeld=a.Zehntel>0?a.Zehntel*.1:1.5;
+                feldzeit[i]=dauer>0?Math.Min(zeitfeld,dauer*.82):zeitfeld;
+            }
+            ausklang=feldzeit.Max();
+        }
+        if(effekt==0&&ausklang==0)return letzter;
         quelle.vorher=null;quelle.masken=null;vorher=quelle;
         var stil=s.Vorlage==null?new Filmstil():s.Vorlage.Film;
-        effekt=s.Wechsel;
         if(effekt==9)effekt=3+stil.Effekt(letzter-3,new Random(index*379+(Inhalt.Originale[0].Name??"").GetHashCode()));
         if(effekt==18){
             var kino=s.Vorlage==null?new Kinoprogramm():s.Vorlage.Kino09.Kopie();
             kino.Uebergang=8;effekt=10+Filmregie09.Auswaehlen(quelle.Inhalt.Originale.FirstOrDefault(),Inhalt.Originale[0],kino,index);
         }
         if(effekt==11)masken=Filmregie09.LumaMasken(Inhalt.Originale[0]);
-        uebergang=s.Effektzeit>0?.1*s.Effektzeit:effekt==1?.82:effekt==2?1.55:effekt>=10?2.6:.1*stil.Zeiten[effekt-3];
+        uebergang=effekt==0?0:zehntel>0?.1*zehntel:effekt==1?.82:effekt==2?1.55:effekt>=10?2.6:.1*stil.Zeiten[effekt-3];
         if(dauer>0)uebergang=Math.Min(uebergang,dauer*.82);
+        ausklang=Math.Max(ausklang,uebergang);
         return effekt;
     }
     public bool Laeuft{get{return vorher!=null||bewegt&&(Inhalt.S.Dynamisch||kamera.Any(k=>k!=null));}}
@@ -147,7 +169,7 @@ namespace Lichtspielhaus {
     public void Zeit(double t){
         zeit=t;
         if(bewegt&&Inhalt.S.Dynamisch)plan.Zeit(t);
-        if(t>=uebergang){vorher=null;masken=null;}
+        if(t>=ausklang){vorher=null;masken=null;}
         InvalidateVisual();
     }
     void Farbe(DrawingContext d){
@@ -213,8 +235,36 @@ namespace Lichtspielhaus {
             if(effekt==5&&p<1)d.Pop();
         }
     }
+    void Einzelwechsel(DrawingContext d){
+        // Der Rahmen bleibt fest. Auch bei einer anderen Aufteilung wird nur innerhalb des neuen Felds gezeichnet.
+        for(int i=0;i<Rahmen.Length;i++){
+            int art=Inhalt.S.Bilder[i].Uebergang;
+            if(art<0)continue;
+            Rect r=Rahmen[i];
+            double p=feldzeit[i]==0?1:Blick.Weich(zeit/feldzeit[i]);
+            d.PushClip(new RectangleGeometry(r));
+            d.DrawRectangle(grund,null,r);
+            if(p<1&&i<vorher.Rahmen.Length){
+                var alt=vorher.Inhalt;
+                d.DrawImage(alt.Fotos[i],AusschnittBild(alt.Fotos[i],r,alt.S.Bilder[i],alt.S.Ganz));
+            }
+            if(art==2)d.PushTransform(new TranslateTransform(r.Width*(1-p),0));
+            if(art==3)d.PushClip(new RectangleGeometry(new Rect(r.X,r.Y,r.Width*p,r.Height)));
+            if(art==4)d.PushTransform(new ScaleTransform(1.25-.25*p,1.25-.25*p,r.X+r.Width/2,r.Y+r.Height/2));
+            if(art==1||art==4)d.PushOpacity(p);
+            d.DrawRectangle(grund,null,r);
+            d.DrawImage(Inhalt.Fotos[i],Bildort(i,r));
+            if(art==1||art==4)d.Pop();
+            if(art>=2)d.Pop();
+            d.Pop();
+        }
+    }
     protected override void OnRender(DrawingContext d){
-        if(vorher==null){SzeneZeichnen(d);return;}
+        if(vorher==null||zeit>=uebergang)SzeneZeichnen(d);
+        else Ueberblenden(d);
+        if(vorher!=null&&feldzeit!=null)Einzelwechsel(d);
+    }
+    void Ueberblenden(DrawingContext d){
         double p=Blick.Weich(zeit/uebergang);
         if(effekt==4)d.PushTransform(new TranslateTransform(-p*Width,0));
         if(effekt==7)d.PushTransform(new ScaleTransform(1+.24*p,1+.24*p,Width*.5,Height*.5));
@@ -311,6 +361,7 @@ namespace Lichtspielhaus {
     public Ansicht Bild {get{return Jetzt==null?null:Jetzt.Inhalt;}}
     readonly DispatcherTimer tick=new DispatcherTimer(DispatcherPriority.Background);
     readonly Stopwatch spielzeit=new Stopwatch();
+    internal double Musterlauf{get{return spielzeit.Elapsed.TotalSeconds+(Jetzt==null?0:Jetzt.MusterOffset);}}
     int index,voriger=-1;
     long sekunde;
     public double W,H;
@@ -321,7 +372,7 @@ namespace Lichtspielhaus {
         Oben=new Auflage{IsHitTestVisible=false};Feld.Children.Add(Oben);Child=Feld;
         tick.Tick+=delegate{
             double t=spielzeit.Elapsed.TotalSeconds;
-            if(Jetzt!=null&&(Jetzt.Laeuft||Jetzt.MusterAktiv(t)))Jetzt.Zeit(t);
+            if(spielzeit.IsRunning&&Jetzt!=null&&(Jetzt.Laeuft||Jetzt.MusterAktiv(t)))Jetzt.Zeit(t);
             long jetzt=DateTime.Now.Ticks/TimeSpan.TicksPerSecond;
             if(Oben.S!=null&&(Gleitet||sekunde!=jetzt)){
                 if(Gleitet||Oben.S.Uhr>1||sekunde/60!=jetzt/60)Oben.InvalidateVisual();
@@ -333,20 +384,22 @@ namespace Lichtspielhaus {
     }
     bool Gleitet{get{return Oben.S!=null&&Oben.S.Uhr>1&&Oben.S.Sekunde&&Oben.S.Gleitend;}}
     void Takt(){
-        bool bewegt=Jetzt!=null&&(Jetzt.Laeuft||Jetzt.MusterAktiv(spielzeit.Elapsed.TotalSeconds));
-        if(!bewegt&&!Gleitet&&(Jetzt==null||!Jetzt.Lebt)&&(Oben.S==null||Oben.S.Uhr==0&&!Oben.S.Text.Contains("{"))){tick.Stop();return;}
-        var zeit=TimeSpan.FromMilliseconds(bewegt||Gleitet?33:Jetzt!=null&&Jetzt.Lebt?100:Math.Max(12,1001-DateTime.Now.Millisecond));
+        bool bewegt=spielzeit.IsRunning&&Jetzt!=null&&(Jetzt.Laeuft||Jetzt.MusterAktiv(spielzeit.Elapsed.TotalSeconds));
+        bool muster=spielzeit.IsRunning&&Jetzt!=null&&Jetzt.Lebt;
+        if(!bewegt&&!Gleitet&&!muster&&(Oben.S==null||Oben.S.Uhr==0&&!Oben.S.Text.Contains("{"))){tick.Stop();return;}
+        var zeit=TimeSpan.FromMilliseconds(bewegt||Gleitet?33:muster?100:Math.Max(12,1001-DateTime.Now.Millisecond));
         if(tick.Interval!=zeit)tick.Interval=zeit;
         if(!tick.IsEnabled)tick.Start();
     }
     public void Uhrzeit(){tick.Stop();if(IsLoaded)Takt();}
-    public void Anzeige(Ansicht v,bool anim,bool weich,double sec){
+    public void Standbild(){spielzeit.Stop();Uhrzeit();}
+    public void Anzeige(Ansicht v,bool anim,bool weich,double sec,bool szenenwechsel=false){
         var old=Jetzt;
         Jetzt=new Tafel(v,W,H,anim,sec);Oben.S=v.S;Oben.Foto=v.Originale.FirstOrDefault();Oben.Schmuck=Jetzt.Schmuck;
         // Bei kurzen Fotointervallen läuft die Musteruhr über den Bildwechsel hinweg.
-        if(weich&&anim&&old!=null&&old.Lebt&&Jetzt.Lebt&&old.Inhalt.S.Name==v.S.Name)
+        if(weich&&anim&&!szenenwechsel&&old!=null&&old.Lebt&&Jetzt.Lebt)
             Jetzt.MusterOffset=old.MusterOffset+spielzeit.Elapsed.TotalSeconds;
-        if(weich)voriger=Jetzt.WechselVon(old,sec,++index,voriger);
+        if(weich)voriger=Jetzt.WechselVon(old,sec,++index,voriger,szenenwechsel);
         if(old!=null)Feld.Children.Remove(old);
         Feld.Children.Insert(0,Jetzt);Oben.InvalidateVisual();spielzeit.Restart();Uhrzeit();
     }

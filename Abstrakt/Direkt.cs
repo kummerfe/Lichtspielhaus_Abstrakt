@@ -26,6 +26,7 @@ namespace Lichtspielhaus {
         var area=F<UniformGrid>("Streifen");area.Children.Clear();
         klein.Cancel();klein=new CancellationTokenSource();
         var liste=Sichtbar();
+        if(szeneLeiste)AuswahlPruefen();
         int anzahl=szeneLeiste?P.Szenen.Count:liste.Count;
         int n=ProSeite;start=Math.Max(0,Math.Min(start,((anzahl-1)/n)*n));area.Columns=n;
         var plus=Knopf(kompakt?"":szeneLeiste?"Neue Szene":"Fotos","\uE710",()=>{if(szeneLeiste)Kopie(true);else Dateien();},"Frei",szeneLeiste?"Neue Szene":"Fotos hinzufügen");
@@ -33,11 +34,12 @@ namespace Lichtspielhaus {
         if(!szeneLeiste){
             var od=Knopf(kompakt?"":"Ordner","\uE8B7",Ordner,"Frei","Ordner hinzufügen");DockPanel.SetDock(od,Dock.Right);Add(kopf,od);
         }
-        var a=Knopf("Meine Fotos","",()=>{start=0;if(!szeneLeiste)Seite(seite==4?0:4);else if(seite==2)Seite(0);szeneLeiste=false;Streifen();},szeneLeiste?"Frei":"Spezial");
-        var b=Knopf("Szenen","",()=>{start=0;szeneLeiste=true;Seite(2);Streifen();},!szeneLeiste?"Frei":"Spezial");
+        var a=Knopf("Meine Fotos","",()=>{start=0;if(!szeneLeiste)Seite(seite==4?0:4);else{szeneLeiste=false;NurAktive();Seite(seite==2?0:seite);}Streifen();},szeneLeiste?"Frei":"Spezial");
+        var b=Knopf("Szenen","",SzenenOeffnen,!szeneLeiste?"Frei":"Spezial");
         Add(kopf,a);Add(kopf,b,4);
         var stand=T((anzahl==0?"0":(start+1)+"–"+Math.Min(start+n,anzahl))+" von "+anzahl.ToString("N0",System.Globalization.CultureInfo.GetCultureInfo("de-DE")),13,"Text");
         Add(kopf,stand,11);
+        if(szeneLeiste&&markiert.Count>1)Add(kopf,T(markiert.Count+" markiert",13,"Mint",true),11);
         if(!szeneLeiste&&filter!="")Add(kopf,Knopf("","\uE711",()=>{filter="";start=0;Streifen();if(seite==4)Tools();},"Frei","Fotofilter zurücksetzen"),4);
         if(!szeneLeiste&&!kompakt)Add(kopf,Knopf("","\uE721",Suche,"Frei","Nach Dateinamen suchen (Strg+F)"),6);
         F<Button>("Zurueck").IsEnabled=start>0;F<Button>("Vor").IsEnabled=start+n<anzahl;
@@ -50,24 +52,32 @@ namespace Lichtspielhaus {
             RenderOptions.SetBitmapScalingMode(img,BitmapScalingMode.HighQuality);
             frame.Children.Add(img);
             if(s){
-                var zeit=T(P.Szenen[nr].Dauer+" s",12,"Ink",true);zeit.Foreground=Brushes.White;
+                var zeit=T(Szenendauer(P.Szenen[nr]),12,"Ink",true);zeit.Foreground=Brushes.White;
                 frame.Children.Add(new Border{Background=new SolidColorBrush(Color.FromArgb(188,12,24,32)),CornerRadius=new CornerRadius(3),Margin=new Thickness(4),HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Top,Padding=new Thickness(5,1,5,2),Child=zeit});
+                if(markiert.Contains(P.Szenen[nr])){
+                    var haken=T(P.Aktiv==nr?"\uE768":"\uE73E",12,"Basis");
+                    haken.FontFamily=new FontFamily("Segoe MDL2 Assets");haken.HorizontalAlignment=HorizontalAlignment.Center;
+                    var marke=new Border{Child=haken,Width=18,Height=18,CornerRadius=new CornerRadius(9),Margin=new Thickness(4),HorizontalAlignment=HorizontalAlignment.Left,VerticalAlignment=VerticalAlignment.Top};
+                    marke.SetResourceReference(Border.BackgroundProperty,"Mint");frame.Children.Add(marke);
+                }
                 var text=T((i+1)+"   "+name,13,"Ink",true);text.Foreground=Brushes.White;text.TextWrapping=TextWrapping.NoWrap;text.TextTrimming=TextTrimming.CharacterEllipsis;
                 frame.Children.Add(new Border{Background=new SolidColorBrush(Color.FromArgb(188,12,24,32)),VerticalAlignment=VerticalAlignment.Bottom,Padding=new Thickness(6,4,6,4),Child=text});
             }
             var tile=new Border{Child=frame,CornerRadius=new CornerRadius(5),Padding=new Thickness(1),BorderThickness=new Thickness(2),Cursor=Cursors.Hand,
-                ToolTip=s?name+" · Zum Sortieren ziehen":Path.GetFileName(name)+" · Zum Einsetzen ziehen oder anklicken",AllowDrop=s,Focusable=true};
-            tile.SetResourceReference(Border.BackgroundProperty,"Eingabe");tile.SetResourceReference(Border.BorderBrushProperty,s&&P.Aktiv==nr?"Mint":"Basis");
+                ToolTip=s?name+" · Strg für einzelne Szenen, Umschalt für einen Bereich. Zum Sortieren ziehen.":Path.GetFileName(name)+" · Zum Einsetzen ziehen oder anklicken",AllowDrop=s,Focusable=true};
+            bool gewaehlt=s&&markiert.Contains(P.Szenen[nr]);
+            tile.SetResourceReference(Border.BackgroundProperty,"Eingabe");tile.SetResourceReference(Border.BorderBrushProperty,gewaehlt?"Mint":"Basis");
+            if(s)System.Windows.Automation.AutomationProperties.SetName(tile,name+(P.Aktiv==nr?" (aktiv)":gewaehlt?" (markiert)":""));
             Add(area,tile,2,0,2);
             if(s)SzenenBild(img,P.Szenen[nr].Kopie(),klein.Token);
             else if(!string.IsNullOrEmpty(pf)&&bilder.Quelle.Namen.Contains(pf))Miniatur(img,pf,klein.Token);
             Point punkt=new Point();bool down=false;
-            tile.MouseLeftButtonDown+=(o,e)=>{punkt=e.GetPosition(W);down=true;tile.CaptureMouse();e.Handled=true;};
-            Action waehlen=()=>{if(s)SzeneWaehlen(nr);else Einsetzen(name,zuletzt);};
+            tile.MouseLeftButtonDown+=(o,e)=>{tile.Focus();punkt=e.GetPosition(W);down=true;tile.CaptureMouse();e.Handled=true;};
+            Action waehlen=()=>{if(s)SzeneWaehlen(nr,Keyboard.Modifiers);else Einsetzen(name,zuletzt);};
             tile.KeyDown+=(o,e)=>{if(e.Key==Key.Enter){waehlen();e.Handled=true;}};
             tile.MouseMove+=(o,e)=>{
                 if(!down||e.LeftButton!=MouseButtonState.Pressed||(e.GetPosition(W)-punkt).Length<5||block)return;
-                down=false;tile.ReleaseMouseCapture();Halt();
+                down=false;tile.ReleaseMouseCapture();Halt(!s);
                 if(!s){gast=img.Source as BitmapSource;gastPfad=name;}
                 try{DragDrop.DoDragDrop(tile,new DataObject(s?SzeneFormat:FotoFormat,s?nr.ToString():name),s?DragDropEffects.Move:DragDropEffects.Copy);}
                 finally{GastEnde();}
@@ -78,7 +88,7 @@ namespace Lichtspielhaus {
                 tile.DragOver+=(o,e)=>{if(e.Data.GetDataPresent(SzeneFormat)){e.Effects=DragDropEffects.Move;e.Handled=true;}};
                 tile.Drop+=(o,e)=>{
                     if(!e.Data.GetDataPresent(SzeneFormat))return;int von;
-                    if(int.TryParse(e.Data.GetData(SzeneFormat) as string,out von)){Merken();P.Verschiebe(von,nr);Streifen();Tools();}e.Handled=true;
+                    if(int.TryParse(e.Data.GetData(SzeneFormat) as string,out von))SzenenZiehen(von,nr);e.Handled=true;
                 };
             }else{
                 var menu=new ContextMenu();var skip=new MenuItem{Header="Foto aus dieser Sammlung ausblenden"};
@@ -110,10 +120,6 @@ namespace Lichtspielhaus {
         try{
             var b=await bilder.Lade(path,260,cancel);if(!cancel.IsCancellationRequested)img.Source=b;
         }catch(OperationCanceledException){}
-    }
-    async void SzeneWaehlen(int i){
-        Halt();if(i<0||i>=P.Szenen.Count)return;
-        P.Aktiv=i;voriges.Clear();Seite(2);await Aktiviere(true);Tools();Streifen();
     }
     int zuletzt;
     BitmapSource gast;string gastPfad;
@@ -159,7 +165,7 @@ namespace Lichtspielhaus {
             if(foto==null){Info("Das Foto konnte nicht gelesen werden.");return;}
             foto.Info=await bilder.AnalyseFuer(f,foto.Bild,P.Szene.Gesichter,token);token.ThrowIfCancellationRequested();
             Merken();aktuell.Fotos[i]=foto.Bild;aktuell.Infos[i]=foto.Info;aktuell.Originale[i]=foto;
-            P.Szene.Bilder[i]=new Ausschnitt{Pfad=f,Kamera=P.Szene.Bilder[i].Kamera};zuletzt=i;
+            P.Szene.Bilder[i]=P.Szene.Bilder[i].NeuesFoto(f);zuletzt=i;
             NeuZeichnen();if(seite==8||seite==0)Tools();if(szeneLeiste)Streifen();
         }catch(OperationCanceledException){}
     }
@@ -278,6 +284,7 @@ namespace Lichtspielhaus {
             if(Keyboard.FocusedElement is TextBox)return;
             if(Keyboard.Modifiers==ModifierKeys.Control&&(e.Key==Key.Z||e.Key==Key.Y)){Undo(e.Key==Key.Y);e.Handled=true;return;}
             if(aktuell==null)return;
+            if(SzenenTaste(e.Key,Keyboard.Modifiers,e.IsRepeat)){e.Handled=true;return;}
             if(e.Key==Key.Escape){if(spiel!=null&&spiel.Aktiv)Halt(false);else if(kleinmodus)Minimal();else Seite(0);e.Handled=true;}
             if(e.Key==Key.Space){Wiedergabe();e.Handled=true;}
             if(e.Key==Key.M&&Keyboard.Modifiers==ModifierKeys.Control){Minimal();e.Handled=true;}

@@ -8,15 +8,25 @@ using System.Xml.Serialization;
 namespace Lichtspielhaus {
  public class Ausschnitt {
     public string Pfad="";
-    public int Kamera=-1;
+    public int Kamera=-1, Uebergang=-1, Zehntel=0;
     public double X=.5,Y=.5,Zoom=1;
     public Ausschnitt Kopie(){return (Ausschnitt)MemberwiseClone();}
-    public void Normal(){Pfad=Pfad??"";Kamera=Galerie.Max(Kamera,-1,7);X=Grenze(X,0,1);Y=Grenze(Y,0,1);Zoom=Grenze(Zoom,1,6);}
+    public void Normal(){
+        Pfad=Pfad??"";Kamera=Galerie.Max(Kamera,-1,7);
+        Uebergang=Galerie.Max(Uebergang,-1,4);Zehntel=Galerie.Max(Zehntel,0,80);
+        X=Grenze(X,0,1);Y=Grenze(Y,0,1);Zoom=Grenze(Zoom,1,6);
+    }
+    internal Ausschnitt NeuesFoto(string pfad){
+        return new Ausschnitt{Pfad=pfad,Kamera=Kamera,Uebergang=Uebergang,Zehntel=Zehntel};
+    }
     public static double Grenze(double x,double a,double b){return double.IsNaN(x)?a:Math.Min(b,Math.Max(a,x));}
  }
- public class Szene {
+ public partial class Szene {
     public string Name="Meine Galerie", Text="";
     public int Anzahl=1, Stil=0, Uhr=1, Dauer=12, Rahmen=3, Wechsel=1;
+    // Null bedeutet kein zusätzlicher Fotowechsel. Alte Projekte behalten ihren Takt.
+    public int Fotozeit=0, Szenenwechsel=-1, Szeneneffektzeit=0;
+    public bool Unbegrenzt;
     public double UhrX=.055,UhrY=.875,TextX=.94,TextY=.89,UhrGroesse=17,TextGroesse=5;
     public bool Datum=true, Bewegung=true, Ganz=false, Sekunde=true;
     public string Profil="", Schriftart="Georgia", Textfarbe="", Rahmenfarbe="#FFFAF0";
@@ -35,9 +45,10 @@ namespace Lichtspielhaus {
         Anzahl=Galerie.Max(Anzahl,1,Limit);Stil=Galerie.Max(Stil,0,3);Uhr=Galerie.Max(Uhr,0,4);
         Minimum=Galerie.Max(Minimum,1,Anzahl);Kamera=Galerie.Max(Kamera,0,7);Tempo=Galerie.Max(Tempo,1,3);
         Zoom=Galerie.Max(Zoom,0,200);Schwenk=Galerie.Max(Schwenk,0,200);Abstand=Galerie.Max(Abstand,0,24);
-        Wechsel=Galerie.Max(Wechsel,0,18);Dauer=Galerie.Max(Dauer,3,600);Rahmen=Galerie.Max(Rahmen,0,10);
-        if(Effektzeit!=0)Effektzeit=Galerie.Max(Effektzeit,5,80);
-        Muster=Galerie.Max(Muster,0,6);Palette=Galerie.Max(Palette,0,3);Musterzeit=Galerie.Max(Musterzeit,3,120);
+        Wechsel=Galerie.Max(Wechsel,0,18);Dauer=Galerie.Max(Dauer,1,3599999);Rahmen=Galerie.Max(Rahmen,0,10);
+        Fotozeit=Galerie.Max(Fotozeit,0,3599999);Szenenwechsel=Galerie.Max(Szenenwechsel,-1,18);
+        Effektzeit=Galerie.Max(Effektzeit,0,80);Szeneneffektzeit=Galerie.Max(Szeneneffektzeit,0,80);
+        Muster=Galerie.Max(Muster,0,6);Palette=Galerie.Max(Palette,0,3);Musterzeit=Galerie.Max(Musterzeit,1,3600);
         if(Vorlage!=null){Vorlage.Abstrakt=null;Vorlage.Pruefen();}
         Profil=Profil??"";Schriftart=Schriftart??"Georgia";Textfarbe=Textfarbe??"";
         if(!System.Text.RegularExpressions.Regex.IsMatch(Rahmenfarbe??"",@"\A#[0-9A-Fa-f]{6}\z"))Rahmenfarbe="#FFFAF0";
@@ -51,6 +62,7 @@ namespace Lichtspielhaus {
     }
  }
  public class Projekt {
+    public bool Wiederholen=true, Statuszeile=true, Technik=false, Fortschritt=true;
     public bool Hell=false, Unterordner=true, Mischen=true;
     public int Aktiv, Monitor=1;
     [XmlAttribute] public string Version="";

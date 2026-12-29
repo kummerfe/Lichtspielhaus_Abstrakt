@@ -112,19 +112,29 @@
   <Grid Grid.Row="1" Name="Editor" Visibility="Collapsed">
    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
    <Grid Name="Links">
-    <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="62"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="56"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <Grid Name="Bildraum" Background="{DynamicResource Eingabe}" ClipToBounds="True">
      <Grid Name="Buehnenplatz"/>
      <Border Name="Hinweis" Visibility="Collapsed" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="10,15" CornerRadius="7" Background="#E813202B" Padding="17,8">
       <TextBlock Name="Meldung" Foreground="White" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center"/>
      </Border>
     </Grid>
-    <Grid Grid.Row="1" Name="Leiste">
+    <StackPanel Grid.Row="1" Name="Live" Margin="0,6,0,0" Visibility="Collapsed">
+     <TextBlock Name="LiveBild" FontSize="13" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
+     <TextBlock Name="LiveZeit" FontSize="13" Margin="0,1,0,0" Foreground="{DynamicResource Mint}" TextTrimming="CharacterEllipsis"/>
+     <TextBlock Name="LiveTechnik" Visibility="Collapsed" FontSize="12" Margin="0,2,0,0" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
+     <Grid Height="2" Margin="0,5,0,0" Background="{DynamicResource Rand}" Name="LiveBalken" ClipToBounds="True">
+      <Rectangle Name="LiveFortschritt" Fill="{DynamicResource Mint}" RenderTransformOrigin="0,0.5">
+       <Rectangle.RenderTransform><ScaleTransform ScaleX="0"/></Rectangle.RenderTransform>
+      </Rectangle>
+     </Grid>
+    </StackPanel>
+    <Grid Grid.Row="2" Name="Leiste">
      <StackPanel Name="Aktionen" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center"/>
      <StackPanel Name="Transport" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"/>
      <StackPanel Name="Rechts" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center"/>
     </Grid>
-    <Border Grid.Row="2" Name="LeisteUnten" BorderBrush="{DynamicResource Rand}" BorderThickness="0,1,0,0">
+    <Border Grid.Row="3" Name="LeisteUnten" BorderBrush="{DynamicResource Rand}" BorderThickness="0,1,0,0">
      <Grid>
       <Grid.RowDefinitions><RowDefinition Height="49"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
       <DockPanel Name="StreifenKopf" LastChildFill="False" VerticalAlignment="Center"/>

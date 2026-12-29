@@ -105,7 +105,7 @@ namespace Lichtspielhaus {
         await Aktiviere(true);Tools();
     }
     void Uebergang(Szene s){
-        Liste("Übergang",Uebergaenge,s.Wechsel,n=>{
+        Liste("Fotoübergang",Uebergaenge,s.Wechsel,n=>{
             var z=P.Szene;z.Wechsel=n;z.Effektzeit=0;
             if(n==9&&z.Vorlage!=null)z.Vorlage.Film.Effekte=63;
         });
@@ -113,7 +113,7 @@ namespace Lichtspielhaus {
         if(s.Effektzeit==0){
             Add(Ecke,Knopf("Dauer anpassen","",()=>{Halt();Merken();P.Szene.Effektzeit=15;Tools();},"Frei","Dauer des Übergangs festlegen"));
         }else{
-            Regler("Übergangsdauer",s.Effektzeit,5,80," s",n=>P.Szene.Effektzeit=n,.1);
+            Regler("Übergangsdauer",s.Effektzeit,1,80," s",n=>P.Szene.Effektzeit=n,.1);
             Add(Ecke,Knopf("Standarddauer","",()=>{Halt();Merken();P.Szene.Effektzeit=0;Tools();},"Frei"));
         }
     }
@@ -128,6 +128,9 @@ namespace Lichtspielhaus {
         Notiz("Mit dem Mausrad zoomen und den Ausschnitt im Bild verschieben. Mit Umschalt und Ziehen tauschst du Fotos.");
         Linie();
         Liste("Bewegung in diesem Feld",new[]{"Wie Szene","Still"}.Concat(Filmstil.Kameras).ToArray(),z.Kamera+1,n=>P.Szene.Bilder[zuletzt].Kamera=n-1);
+        Liste("Fotoübergang in diesem Feld",new[]{"Wie Szene","Schnitt","Überblenden","Schieben","Aufziehen","Zoom"},z.Uebergang+1,
+            n=>{var a=P.Szene.Bilder[zuletzt];a.Uebergang=n-1;a.Zehntel=n>1?15:0;});
+        if(z.Uebergang>0)Regler("Dauer",z.Zehntel,1,80," s",n=>P.Szene.Bilder[zuletzt].Zehntel=n,.1);
         Zeile("Bewegung der Szene","\uE768",()=>Seite(7));
         Zeile("Rahmen & Abstand","\uE8A7",()=>Seite(9));
     }
@@ -150,7 +153,7 @@ namespace Lichtspielhaus {
         Add(Ecke,Knopf("Neue Variante","\uE8B1",()=>{Halt();Merken();P.Szene.Variante=Guid.NewGuid().GetHashCode();NeuZeichnen();},"Spezial"));
         Linie();
         Option("Nachklang lebt",s.Lebt,v=>{P.Szene.Lebt=v;Tools();});
-        if(s.Lebt)Regler("Muster wechseln nach",s.Musterzeit,3,120," s",n=>P.Szene.Musterzeit=n);
+        if(s.Lebt)Regler("Muster wechseln nach",s.Musterzeit,1,Math.Max(120,s.Musterzeit)," s",n=>P.Szene.Musterzeit=n);
         Notiz("Die Farben folgen dem ersten Foto. Automatisch nutzt auch Bildschwerpunkt, Horizont und erkannte Gesichter.");
         Zeile("Uhr & Text","\uE823",()=>Seite(1));
     }

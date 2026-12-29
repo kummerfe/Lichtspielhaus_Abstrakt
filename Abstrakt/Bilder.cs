@@ -126,7 +126,7 @@ namespace Lichtspielhaus {
                 if(f==null){defekt.Add(path);continue;}
                 f.Nummer=kandidat.Nummer;f.Gesamt=kandidat.Gesamt;
                 fotos[i]=f;belegt.Add(path);da.Add(f);
-                sz.Bilder[i]=new Ausschnitt{Pfad=path,Kamera=sz.Bilder[i].Kamera};
+                sz.Bilder[i]=sz.Bilder[i].NeuesFoto(path);
                 break;
             }
         }
