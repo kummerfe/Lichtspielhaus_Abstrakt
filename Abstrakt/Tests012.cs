@@ -83,7 +83,7 @@ namespace Lichtspielhaus {
                 var p=Pixel(t,512,288);
                 Check(!bilder.Any(x=>x.SequenceEqual(p)),"Muster "+i);
                 bilder.Add(p);t.Zeit(1);
-                Check(p.SequenceEqual(Pixel(t,512,288)),"Stabile Variante");
+                Check(!p.SequenceEqual(Pixel(t,512,288)),"Bewegte Variante "+stil+" · "+i);
                 t.Zeit(4.5);
                 Check(!p.SequenceEqual(Pixel(t,512,288)),"Zeitgesteuerter Wechsel "+stil+" · "+i);
             }
@@ -143,14 +143,14 @@ namespace Lichtspielhaus {
         Klick("Neue Variante");Check(v.S.Variante!=0,"Variante geändert");
         var option=Kinder<CheckBox>((StackPanel)e.W.FindName("Werkzeuge")).First(x=>(string)x.Content=="Nachklang lebt");
         option.IsChecked=true;option.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
-        Check(e.stage.Jetzt.Lebt,"Nachklang lebt");
+        Check(e.stage.Jetzt.Lebt,"Nachklang lebt");Farbmenue();
         Klick("Zurück zur Gestaltung");Klick("Museum");Kontext(new Point(3,3),"Rahmen & Abstand");Klick("Mint");
         Check(v.S.Rahmenfarbe=="#86E4D2","Rahmenfarbe");
         Klick("Zurück zur Gestaltung");Klick("Uhr & Text");
         var box=Kinder<TextBox>((StackPanel)e.W.FindName("Werkzeuge")).First();box.Text="Abendrot";
         await Task.Delay(130);Kontext(Mitte(e.stage.Oben.Text),"Text");Klick("Gold");Check(v.S.Textfarbe=="#F6BD78","Textfarbe");
         Klick("Zurück zur Gestaltung");Klick("Bewegung");FotoAusgabe("Bewegung");Klick("Zurück zur Gestaltung");
-        Geometrie(v);Filme(v);
+        Geometrie(v);Filme(v);Farbwelten(v);
         await Animationstests(v);
         Klick("Nachklang Classic");
         v.S.Text="";v.S.Muster=2;v.S.Dynamisch=true;v.S.Minimum=1;v.S.Anzahl=1;

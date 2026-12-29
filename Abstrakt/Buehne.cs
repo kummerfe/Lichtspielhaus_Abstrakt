@@ -97,13 +97,9 @@ namespace Lichtspielhaus {
     readonly Inhalt leitmotiv;
     double zeit,uebergang,ausklang;
     double[] feldzeit;
-    double letzteZeichnung;
-    internal double MusterOffset;
     int effekt;
     Tafel vorher;
     BitmapSource[] masken;
-    DrawingGroup muster,alt;
-    int nummer=-1;
     public Tafel(Ansicht v,double w,double h,bool anim,double dauer,Tafel vorgaenger=null){
         Inhalt=v;Width=w;Height=h;feld=new Rect(0,0,w,h);bewegt=anim;
         var s=v.S;
@@ -128,6 +124,7 @@ namespace Lichtspielhaus {
                 kamera[i]=new Blick(foto,Rahmen[i],o,fahrt);
             }
         }
+        MusterStart();
         RenderOptions.SetBitmapScalingMode(this,BitmapScalingMode.Linear);
     }
     internal int WechselVon(Tafel quelle,double dauer,int index,int letzter,bool szene=false){
@@ -161,32 +158,12 @@ namespace Lichtspielhaus {
         return effekt;
     }
     public bool Laeuft{get{return vorher!=null||collage!=null||bewegt&&(Inhalt.S.Dynamisch||kamera.Any(k=>k!=null));}}
-    public bool Lebt{get{return !Schmuck.IsEmpty&&Inhalt.S.Lebt;}}
-    internal bool MusterAktiv(double t){
-        if(!Lebt)return false;
-        int n=(int)((t+MusterOffset)/Inhalt.S.Musterzeit);
-        return n!=nummer||n>0&&letzteZeichnung-n*Inhalt.S.Musterzeit<1.15;
-    }
     public void Zeit(double t){
         zeit=t;
         if(collage!=null)collage.Zeit(t);
         else if(bewegt&&Inhalt.S.Dynamisch)plan.Zeit(t);
         if(t>=ausklang){vorher=null;masken=null;}
         InvalidateVisual();
-    }
-    void Farbe(DrawingContext d){
-        var s=Inhalt.S;
-        double seit=zeit+MusterOffset;
-        int n=s.Lebt?(int)(seit/s.Musterzeit):0;
-        if(n!=nummer){
-            nummer=n;alt=muster;muster=new DrawingGroup();
-            using(var dc=muster.Open())Nachklang.Zeichnen(dc,Schmuck,leitmotiv,s.Muster,unchecked(s.Variante+n),s.Palette);
-            muster.Freeze();
-        }
-        letzteZeichnung=seit;
-        double p=Blick.Weich((seit-n*s.Musterzeit)/1.15);
-        if(alt!=null&&p<1){d.DrawDrawing(alt);d.PushOpacity(p);d.DrawDrawing(muster);d.Pop();}
-        else{d.DrawDrawing(muster);alt=null;}
     }
     internal Rect Bildort(int i,Rect r){
         var s=Inhalt.S;var crop=s.Bilder[i];
@@ -295,6 +272,7 @@ namespace Lichtspielhaus {
  internal class Auflage:FrameworkElement {
     public Szene S;public Rect Uhr=Rect.Empty,Text=Rect.Empty,Schmuck=Rect.Empty;
     public Foto Foto;
+    public bool HellerGrund=true;
     static readonly CultureInfo De=CultureInfo.GetCultureInfo("de-AT");
     static readonly Brush Dunkel=new SolidColorBrush(Color.FromRgb(24,30,36));
     static FormattedText Schrift(string t,double size,Brush farbe,FontFamily familie,bool duenn){
@@ -317,7 +295,7 @@ namespace Lichtspielhaus {
         Uhr=Text=Rect.Empty;if(S==null||ActualWidth<1||ActualHeight<1)return;
         double w=ActualWidth,h=ActualHeight,unit=Math.Min(h,w);
         if(S.Uhr>0){
-            bool analog=S.Uhr>1,hell=!Schmuck.IsEmpty;
+            bool analog=S.Uhr>1,hell=!Schmuck.IsEmpty&&HellerGrund;
             var sicher=Bereich(true);
             var farbe=hell?Dunkel:Brushes.White;
             var schrift=new FontFamily("Segoe UI");
@@ -326,7 +304,7 @@ namespace Lichtspielhaus {
             var dat=Schrift(now.ToString("dddd, d. MMMM",De),Math.Max(unit*.023,dia*.172),farbe,schrift,false);
             double wh=analog?dia:u.Width,hh=analog?dia:u.Height*.88;
             double bw=Math.Max(wh,S.Datum?dat.Width:0),bh=hh+(S.Datum?dat.Height+unit*.011:0);
-            double mass=Math.Min(1,Math.Min(sicher.Width/bw,(hell?.50:1)*sicher.Height/bh));
+            double mass=Math.Min(1,Math.Min(sicher.Width/bw,(!Schmuck.IsEmpty?.50:1)*sicher.Height/bh));
             double x=sicher.X+S.UhrX*(sicher.Width-bw*mass),y=sicher.Y+S.UhrY*(sicher.Height-bh*mass);
             Uhr=new Rect(x,y,bw*mass,bh*mass);
             d.PushTransform(new MatrixTransform(mass,0,0,mass,x,y));
@@ -353,7 +331,7 @@ namespace Lichtspielhaus {
             double ww=Math.Min(r.Width,t.Width);
             var p=new Point(r.X+S.TextX*(r.Width-ww),r.Y+S.TextY*(r.Height-t.Height));
             Text=new Rect(p,new Size(ww,t.Height));
-            bool hell=Schmuck.Contains(Text);
+            bool hell=HellerGrund&&Schmuck.Contains(Text);
             if(!string.IsNullOrEmpty(S.Textfarbe))t.SetForegroundBrush(new SolidColorBrush(Galerie.Ton(S.Textfarbe)));
             else if(hell)t.SetForegroundBrush(Dunkel);
             Malen(d,t,p,hell);
@@ -380,6 +358,9 @@ namespace Lichtspielhaus {
         tick.Tick+=delegate{
             double t=spielzeit.Elapsed.TotalSeconds;
             if(spielzeit.IsRunning&&Jetzt!=null&&(Jetzt.Laeuft||Jetzt.MusterAktiv(t)))Jetzt.Zeit(t);
+            if(Jetzt!=null&&Jetzt.HellerGrund!=Oben.HellerGrund){
+                Oben.HellerGrund=Jetzt.HellerGrund;Oben.InvalidateVisual();
+            }
             long jetzt=DateTime.Now.Ticks/TimeSpan.TicksPerSecond;
             if(Oben.S!=null&&(Gleitet||sekunde!=jetzt)){
                 if(Gleitet||Oben.S.Uhr>1||sekunde/60!=jetzt/60)Oben.InvalidateVisual();
@@ -404,8 +385,8 @@ namespace Lichtspielhaus {
         var old=Jetzt;
         Jetzt=new Tafel(v,W,H,anim,sec,szenenwechsel?null:old);Oben.S=v.S;Oben.Foto=v.Originale.FirstOrDefault();Oben.Schmuck=Jetzt.Schmuck;
         // Bei kurzen Fotointervallen läuft die Musteruhr über den Bildwechsel hinweg.
-        if(weich&&anim&&!szenenwechsel&&old!=null&&old.Lebt&&Jetzt.Lebt)
-            Jetzt.MusterOffset=old.MusterOffset+spielzeit.Elapsed.TotalSeconds;
+        if(weich&&old!=null&&!szenenwechsel)Jetzt.MusterVon(old,spielzeit.Elapsed.TotalSeconds);
+        Oben.HellerGrund=Jetzt.HellerGrund;
         if(weich)voriger=Jetzt.WechselVon(old,sec,++index,voriger,szenenwechsel);
         if(old!=null)Feld.Children.Remove(old);
         Feld.Children.Insert(0,Jetzt);Oben.InvalidateVisual();spielzeit.Restart();Uhrzeit();

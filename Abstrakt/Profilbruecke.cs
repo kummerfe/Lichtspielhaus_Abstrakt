@@ -11,6 +11,7 @@ namespace Lichtspielhaus {
  // 0.9.4 ignoriert diesen XML-Abschnitt. Nur Gestaltungswerte, keine Fotos,
  // Quellen oder weiteren Profile. Auch bei einer Kopie bleibt das XML flach.
  public sealed class Profilzusatz {
+    public Farbwelt Farbwelt;
     public int Animation;
     public bool Originalablauf;
     public bool Unbegrenzt;
@@ -24,6 +25,7 @@ namespace Lichtspielhaus {
     public int[] Feldkamera;
     internal Profilzusatz Kopie(){
         var k=(Profilzusatz)MemberwiseClone();
+        if(Farbwelt!=null)k.Farbwelt=Farbwelt.Kopie();
         if(Feldkamera!=null)k.Feldkamera=Feldkamera.Take(Szene.Limit).ToArray();
         if(Feldwechsel!=null)k.Feldwechsel=Feldwechsel.Take(Szene.Limit).ToArray();
         if(Feldzeit!=null)k.Feldzeit=Feldzeit.Take(Szene.Limit).ToArray();
@@ -31,6 +33,7 @@ namespace Lichtspielhaus {
     }
     internal static Profilzusatz Aus(Szene s){
         return new Profilzusatz{
+            Farbwelt=s.Farbwelt.Kopie(),
             Animation=s.Animation,Originalablauf=s.Originalablauf,
             Unbegrenzt=s.Unbegrenzt,Fotozeit=s.Fotozeit,Szenenwechsel=s.Szenenwechsel,Szeneneffektzeit=s.Szeneneffektzeit,
             Feldwechsel=s.Bilder.Select(a=>a.Uebergang).ToArray(),Feldzeit=s.Bilder.Select(a=>a.Zehntel).ToArray(),
@@ -43,6 +46,7 @@ namespace Lichtspielhaus {
         };
     }
     internal void Anwenden(Szene s){
+        s.Farbwelt=Farbwelt==null?new Farbwelt():Farbwelt.Kopie();
         s.Animation=Animation;s.Originalablauf=Originalablauf;
         s.Unbegrenzt=Unbegrenzt;s.Fotozeit=Fotozeit;s.Szenenwechsel=Szenenwechsel;s.Szeneneffektzeit=Szeneneffektzeit;
         for(int i=0;i<s.Bilder.Length;i++){

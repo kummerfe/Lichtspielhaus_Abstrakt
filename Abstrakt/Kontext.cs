@@ -150,12 +150,23 @@ namespace Lichtspielhaus {
         Titel("Nachklang");
         Auswahl(new[]{"Classic","Mosaic"},s.Stil-2,n=>Stil(P.Szene,n+2));
         Liste("Muster",Nachklang.Muster,s.Muster,n=>P.Szene.Muster=n);
-        Liste("Farben",new[]{"Wie Hauptfoto","Warm","Kühl","Monochrom"},s.Palette,n=>P.Szene.Palette=n);
         Add(Ecke,Knopf("Neue Variante","\uE8B1",()=>{Halt();Merken();P.Szene.Variante=Guid.NewGuid().GetHashCode();NeuZeichnen();},"Spezial"));
+        Zeile("Farbwelt","\uE790",()=>Seite(14));
         Linie();
         Option("Nachklang lebt",s.Lebt,v=>{P.Szene.Lebt=v;Tools();});
-        if(s.Lebt)Regler("Muster wechseln nach",s.Musterzeit,1,Math.Max(120,s.Musterzeit)," s",n=>P.Szene.Musterzeit=n);
-        Notiz("Die Farben folgen dem ersten Foto. Automatisch nutzt auch Bildschwerpunkt, Horizont und erkannte Gesichter.");
+        if(s.Lebt){
+            Label("Intensität");
+            Auswahl(new[]{"Sehr dezent","Mittel","Stark"},s.Farbwelt.Intensitaet,n=>P.Szene.Farbwelt.Intensitaet=n);
+            Regler("Geschwindigkeit",s.Farbwelt.Tempo,10,300," %",n=>P.Szene.Farbwelt.Tempo=n);
+        }
+        Option("Tageszeit einbeziehen",s.Farbwelt.Tageszeit,v=>{P.Szene.Farbwelt.Tageszeit=v;Tools();});
+        if(s.Farbwelt.Tageszeit)Notiz("Die Ortszeit steuert Licht und Sonnenstand. Eingefrorene Farben bleiben erhalten.");
+        Linie();
+        Option("Varianten wechseln",s.MusterUhr,v=>{P.Szene.MusterUhr=v;Tools();});
+        if(s.MusterUhr)Zeitfelder("Musterwechsel",s.Musterzeit,n=>{P.Szene.Musterzeit=n;NeuZeichnen();});
+        Option("Muster beim Fotowechsel",s.Farbwelt.MusterBeimBild,v=>{P.Szene.Farbwelt.MusterBeimBild=v;Tools();});
+        if(s.Farbwelt.MusterBeimBild)Notiz("Bei jedem Fotowechsel folgt das nächste der sechs Muster. Die gewählte Variante ist der Einstieg.");
+        else if(s.Muster==0)Notiz("„Automatisch“ orientiert sich an Bildschwerpunkt, Horizont und erkannten Gesichtern.");
         Zeile("Uhr & Text","\uE823",()=>Seite(1));
     }
     void SchriftWerkzeug(Szene s){

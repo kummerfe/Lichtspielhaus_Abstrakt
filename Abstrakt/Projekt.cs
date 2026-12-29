@@ -37,7 +37,7 @@ namespace Lichtspielhaus {
     public const int Limit=10;
     public Ausschnitt[] Bilder=Enumerable.Range(0,Limit).Select(i=>new Ausschnitt()).ToArray();
     public Szene Kopie(){
-        var s=(Szene)MemberwiseClone();s.Bilder=Bilder.Select(a=>a.Kopie()).ToArray();
+        var s=(Szene)MemberwiseClone();s.Farbwelt=Farbwelt.Kopie();s.Bilder=Bilder.Select(a=>a.Kopie()).ToArray();
         if(Vorlage!=null)s.Vorlage=Vorlage.Kopie<Stil>(Vorlage.Name);
         return s;
     }
@@ -49,7 +49,8 @@ namespace Lichtspielhaus {
         Wechsel=Galerie.Max(Wechsel,0,18);Dauer=Galerie.Max(Dauer,1,3599999);Rahmen=Galerie.Max(Rahmen,0,10);
         Fotozeit=Galerie.Max(Fotozeit,0,3599999);Szenenwechsel=Galerie.Max(Szenenwechsel,-1,18);
         Effektzeit=Galerie.Max(Effektzeit,0,80);Szeneneffektzeit=Galerie.Max(Szeneneffektzeit,0,80);
-        Muster=Galerie.Max(Muster,0,6);Palette=Galerie.Max(Palette,0,3);Musterzeit=Galerie.Max(Musterzeit,1,3600);
+        if(Farbwelt==null)Farbwelt=new Farbwelt();Farbwelt.Normal(Lebt);
+        Muster=Galerie.Max(Muster,0,6);Palette=Galerie.Max(Palette,0,3);Musterzeit=Galerie.Max(Musterzeit,1,3599999);
         if(Vorlage!=null){Vorlage.Abstrakt=null;Vorlage.Pruefen();}
         Profil=Profil??"";Schriftart=Schriftart??"Georgia";Textfarbe=Textfarbe??"";
         if(!System.Text.RegularExpressions.Regex.IsMatch(Rahmenfarbe??"",@"\A#[0-9A-Fa-f]{6}\z"))Rahmenfarbe="#FFFAF0";

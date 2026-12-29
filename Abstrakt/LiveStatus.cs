@@ -57,14 +57,18 @@ namespace Lichtspielhaus {
         else if(foto>=rest)foto=double.PositiveInfinity;
         string zeile=(vorfuehren?"Probe ":"Szene ")+(nr+1)+"/"+P.Szenen.Count+"    "+Uhrwert(seit)+"   ·   Rest "+Bis(rest);
         if(!double.IsInfinity(foto))zeile+="   ·   Fotos in "+Bis(foto);
-        if(s.Stil>=2&&s.Lebt)zeile+="   ·   Muster in "+Bis(s.Musterzeit-stage.Musterlauf%s.Musterzeit);
+        if(s.Stil>=2){
+            double muster=s.MusterUhr?s.Musterzeit-stage.Musterlauf%s.Musterzeit:double.PositiveInfinity;
+            if(s.Farbwelt.MusterBeimBild)muster=Math.Min(muster,foto);
+            if(!double.IsInfinity(muster))zeile+="   ·   Muster in "+Bis(muster);
+        }
         ZeigeStand("LiveZeit",zeile);
         F<TextBlock>("LiveTechnik").Visibility=P.Technik?Visibility.Visible:Visibility.Collapsed;
         if(P.Technik&&v.Fotos.Length>0)ZeigeStand("LiveTechnik",v.Fotos[0].PixelWidth+" × "+v.Fotos[0].PixelHeight+" px (Vorschau)   ·   "+Schirmplan.Arten[P.Monitor]+"   ·   "+bilder.Quelle.Fotos.Count+" Dateien");
         bool balken=P.Fortschritt&&!double.IsInfinity(dauer);
         F<Grid>("LiveBalken").Visibility=balken?Visibility.Visible:Visibility.Collapsed;
         if(balken)((ScaleTransform)F<Rectangle>("LiveFortschritt").RenderTransform).ScaleX=Tafel.K(seit/dauer,0,1);
-        if(lauf||s.Stil>=2&&s.Lebt){if(!liveTakt.IsEnabled)liveTakt.Start();}else liveTakt.Stop();
+        if(lauf||s.Stil>=2&&s.MusterUhr){if(!liveTakt.IsEnabled)liveTakt.Start();}else liveTakt.Stop();
     }
  }
 }

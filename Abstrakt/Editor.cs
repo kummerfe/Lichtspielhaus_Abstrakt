@@ -288,7 +288,7 @@ namespace Lichtspielhaus {
     void Wiedergabe(){if(spiel!=null&&spiel.Aktiv)Halt();else Spielen(false);}
     async void Weiter(){
         if(block||aktuell==null)return;Halt();Merken();if(voriges.Count>5)voriges.Clear();voriges.Push(aktuell.Kopie());
-        await Aktiviere(false);if(seite==0||seite==8)Tools();if(szeneLeiste)Streifen();
+        await Aktiviere(false);if(seite==0||seite==8||seite==14)Tools();if(szeneLeiste)Streifen();
     }
     void Zurueck(){
         if(aktuell==null)return;Halt();

@@ -103,6 +103,7 @@ namespace Lichtspielhaus {
         }else if(n<2&&panelUhr){s.UhrX=.055;s.UhrY=.875;if(s.UhrGroesse==27)s.UhrGroesse=17;}
     }
     void Stile(){
+        var farben=aktuell!=null&&aktuell.Fotos.Length>0?VorschauFarben():new Farbsatz();
         Label("Stimmung");
         for(int i=0;i<stile.Length;i++){
             int n=i;bool an=P.Szene.Stil==n;
@@ -122,7 +123,7 @@ namespace Lichtspielhaus {
                     if(n==1)r.Inflate(-4,-4);else if(n>=2)r.Width=32;
                     var foto=aktuell.Fotos[0];dc.PushClip(new RectangleGeometry(r));
                     dc.DrawImage(foto,Tafel.AusschnittBild(foto,r,new Ausschnitt(),false));dc.Pop();
-                    if(n>=2)Nachklang.Zeichnen(dc,new Rect(32,0,22,n==2?32:17),aktuell.Infos[0],P.Szene.Muster,P.Szene.Variante,P.Szene.Palette);
+                    if(n>=2)Nachklang.Zeichnen(dc,new Rect(32,0,22,n==2?32:17),aktuell.Infos[0],P.Szene.Muster,P.Szene.Variante,farben,0,0,P.Szene.Farbwelt.Tageszeit?DateTime.Now.TimeOfDay.TotalHours:-1);
                     if(n==3){
                         var klein=new Rect(33,18,21,14);
                         var b2=aktuell.Fotos[aktuell.Fotos.Length>1?1:0];
@@ -146,7 +147,7 @@ namespace Lichtspielhaus {
     void Tools(){
         if(weg||bilder==null)return;
         Ecke.Children.Clear();var s=P.Szene;
-        if(seite==10&&s.Stil<2||seite==8&&(aktuell==null||aktuell.Fotos.Length==0))seite=0;
+        if((seite==10||seite==14)&&s.Stil<2||seite==8&&(aktuell==null||aktuell.Fotos.Length==0))seite=0;
         if(seite==0){
             Titel("Gestaltung");
             Zeile("Profil","\uE77B",()=>Seite(5));
@@ -164,6 +165,7 @@ namespace Lichtspielhaus {
         else if(seite==9)RahmenWerkzeug(s);
         else if(seite==10&&s.Stil>=2)NachklangWerkzeug(s);
         else if(seite==11){Titel("Text");SchriftWerkzeug(s);}
+        else if(seite==14&&s.Stil>=2)Farbwerkzeug(s);
         else if(seite==12)Animationswahl(s);
         else if(seite==1){
             Titel("Uhr & Text");Label("Uhr");
